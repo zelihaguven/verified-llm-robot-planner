@@ -202,3 +202,18 @@ def test_paraphrase_consistency():
     assert same_plan(a, b) and not same_plan(a, c)
     result = paraphrase_consistency([a, b, c])
     assert result["n"] == 3 and result["consistent"] == 2 and result["distinct_plans"] == 2
+
+
+# --- değerlendirme script'i --------------------------------------------------
+
+def test_evaluate_plans_on_mock_outputs(tmp_path):
+    from src.language import generate_plans
+    from src.language.evaluate_plans import build_summary, evaluate
+
+    generate_plans.main(["--llm-mode", "mock", "--modes", "verified", "llm_only", "--out", str(tmp_path)])
+    rows, consistency = evaluate(tmp_path)
+    assert len(rows) == 2 * len(load_commands()) and all(r["found"] for r in rows)
+    s1 = [r for r in rows if r["id"] == "s1_01" and r["mode"] == "llm_only"][0]
+    assert s1["correct"] is True and s1["sim"] == "success"
+    assert consistency["llm_only:s1"]["ratio"] == 1.0
+    assert "Parafraz tutarlılığı" in build_summary(rows, consistency)
