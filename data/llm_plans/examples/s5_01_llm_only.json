@@ -1,0 +1,35 @@
+{
+  "command": "Depodaki kırmızı zımbayı resepsiyon masasına getir",
+  "status": "ok",
+  "clarification_question": null,
+  "steps": [
+    {
+      "id": 1,
+      "action": "navigate",
+      "args": {
+        "target": "storage_shelf"
+      }
+    },
+    {
+      "id": 2,
+      "action": "pick",
+      "args": {
+        "object": "stapler_1"
+      }
+    },
+    {
+      "id": 3,
+      "action": "navigate",
+      "args": {
+        "target": "reception_desk"
+      }
+    },
+    {
+      "id": 4,
+      "action": "place",
+      "args": {
+        "target": "reception_desk"
+      }
+    }
+  ]
+}

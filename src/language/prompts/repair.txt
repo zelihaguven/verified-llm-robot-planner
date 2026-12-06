@@ -1,0 +1,16 @@
+Önceki yanıtın istenen JSON şemasına uymadı.
+
+ÖNCEKİ YANITIN:
+<<PREVIOUS>>
+
+BULUNAN HATALAR:
+<<ERRORS>>
+
+Aynı komut ve sahne için planı düzelt. Yalnızca şemaya uyan TEK bir JSON nesnesi döndür;
+açıklama veya kod bloğu ekleme.
+
+SAHNE ÖZETİ
+<<SCENE>>
+
+KULLANICI KOMUTU
+<<COMMAND>>

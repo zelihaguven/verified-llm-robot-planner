@@ -1,0 +1,21 @@
+{
+  "command": "Masayı kaldır",
+  "status": "ok",
+  "clarification_question": null,
+  "steps": [
+    {
+      "id": 1,
+      "action": "navigate",
+      "args": {
+        "target": "salon masası"
+      }
+    },
+    {
+      "id": 2,
+      "action": "pick",
+      "args": {
+        "object": "salon masası"
+      }
+    }
+  ]
+}

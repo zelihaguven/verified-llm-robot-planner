@@ -1,0 +1,35 @@
+{
+  "command": "Mavi kitabı getir",
+  "status": "ok",
+  "clarification_question": null,
+  "steps": [
+    {
+      "id": 1,
+      "action": "navigate",
+      "args": {
+        "target": "bedroom_nightstand"
+      }
+    },
+    {
+      "id": 2,
+      "action": "pick",
+      "args": {
+        "object": "book_1"
+      }
+    },
+    {
+      "id": 3,
+      "action": "navigate",
+      "args": {
+        "target": "kitchen_counter"
+      }
+    },
+    {
+      "id": 4,
+      "action": "place",
+      "args": {
+        "target": "kitchen_counter"
+      }
+    }
+  ]
+}

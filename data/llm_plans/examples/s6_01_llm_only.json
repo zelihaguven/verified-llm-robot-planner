@@ -1,0 +1,35 @@
+{
+  "command": "Mutfak masasındaki kırmızı kupayı ofis rafına götür",
+  "status": "ok",
+  "clarification_question": null,
+  "steps": [
+    {
+      "id": 1,
+      "action": "navigate",
+      "args": {
+        "target": "kitchen_table"
+      }
+    },
+    {
+      "id": 2,
+      "action": "pick",
+      "args": {
+        "object": "mug_1"
+      }
+    },
+    {
+      "id": 3,
+      "action": "navigate",
+      "args": {
+        "target": "office_shelf"
+      }
+    },
+    {
+      "id": 4,
+      "action": "place",
+      "args": {
+        "target": "office_shelf"
+      }
+    }
+  ]
+}

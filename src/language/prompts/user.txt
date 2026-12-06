@@ -1,0 +1,7 @@
+SAHNE ÖZETİ
+<<SCENE>>
+
+KULLANICI KOMUTU
+<<COMMAND>>
+
+Bu komut için planı JSON olarak döndür.
