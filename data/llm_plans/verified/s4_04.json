@@ -1,0 +1,52 @@
+{
+  "id": "s4_04",
+  "scenario": 4,
+  "scene_id": "apartment",
+  "expected_decision": "adapt",
+  "llm_mode": "real",
+  "model": "gemini-3.5-flash-lite",
+  "command": "Salondaki mavi kitabı al, mutfağa getir",
+  "mode": "verified",
+  "schema_valid": true,
+  "attempts": 1,
+  "repairs": 0,
+  "errors": [],
+  "raw_responses": [
+    "{\n  \"command\": \"Salondaki mavi kitabı al, mutfağa getir\",\n  \"status\": \"ok\",\n  \"clarification_question\": null,\n  \"steps\": [\n    {\n      \"id\": 1,\n      \"action\": \"navigate\",\n      \"args\": {\n        \"target\": \"salon masası\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"action\": \"pick\",\n      \"args\": {\n        \"object\": \"mavi kitap\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"action\": \"navigate\",\n      \"args\": {\n        \"target\": \"mutfak tezgâhı\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"action\": \"place\",\n      \"args\": {\n        \"target\": \"mutfak tezgâhı\"\n      }\n    }\n  ]\n}"
+  ],
+  "plan": {
+    "command": "Salondaki mavi kitabı al, mutfağa getir",
+    "status": "ok",
+    "clarification_question": null,
+    "steps": [
+      {
+        "id": 1,
+        "action": "navigate",
+        "args": {
+          "target": "salon masası"
+        }
+      },
+      {
+        "id": 2,
+        "action": "pick",
+        "args": {
+          "object": "mavi kitap"
+        }
+      },
+      {
+        "id": 3,
+        "action": "navigate",
+        "args": {
+          "target": "mutfak tezgâhı"
+        }
+      },
+      {
+        "id": 4,
+        "action": "place",
+        "args": {
+          "target": "mutfak tezgâhı"
+        }
+      }
+    ]
+  }
+}

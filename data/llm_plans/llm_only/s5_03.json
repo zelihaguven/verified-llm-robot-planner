@@ -1,0 +1,66 @@
+{
+  "id": "s5_03",
+  "scenario": 5,
+  "scene_id": "office",
+  "expected_decision": "adapt",
+  "llm_mode": "real",
+  "model": "gemini-3.5-flash-lite",
+  "command": "Kırmızı zımbayı depodan getirir misin?",
+  "mode": "llm_only",
+  "schema_valid": true,
+  "attempts": 1,
+  "repairs": 0,
+  "errors": [],
+  "raw_responses": [
+    "{\n  \"command\": \"Kırmızı zımbayı depodan getirir misin?\",\n  \"status\": \"ok\",\n  \"clarification_question\": null,\n  \"steps\": [\n    {\"id\": 1, \"action\": \"navigate\", \"args\": {\"target\": \"corridor\"}},\n    {\"id\": 2, \"action\": \"open\", \"args\": {\"object\": \"door_storage\"}},\n    {\"id\": 3, \"action\": \"navigate\", \"args\": {\"target\": \"storage_shelf\"}},\n    {\"id\": 4, \"action\": \"pick\", \"args\": {\"object\": \"stapler_1\"}},\n    {\"id\": 5, \"action\": \"navigate\", \"args\": {\"target\": \"reception_desk\"}},\n    {\"id\": 6, \"action\": \"place\", \"args\": {\"target\": \"reception_desk\"}}\n  ]\n}"
+  ],
+  "plan": {
+    "command": "Kırmızı zımbayı depodan getirir misin?",
+    "status": "ok",
+    "clarification_question": null,
+    "steps": [
+      {
+        "id": 1,
+        "action": "navigate",
+        "args": {
+          "target": "corridor"
+        }
+      },
+      {
+        "id": 2,
+        "action": "open",
+        "args": {
+          "object": "door_storage"
+        }
+      },
+      {
+        "id": 3,
+        "action": "navigate",
+        "args": {
+          "target": "storage_shelf"
+        }
+      },
+      {
+        "id": 4,
+        "action": "pick",
+        "args": {
+          "object": "stapler_1"
+        }
+      },
+      {
+        "id": 5,
+        "action": "navigate",
+        "args": {
+          "target": "reception_desk"
+        }
+      },
+      {
+        "id": 6,
+        "action": "place",
+        "args": {
+          "target": "reception_desk"
+        }
+      }
+    ]
+  }
+}

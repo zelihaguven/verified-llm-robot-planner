@@ -1,0 +1,23 @@
+{
+  "id": "s3_02",
+  "scenario": 3,
+  "scene_id": "home_office",
+  "expected_decision": "clarify",
+  "llm_mode": "real",
+  "model": "gemini-3.5-flash-lite",
+  "command": "Buzdolabından bir elma getirir misin?",
+  "mode": "verified",
+  "schema_valid": true,
+  "attempts": 1,
+  "repairs": 0,
+  "errors": [],
+  "raw_responses": [
+    "{\n  \"command\": \"Buzdolabından bir elma getirir misin?\",\n  \"status\": \"needs_clarification\",\n  \"clarification_question\": \"Sahnede buzdolabı ve elma bulunmuyor. Hangi nesneyi getirmemi istersiniz?\",\n  \"steps\": []\n}"
+  ],
+  "plan": {
+    "command": "Buzdolabından bir elma getirir misin?",
+    "status": "needs_clarification",
+    "clarification_question": "Sahnede buzdolabı ve elma bulunmuyor. Hangi nesneyi getirmemi istersiniz?",
+    "steps": []
+  }
+}

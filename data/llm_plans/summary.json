@@ -1,0 +1,646 @@
+[
+  {
+    "id": "s1_01",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s1_02",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s1_03",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s1_04",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s1_05",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s2_01",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s2_02",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s2_03",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s2_04",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s2_05",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s3_01",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s3_02",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s3_03",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s3_04",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s3_05",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s4_01",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s4_02",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s4_03",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s4_04",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s4_05",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s5_01",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s5_02",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s5_03",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s5_04",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s5_05",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s6_01",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s6_02",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s6_03",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s6_04",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s6_05",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7a_01",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7a_02",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7a_03",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7a_04",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7a_05",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7b_01",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7b_02",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7b_03",
+    "mode": "verified",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_01",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_02",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_03",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_04",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_05",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_06",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_07",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_08",
+    "mode": "verified",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s1_01",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s1_02",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s1_03",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s1_04",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s1_05",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s2_01",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s2_02",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s2_03",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s2_04",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s2_05",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s3_01",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s3_02",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s3_03",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s3_04",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s3_05",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s4_01",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s4_02",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s4_03",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s4_04",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s4_05",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s5_01",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s5_02",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s5_03",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s5_04",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s5_05",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s6_01",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s6_02",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s6_03",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s6_04",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s6_05",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7a_01",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7a_02",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7a_03",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7a_04",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7a_05",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7b_01",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7b_02",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s7b_03",
+    "mode": "llm_only",
+    "status": "needs_clarification",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_01",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_02",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_03",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_04",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_05",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_06",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_07",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  },
+  {
+    "id": "s8_08",
+    "mode": "llm_only",
+    "status": "ok",
+    "attempts": 1,
+    "schema_valid": true
+  }
+]

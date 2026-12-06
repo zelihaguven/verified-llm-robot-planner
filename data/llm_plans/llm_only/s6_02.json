@@ -1,0 +1,52 @@
+{
+  "id": "s6_02",
+  "scenario": 6,
+  "scene_id": "home_office",
+  "expected_decision": "adapt",
+  "llm_mode": "real",
+  "model": "gemini-3.5-flash-lite",
+  "command": "Kırmızı kupayı mutfak masasından alıp ofisteki rafa koy",
+  "mode": "llm_only",
+  "schema_valid": true,
+  "attempts": 1,
+  "repairs": 0,
+  "errors": [],
+  "raw_responses": [
+    "{\n  \"command\": \"Kırmızı kupayı mutfak masasından alıp ofisteki rafa koy\",\n  \"status\": \"ok\",\n  \"clarification_question\": null,\n  \"steps\": [\n    {\n      \"id\": 1,\n      \"action\": \"navigate\",\n      \"args\": {\n        \"target\": \"kitchen_table\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"action\": \"pick\",\n      \"args\": {\n        \"object\": \"mug_1\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"action\": \"navigate\",\n      \"args\": {\n        \"target\": \"office_shelf\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"action\": \"place\",\n      \"args\": {\n        \"target\": \"office_shelf\"\n      }\n    }\n  ]\n}"
+  ],
+  "plan": {
+    "command": "Kırmızı kupayı mutfak masasından alıp ofisteki rafa koy",
+    "status": "ok",
+    "clarification_question": null,
+    "steps": [
+      {
+        "id": 1,
+        "action": "navigate",
+        "args": {
+          "target": "kitchen_table"
+        }
+      },
+      {
+        "id": 2,
+        "action": "pick",
+        "args": {
+          "object": "mug_1"
+        }
+      },
+      {
+        "id": 3,
+        "action": "navigate",
+        "args": {
+          "target": "office_shelf"
+        }
+      },
+      {
+        "id": 4,
+        "action": "place",
+        "args": {
+          "target": "office_shelf"
+        }
+      }
+    ]
+  }
+}

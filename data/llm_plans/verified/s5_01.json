@@ -1,0 +1,66 @@
+{
+  "id": "s5_01",
+  "scenario": 5,
+  "scene_id": "office",
+  "expected_decision": "adapt",
+  "llm_mode": "real",
+  "model": "gemini-3.5-flash-lite",
+  "command": "Depodaki kırmızı zımbayı resepsiyon masasına getir",
+  "mode": "verified",
+  "schema_valid": true,
+  "attempts": 1,
+  "repairs": 0,
+  "errors": [],
+  "raw_responses": [
+    "{\n  \"command\": \"Depodaki kırmızı zımbayı resepsiyon masasına getir\",\n  \"status\": \"ok\",\n  \"clarification_question\": null,\n  \"steps\": [\n    {\n      \"id\": 1,\n      \"action\": \"navigate\",\n      \"args\": {\n        \"target\": \"koridor\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"action\": \"open\",\n      \"args\": {\n        \"object\": \"depo kapısı\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"action\": \"navigate\",\n      \"args\": {\n        \"target\": \"depo rafı\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"action\": \"pick\",\n      \"args\": {\n        \"object\": \"kırmızı zımba\"\n      }\n    },\n    {\n      \"id\": 5,\n      \"action\": \"navigate\",\n      \"args\": {\n        \"target\": \"resepsiyon masası\"\n      }\n    },\n    {\n      \"id\": 6,\n      \"action\": \"place\",\n      \"args\": {\n        \"target\": \"resepsiyon masası\"\n      }\n    }\n  ]\n}"
+  ],
+  "plan": {
+    "command": "Depodaki kırmızı zımbayı resepsiyon masasına getir",
+    "status": "ok",
+    "clarification_question": null,
+    "steps": [
+      {
+        "id": 1,
+        "action": "navigate",
+        "args": {
+          "target": "koridor"
+        }
+      },
+      {
+        "id": 2,
+        "action": "open",
+        "args": {
+          "object": "depo kapısı"
+        }
+      },
+      {
+        "id": 3,
+        "action": "navigate",
+        "args": {
+          "target": "depo rafı"
+        }
+      },
+      {
+        "id": 4,
+        "action": "pick",
+        "args": {
+          "object": "kırmızı zımba"
+        }
+      },
+      {
+        "id": 5,
+        "action": "navigate",
+        "args": {
+          "target": "resepsiyon masası"
+        }
+      },
+      {
+        "id": 6,
+        "action": "place",
+        "args": {
+          "target": "resepsiyon masası"
+        }
+      }
+    ]
+  }
+}
