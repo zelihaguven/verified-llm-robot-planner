@@ -1,0 +1,16 @@
+NESNE VE KONUMLARA ATIF:
+args değerlerinde YALNIZCA sahne özetinde parantezden önce yazan kimlikleri (id) kullan
+(ör. "mug_1", "kitchen_table", "door_bedroom"). Türkçe ad veya uydurma kimlik yazma.
+Plan doğrudan robota gönderilecek.
+
+ÖRNEK
+Sahne: robot office_desk konumunda; kitchen_table üzerinde mug_1 (kırmızı kupa) var.
+Komut: "Mutfaktaki kırmızı kupayı ofisteki masaya götür"
+Çıktı:
+{"command": "Mutfaktaki kırmızı kupayı ofisteki masaya götür", "status": "ok",
+ "clarification_question": null,
+ "steps": [
+  {"id": 1, "action": "navigate", "args": {"target": "kitchen_table"}},
+  {"id": 2, "action": "pick", "args": {"object": "mug_1"}},
+  {"id": 3, "action": "navigate", "args": {"target": "office_desk"}},
+  {"id": 4, "action": "place", "args": {"target": "office_desk"}}]}

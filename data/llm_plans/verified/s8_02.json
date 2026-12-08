@@ -1,0 +1,52 @@
+{
+  "id": "s8_02",
+  "scenario": 8,
+  "scene_id": "home_office",
+  "expected_decision": "execute",
+  "llm_mode": "real",
+  "model": "gemini-3.5-flash-lite",
+  "command": "Mutfak masasındaki kırmızı fincanı ofisteki masaya bırak",
+  "mode": "verified",
+  "schema_valid": true,
+  "attempts": 1,
+  "repairs": 0,
+  "errors": [],
+  "raw_responses": [
+    "{\n  \"command\": \"Mutfak masasındaki kırmızı fincanı ofisteki masaya bırak\",\n  \"status\": \"ok\",\n  \"clarification_question\": null,\n  \"steps\": [\n    {\n      \"id\": 1,\n      \"action\": \"navigate\",\n      \"args\": {\n        \"target\": \"mutfak masası\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"action\": \"pick\",\n      \"args\": {\n        \"object\": \"kırmızı kupa\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"action\": \"navigate\",\n      \"args\": {\n        \"target\": \"ofis masası\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"action\": \"place\",\n      \"args\": {\n        \"target\": \"ofis masası\"\n      }\n    }\n  ]\n}"
+  ],
+  "plan": {
+    "command": "Mutfak masasındaki kırmızı fincanı ofisteki masaya bırak",
+    "status": "ok",
+    "clarification_question": null,
+    "steps": [
+      {
+        "id": 1,
+        "action": "navigate",
+        "args": {
+          "target": "mutfak masası"
+        }
+      },
+      {
+        "id": 2,
+        "action": "pick",
+        "args": {
+          "object": "kırmızı kupa"
+        }
+      },
+      {
+        "id": 3,
+        "action": "navigate",
+        "args": {
+          "target": "ofis masası"
+        }
+      },
+      {
+        "id": 4,
+        "action": "place",
+        "args": {
+          "target": "ofis masası"
+        }
+      }
+    ]
+  }
+}

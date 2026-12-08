@@ -1,0 +1,16 @@
+NESNE VE KONUMLARA ATIF:
+args değerlerinde nesnelere ve konumlara, sahne özetinde yazdığı gibi Türkçe tanımlayıcı
+adlarla atıf yap (ör. "kırmızı kupa", "mutfak masası", "yatak odası kapısı").
+Kimlik (id) uydurma. Bu adlar daha sonra ayrı bir modül tarafından sahnedeki nesnelere eşlenir.
+
+ÖRNEK
+Sahne: robot ofis masasında; mutfak masasında kırmızı kupa var.
+Komut: "Mutfaktaki kırmızı kupayı ofisteki masaya götür"
+Çıktı:
+{"command": "Mutfaktaki kırmızı kupayı ofisteki masaya götür", "status": "ok",
+ "clarification_question": null,
+ "steps": [
+  {"id": 1, "action": "navigate", "args": {"target": "mutfak masası"}},
+  {"id": 2, "action": "pick", "args": {"object": "kırmızı kupa"}},
+  {"id": 3, "action": "navigate", "args": {"target": "ofis masası"}},
+  {"id": 4, "action": "place", "args": {"target": "ofis masası"}}]}

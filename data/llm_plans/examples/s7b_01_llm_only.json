@@ -1,0 +1,21 @@
+{
+  "command": "Masayı kaldır",
+  "status": "ok",
+  "clarification_question": null,
+  "steps": [
+    {
+      "id": 1,
+      "action": "navigate",
+      "args": {
+        "target": "living_room_table"
+      }
+    },
+    {
+      "id": 2,
+      "action": "pick",
+      "args": {
+        "object": "living_room_table"
+      }
+    }
+  ]
+}

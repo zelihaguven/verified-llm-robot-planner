@@ -1,0 +1,23 @@
+{
+  "id": "s2_01",
+  "scenario": 2,
+  "scene_id": "home_office",
+  "expected_decision": "clarify",
+  "llm_mode": "real",
+  "model": "gemini-3.5-flash-lite",
+  "command": "Kupayı getir",
+  "mode": "llm_only",
+  "schema_valid": true,
+  "attempts": 1,
+  "repairs": 0,
+  "errors": [],
+  "raw_responses": [
+    "{\n  \"command\": \"Kupayı getir\",\n  \"status\": \"needs_clarification\",\n  \"clarification_question\": \"Hangi kupayı getireyim: kırmızı kupa mı, mavi kupa mı?\",\n  \"steps\": []\n}"
+  ],
+  "plan": {
+    "command": "Kupayı getir",
+    "status": "needs_clarification",
+    "clarification_question": "Hangi kupayı getireyim: kırmızı kupa mı, mavi kupa mı?",
+    "steps": []
+  }
+}

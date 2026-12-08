@@ -1,0 +1,35 @@
+{
+  "command": "Depodaki kırmızı zımbayı resepsiyon masasına getir",
+  "status": "ok",
+  "clarification_question": null,
+  "steps": [
+    {
+      "id": 1,
+      "action": "navigate",
+      "args": {
+        "target": "depo rafı"
+      }
+    },
+    {
+      "id": 2,
+      "action": "pick",
+      "args": {
+        "object": "kırmızı zımba"
+      }
+    },
+    {
+      "id": 3,
+      "action": "navigate",
+      "args": {
+        "target": "resepsiyon masası"
+      }
+    },
+    {
+      "id": 4,
+      "action": "place",
+      "args": {
+        "target": "resepsiyon masası"
+      }
+    }
+  ]
+}

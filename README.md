@@ -31,7 +31,7 @@ Düzenli ilerleme kaydının asıl yeri bu dosyanın [09](#ilerleme) bölümüd�
 | Zeliha Ilgın Güven | [zelihaguven](https://github.com/zelihaguven) | [Zeliha_Ilgin_Guven_CV.pdf](cv/Zeliha_Ilgin_Guven_CV.pdf) |
 | Neslihan Özdemir | [Neslihan-Ozdemir](https://github.com/Neslihan-Ozdemir) | [Neslihan_Özdemir_Cv.pdf](cv/Neslihan_Özdemir_Cv.pdf) |
 | Tuğba Önen | [eklenecek] | `cv/` altına `Ad_Soyad_CV.pdf` kuralına göre eklenecek |
-| Buse Yılmaz | [eklenecek] | `cv/` altına `Ad_Soyad_CV.pdf` kuralına göre eklenecek |
+| Buse Yılmaz | [buse-yilmaz](https://github.com/buse-yilmaz) | [CV](cv/Buse_Yilmaz_CV.pdf) |
 
 Diğer üyelerin GitHub kullanıcı adları ve CV'leri eklenecektir.
 
@@ -319,6 +319,7 @@ Proje 16 Kasım – 20 Aralık 2026 arasında beş haftada tamamlanır.
 | 2026-11-12 | Proje planı ve 5 haftalık iş planı hazırlandı. Repo düzenlendi. Ortak veri formatları (`src/interfaces/`) ve sembolik dünya (`simulation/symbolic/`) yazıldı. | Simülasyon kararı katmanlı yapı olarak verildi (bkz. 06). Kod `interfaces-v1` PR'ında ekip incelemesini bekliyor. | Literatür taraması, Behavior Tree yürütücüsü |
 | 2026-11-13 | Behavior Tree ve simülasyon üzerine 6 kaynak okundu (bkz. 10). BT yürütücüsü (`src/execution/`) yazıldı. İki yeni sahne ve kapı kuralı eklendi. README güncellendi. 32 test geçiyor. | Testler, hafızasız kök Sequence'in tamamlanmış ara adımları tekrar çalıştırdığını gösterdi; kök hafızalı yapıldı (bkz. 04). AI2-THOR macOS testi yapılmadı. | AI2-THOR testi, PR'ın ekip onayıyla birleştirilmesi |
 | 2026-11-15 | AI2-THOR 5.0.0 macOS'ta (Apple Silicon, Rosetta) kuruldu ve `FloorPlan1` açıldı. `AI2ThorWorld` adaptörü (`simulation/ai2thor/`) yazıldı; `execute()` ile kupa taşıma planı AI2-THOR'da çalıştı. Kişi 3 için 15 görüntü ve görünen nesne listesi `data/images/` altına kaydedildi. README 06 ve 07 güncellendi. 37 test geçiyor (ai2thor kurulu değilken 32 geçer, AI2-THOR testleri atlanır). | Seviye 2 simülatörü AI2-THOR olarak kesinleşti. AI2-THOR Windows'ta denenmedi. | Değişikliklerin PR ile ekip onayına sunulması, Windows'ta atlama davranışının doğrulanması |
+| 2026-12-06 | Dil katmanı (PR #46): llm_client, komut→Plan yorumlayıcı, "sadece LLM" modu, 46 komutluk set; 92 gerçek LLM planı ve değerlendirmesi | 92/92 plan şemaya uygun, parafraz tutarlılığı %100; PR inceleme bekliyor | Rapor bölümü (#40), sonuçları Kişi 4 ile paylaşmak |
 
 ## 10 Araştırma kaynakları ve referanslar
 
@@ -335,3 +336,5 @@ Tam künyeler ve bağlantılar [references/README.md](references/README.md) dosy
 9. Izzo, R. A., Bardaro, G. ve Matteucci, M. (2024). *BTGenBot: Behavior Tree Generation for Robotic Tasks with Lightweight LLMs*. IROS 2024. arXiv:2403.12761. <https://arxiv.org/abs/2403.12761>
 10. Kambhampati, S. ve diğerleri (2024). *Position: LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks*. ICML 2024, PMLR 235. arXiv:2402.01817. <https://arxiv.org/abs/2402.01817>
 11. Kolve, E. ve diğerleri (2017). *AI2-THOR: An Interactive 3D Environment for Visual AI*. arXiv:1712.05474. <https://arxiv.org/abs/1712.05474>
+12. Ren, A. Z., Dixit, A., Bodrova, A. et al. (2023). Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners (KnowNo). CoRL 2023. arXiv:2307.01928. <https://arxiv.org/abs/2307.01928>
+13. Huang, W., Abbeel, P., Pathak, D., Mordatch, I. (2022). Language Models as Zero-Shot Planners: Extracting Actionable Knowledge for Embodied Agents. ICML 2022. arXiv:2201.07207. <https://arxiv.org/abs/2201.07207>

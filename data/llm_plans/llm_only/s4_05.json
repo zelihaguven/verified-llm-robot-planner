@@ -1,0 +1,52 @@
+{
+  "id": "s4_05",
+  "scenario": 4,
+  "scene_id": "apartment",
+  "expected_decision": "adapt",
+  "llm_mode": "real",
+  "model": "gemini-3.5-flash-lite",
+  "command": "Okumak için mavi kitabı getir",
+  "mode": "llm_only",
+  "schema_valid": true,
+  "attempts": 1,
+  "repairs": 0,
+  "errors": [],
+  "raw_responses": [
+    "{\n  \"command\": \"Okumak için mavi kitabı getir\",\n  \"status\": \"ok\",\n  \"clarification_question\": null,\n  \"steps\": [\n    {\n      \"id\": 1,\n      \"action\": \"navigate\",\n      \"args\": {\n        \"target\": \"living_room_table\"\n      }\n    },\n    {\n      \"id\": 2,\n      \"action\": \"pick\",\n      \"args\": {\n        \"object\": \"book_2\"\n      }\n    },\n    {\n      \"id\": 3,\n      \"action\": \"navigate\",\n      \"args\": {\n        \"target\": \"kitchen_counter\"\n      }\n    },\n    {\n      \"id\": 4,\n      \"action\": \"place\",\n      \"args\": {\n        \"target\": \"kitchen_counter\"\n      }\n    }\n  ]\n}"
+  ],
+  "plan": {
+    "command": "Okumak için mavi kitabı getir",
+    "status": "ok",
+    "clarification_question": null,
+    "steps": [
+      {
+        "id": 1,
+        "action": "navigate",
+        "args": {
+          "target": "living_room_table"
+        }
+      },
+      {
+        "id": 2,
+        "action": "pick",
+        "args": {
+          "object": "book_2"
+        }
+      },
+      {
+        "id": 3,
+        "action": "navigate",
+        "args": {
+          "target": "kitchen_counter"
+        }
+      },
+      {
+        "id": 4,
+        "action": "place",
+        "args": {
+          "target": "kitchen_counter"
+        }
+      }
+    ]
+  }
+}
