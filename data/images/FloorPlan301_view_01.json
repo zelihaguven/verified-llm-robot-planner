@@ -54,7 +54,7 @@
     {
       "objectId": "Dresser|-01.33|+00.01|-00.75",
       "objectType": "Dresser",
-      "pixels": 7739,
+      "pixels": 7735,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -181,7 +181,7 @@
     {
       "objectId": "Drawer|-01.31|+00.75|-00.92",
       "objectType": "Drawer",
-      "pixels": 1296,
+      "pixels": 1299,
       "pickupable": false,
       "openable": true,
       "isOpen": false,
@@ -232,7 +232,7 @@
     {
       "objectId": "AlarmClock|-01.28|+01.24|-00.47",
       "objectType": "AlarmClock",
-      "pixels": 990,
+      "pixels": 992,
       "pickupable": true,
       "openable": false,
       "isOpen": false,
@@ -358,12 +358,65 @@
     {
       "objectId": "Statue|-01.30|+01.24|-00.78",
       "objectType": "Statue",
-      "pixels": 525,
+      "pixels": 523,
       "pickupable": true,
       "openable": false,
       "isOpen": false,
       "parentReceptacles": [
         "Dresser|-01.33|+00.01|-00.75"
+      ]
+    },
+    {
+      "objectId": "Drawer|+02.82|+00.63|-01.18",
+      "objectType": "Drawer",
+      "pixels": 362,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "TissueBox|+02.32|+01.05|-01.38",
+      "objectType": "TissueBox",
+      "pixels": 307,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+02.48|+01.15|-01.38"
+      ]
+    },
+    {
+      "objectId": "Bowl|+02.45|+00.80|-01.21",
+      "objectType": "Bowl",
+      "pixels": 298,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Desk|+02.21|+00.01|-01.26"
+      ]
+    },
+    {
+      "objectId": "Mug|+02.82|+00.80|-01.22",
+      "objectType": "Mug",
+      "pixels": 163,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Desk|+02.21|+00.01|-01.26"
+      ]
+    },
+    {
+      "objectId": "Drawer|+02.82|+00.41|-01.18",
+      "objectType": "Drawer",
+      "pixels": 163,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.00|+00.00"
       ]
     }
   ]

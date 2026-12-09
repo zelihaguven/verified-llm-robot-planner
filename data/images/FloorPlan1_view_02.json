@@ -14,7 +14,7 @@
     {
       "objectId": "Floor|+00.00|+00.00|+00.00",
       "objectType": "Floor",
-      "pixels": 24732,
+      "pixels": 24733,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -43,13 +43,55 @@
     {
       "objectId": "Stool|+00.74|+00.00|+00.56",
       "objectType": "Stool",
-      "pixels": 1105,
+      "pixels": 1104,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
       "parentReceptacles": [
         "Floor|+00.00|+00.00|+00.00"
       ]
+    },
+    {
+      "objectId": "ShelvingUnit|+01.75|+00.01|-02.56",
+      "objectType": "ShelvingUnit",
+      "pixels": 455,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.00|+00.00"
+      ]
+    },
+    {
+      "objectId": "CreditCard|-00.46|+01.10|+00.87",
+      "objectType": "CreditCard",
+      "pixels": 114,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "Vase|+01.99|+00.56|-02.49",
+      "objectType": "Vase",
+      "pixels": 63,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.55|-02.56"
+      ]
+    },
+    {
+      "objectId": "Shelf|+01.75|+00.88|-02.56",
+      "objectType": "Shelf",
+      "pixels": 57,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
     }
   ]
 }

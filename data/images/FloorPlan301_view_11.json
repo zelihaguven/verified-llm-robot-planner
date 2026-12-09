@@ -45,7 +45,7 @@
     {
       "objectId": "Desk|+02.21|+00.01|-01.26",
       "objectType": "Desk",
-      "pixels": 6446,
+      "pixels": 6445,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -67,7 +67,7 @@
     {
       "objectId": "Shelf|+02.48|+00.92|-01.38",
       "objectType": "Shelf",
-      "pixels": 1612,
+      "pixels": 1613,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -107,13 +107,33 @@
     {
       "objectId": "Drawer|+02.82|+00.19|-01.18",
       "objectType": "Drawer",
-      "pixels": 502,
+      "pixels": 503,
       "pickupable": false,
       "openable": true,
       "isOpen": false,
       "parentReceptacles": [
         "Floor|+00.00|+00.00|+00.00"
       ]
+    },
+    {
+      "objectId": "BaseballBat|+02.84|+00.29|+01.82",
+      "objectType": "BaseballBat",
+      "pixels": 452,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.00|+00.00"
+      ]
+    },
+    {
+      "objectId": "Shelf|+02.48|+01.15|-01.38",
+      "objectType": "Shelf",
+      "pixels": 294,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
     }
   ]
 }

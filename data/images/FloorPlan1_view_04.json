@@ -128,6 +128,57 @@
       "openable": true,
       "isOpen": false,
       "parentReceptacles": []
+    },
+    {
+      "objectId": "Drawer|-01.56|+00.66|-00.20",
+      "objectType": "Drawer",
+      "pixels": 444,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Drawer|-01.56|+00.84|+00.20",
+      "objectType": "Drawer",
+      "pixels": 354,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Apple|-00.47|+01.15|+00.48",
+      "objectType": "Apple",
+      "pixels": 253,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "ButterKnife|-00.41|+01.11|-00.46",
+      "objectType": "ButterKnife",
+      "pixels": 95,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "GarbageCan|-01.94|00.00|+02.03",
+      "objectType": "GarbageCan",
+      "pixels": 82,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.00|+00.00"
+      ]
     }
   ]
 }

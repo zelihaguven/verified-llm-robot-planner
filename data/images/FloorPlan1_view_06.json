@@ -144,6 +144,17 @@
       "parentReceptacles": [
         "CounterTop|+00.69|+00.95|-02.48"
       ]
+    },
+    {
+      "objectId": "HousePlant|-01.95|+00.89|-02.52",
+      "objectType": "HousePlant",
+      "pixels": 57,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-01.87|+00.95|-01.21"
+      ]
     }
   ]
 }

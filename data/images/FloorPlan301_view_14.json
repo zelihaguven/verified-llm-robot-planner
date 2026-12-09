@@ -270,6 +270,92 @@
       "openable": true,
       "isOpen": false,
       "parentReceptacles": []
+    },
+    {
+      "objectId": "Drawer|+02.82|+00.19|-01.18",
+      "objectType": "Drawer",
+      "pixels": 486,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.00|+00.00"
+      ]
+    },
+    {
+      "objectId": "Drawer|+02.82|+00.41|-01.18",
+      "objectType": "Drawer",
+      "pixels": 475,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.00|+00.00"
+      ]
+    },
+    {
+      "objectId": "Drawer|+02.82|+00.63|-01.18",
+      "objectType": "Drawer",
+      "pixels": 464,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "DeskLamp|-01.32|+01.24|-00.99",
+      "objectType": "DeskLamp",
+      "pixels": 398,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Dresser|-01.33|+00.01|-00.75"
+      ]
+    },
+    {
+      "objectId": "BasketBall|+00.24|+00.13|-01.24",
+      "objectType": "BasketBall",
+      "pixels": 342,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.00|+00.00"
+      ]
+    },
+    {
+      "objectId": "TissueBox|+02.32|+01.05|-01.38",
+      "objectType": "TissueBox",
+      "pixels": 162,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+02.48|+01.15|-01.38"
+      ]
+    },
+    {
+      "objectId": "Mug|+02.82|+00.80|-01.22",
+      "objectType": "Mug",
+      "pixels": 97,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Desk|+02.21|+00.01|-01.26"
+      ]
+    },
+    {
+      "objectId": "Bowl|+02.45|+00.80|-01.21",
+      "objectType": "Bowl",
+      "pixels": 91,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Desk|+02.21|+00.01|-01.26"
+      ]
     }
   ]
 }

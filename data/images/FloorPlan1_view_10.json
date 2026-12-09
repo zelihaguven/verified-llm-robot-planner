@@ -14,7 +14,7 @@
     {
       "objectId": "Floor|+00.00|+00.00|+00.00",
       "objectType": "Floor",
-      "pixels": 23806,
+      "pixels": 23805,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -43,7 +43,7 @@
     {
       "objectId": "Stool|+00.70|+00.00|-00.51",
       "objectType": "Stool",
-      "pixels": 7306,
+      "pixels": 7307,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -130,6 +130,55 @@
       "pixels": 601,
       "pickupable": true,
       "openable": true,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "CounterTop|-01.87|+00.95|-01.21",
+      "objectType": "CounterTop",
+      "pixels": 364,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "LightSwitch|+02.33|+01.31|-00.16",
+      "objectType": "LightSwitch",
+      "pixels": 309,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Apple|-00.47|+01.15|+00.48",
+      "objectType": "Apple",
+      "pixels": 112,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "Drawer|-01.56|+00.84|-00.20",
+      "objectType": "Drawer",
+      "pixels": 76,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "ButterKnife|-00.41|+01.11|-00.46",
+      "objectType": "ButterKnife",
+      "pixels": 72,
+      "pickupable": true,
+      "openable": false,
       "isOpen": false,
       "parentReceptacles": [
         "CounterTop|-00.08|+01.15|00.00"

@@ -152,6 +152,48 @@
       "parentReceptacles": [
         "SideTable|-02.94|+00.00|-00.10"
       ]
+    },
+    {
+      "objectId": "Statue|-01.76|+00.73|-00.13",
+      "objectType": "Statue",
+      "pixels": 449,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-02.11|+00.00|-00.14"
+      ]
+    },
+    {
+      "objectId": "Chair|-01.34|+00.02|+01.43",
+      "objectType": "Chair",
+      "pixels": 207,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.38|+00.00"
+      ]
+    },
+    {
+      "objectId": "LightSwitch|-03.31|+01.34|-00.32",
+      "objectType": "LightSwitch",
+      "pixels": 135,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "RemoteControl|-02.58|+00.74|-00.15",
+      "objectType": "RemoteControl",
+      "pixels": 88,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-02.11|+00.00|-00.14"
+      ]
     }
   ]
 }

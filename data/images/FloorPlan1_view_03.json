@@ -14,7 +14,7 @@
     {
       "objectId": "Floor|+00.00|+00.00|+00.00",
       "objectType": "Floor",
-      "pixels": 29844,
+      "pixels": 29842,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -23,7 +23,7 @@
     {
       "objectId": "Stool|+00.74|+00.00|+00.56",
       "objectType": "Stool",
-      "pixels": 7786,
+      "pixels": 7788,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -145,6 +145,202 @@
       "isOpen": false,
       "parentReceptacles": [
         "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "HousePlant|-01.95|+00.89|-02.52",
+      "objectType": "HousePlant",
+      "pixels": 280,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-01.87|+00.95|-01.21"
+      ]
+    },
+    {
+      "objectId": "Drawer|+00.95|+00.22|-02.20",
+      "objectType": "Drawer",
+      "pixels": 252,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Drawer|+00.95|+00.56|-02.20",
+      "objectType": "Drawer",
+      "pixels": 252,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Drawer|+00.95|+00.39|-02.20",
+      "objectType": "Drawer",
+      "pixels": 252,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Shelf|+01.75|+00.17|-02.56",
+      "objectType": "Shelf",
+      "pixels": 247,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "CounterTop|-01.87|+00.95|-01.21",
+      "objectType": "CounterTop",
+      "pixels": 207,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "CounterTop|+00.69|+00.95|-02.48",
+      "objectType": "CounterTop",
+      "pixels": 198,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Drawer|+00.95|+00.83|-02.20",
+      "objectType": "Drawer",
+      "pixels": 196,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Sink|-01.90|+00.97|-01.50",
+      "objectType": "Sink",
+      "pixels": 190,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Drawer|+00.95|+00.71|-02.20",
+      "objectType": "Drawer",
+      "pixels": 168,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Bowl|+00.27|+01.10|-00.75",
+      "objectType": "Bowl",
+      "pixels": 146,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "Shelf|+01.75|+00.55|-02.56",
+      "objectType": "Shelf",
+      "pixels": 139,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Vase|+01.99|+00.56|-02.49",
+      "objectType": "Vase",
+      "pixels": 117,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.55|-02.56"
+      ]
+    },
+    {
+      "objectId": "Statue|+01.96|+00.18|-02.54",
+      "objectType": "Statue",
+      "pixels": 96,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.17|-02.56"
+      ]
+    },
+    {
+      "objectId": "Shelf|+01.75|+00.88|-02.56",
+      "objectType": "Shelf",
+      "pixels": 82,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Kettle|+01.04|+00.90|-02.60",
+      "objectType": "Kettle",
+      "pixels": 66,
+      "pickupable": true,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|+00.69|+00.95|-02.48"
+      ]
+    },
+    {
+      "objectId": "Tomato|-00.39|+01.14|-00.81",
+      "objectType": "Tomato",
+      "pixels": 66,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "Bottle|+01.54|+00.89|-02.54",
+      "objectType": "Bottle",
+      "pixels": 63,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.88|-02.56"
+      ]
+    },
+    {
+      "objectId": "Faucet|-02.15|+00.91|-01.50",
+      "objectType": "Faucet",
+      "pixels": 55,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Pot|-01.22|+00.90|-02.36",
+      "objectType": "Pot",
+      "pixels": 52,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-01.87|+00.95|-01.21"
       ]
     }
   ]

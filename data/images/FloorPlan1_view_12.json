@@ -216,6 +216,148 @@
       "openable": true,
       "isOpen": false,
       "parentReceptacles": []
+    },
+    {
+      "objectId": "Shelf|+01.75|+00.88|-02.56",
+      "objectType": "Shelf",
+      "pixels": 330,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Vase|+01.99|+00.56|-02.49",
+      "objectType": "Vase",
+      "pixels": 328,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.55|-02.56"
+      ]
+    },
+    {
+      "objectId": "Statue|+01.96|+00.18|-02.54",
+      "objectType": "Statue",
+      "pixels": 306,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.17|-02.56"
+      ]
+    },
+    {
+      "objectId": "Cabinet|-01.55|+00.50|-01.97",
+      "objectType": "Cabinet",
+      "pixels": 254,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Pot|-01.22|+00.90|-02.36",
+      "objectType": "Pot",
+      "pixels": 189,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-01.87|+00.95|-01.21"
+      ]
+    },
+    {
+      "objectId": "Bottle|+01.54|+00.89|-02.54",
+      "objectType": "Bottle",
+      "pixels": 172,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.88|-02.56"
+      ]
+    },
+    {
+      "objectId": "Kettle|+01.04|+00.90|-02.60",
+      "objectType": "Kettle",
+      "pixels": 171,
+      "pickupable": true,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|+00.69|+00.95|-02.48"
+      ]
+    },
+    {
+      "objectId": "Pan|+00.72|+00.90|-02.42",
+      "objectType": "Pan",
+      "pixels": 142,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|+00.69|+00.95|-02.48"
+      ]
+    },
+    {
+      "objectId": "StoveBurner|-00.47|+00.92|-02.37",
+      "objectType": "StoveBurner",
+      "pixels": 88,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "StoveBurner|-00.04|+00.92|-02.37",
+      "objectType": "StoveBurner",
+      "pixels": 79,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Potato|-01.66|+00.93|-02.15",
+      "objectType": "Potato",
+      "pixels": 78,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-01.87|+00.95|-01.21"
+      ]
+    },
+    {
+      "objectId": "StoveBurner|-00.47|+00.92|-02.58",
+      "objectType": "StoveBurner",
+      "pixels": 74,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Vase|+01.56|+00.56|-02.50",
+      "objectType": "Vase",
+      "pixels": 69,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.55|-02.56"
+      ]
+    },
+    {
+      "objectId": "StoveBurner|-00.04|+00.92|-02.58",
+      "objectType": "StoveBurner",
+      "pixels": 62,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
     }
   ]
 }

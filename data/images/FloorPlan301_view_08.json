@@ -14,7 +14,7 @@
     {
       "objectId": "Shelf|+01.80|+01.39|-01.38",
       "objectType": "Shelf",
-      "pixels": 23516,
+      "pixels": 23517,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -23,7 +23,7 @@
     {
       "objectId": "Desk|+02.21|+00.01|-01.26",
       "objectType": "Desk",
-      "pixels": 18106,
+      "pixels": 18100,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -34,7 +34,7 @@
     {
       "objectId": "Shelf|+02.70|+01.51|-01.38",
       "objectType": "Shelf",
-      "pixels": 16586,
+      "pixels": 16590,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -52,7 +52,7 @@
     {
       "objectId": "Shelf|+02.48|+00.92|-01.38",
       "objectType": "Shelf",
-      "pixels": 13631,
+      "pixels": 13633,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -90,7 +90,7 @@
     {
       "objectId": "Bowl|+02.45|+00.80|-01.21",
       "objectType": "Bowl",
-      "pixels": 1630,
+      "pixels": 1631,
       "pickupable": true,
       "openable": false,
       "isOpen": false,
@@ -107,6 +107,28 @@
       "isOpen": false,
       "parentReceptacles": [
         "Desk|+02.21|+00.01|-01.26"
+      ]
+    },
+    {
+      "objectId": "KeyChain|+01.74|+00.80|-01.29",
+      "objectType": "KeyChain",
+      "pixels": 230,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Desk|+02.21|+00.01|-01.26"
+      ]
+    },
+    {
+      "objectId": "Watch|+02.18|+00.82|-01.38",
+      "objectType": "Watch",
+      "pixels": 222,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+02.48|+00.92|-01.38"
       ]
     }
   ]

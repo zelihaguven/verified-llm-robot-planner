@@ -176,6 +176,68 @@
       "parentReceptacles": [
         "Floor|+00.00|+00.00|+00.00"
       ]
+    },
+    {
+      "objectId": "Drawer|-01.31|+01.03|-00.92",
+      "objectType": "Drawer",
+      "pixels": 494,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Drawer|-01.31|+01.03|-00.58",
+      "objectType": "Drawer",
+      "pixels": 494,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "DeskLamp|-01.32|+01.24|-00.99",
+      "objectType": "DeskLamp",
+      "pixels": 263,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Dresser|-01.33|+00.01|-00.75"
+      ]
+    },
+    {
+      "objectId": "AlarmClock|-01.28|+01.24|-00.47",
+      "objectType": "AlarmClock",
+      "pixels": 153,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Dresser|-01.33|+00.01|-00.75"
+      ]
+    },
+    {
+      "objectId": "Statue|-01.30|+01.24|-00.78",
+      "objectType": "Statue",
+      "pixels": 126,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Dresser|-01.33|+00.01|-00.75"
+      ]
+    },
+    {
+      "objectId": "CellPhone|-00.26|+00.56|+00.52",
+      "objectType": "CellPhone",
+      "pixels": 101,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Bed|-00.64|+00.01|+00.87"
+      ]
     }
   ]
 }

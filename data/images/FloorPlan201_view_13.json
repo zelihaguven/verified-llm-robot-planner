@@ -61,6 +61,17 @@
       "parentReceptacles": [
         "Floor|+00.00|+00.38|+00.00"
       ]
+    },
+    {
+      "objectId": "DeskLamp|-00.27|+00.70|+03.61",
+      "objectType": "DeskLamp",
+      "pixels": 184,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-00.25|+00.00|+03.37"
+      ]
     }
   ]
 }

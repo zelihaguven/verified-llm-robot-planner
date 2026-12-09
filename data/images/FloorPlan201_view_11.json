@@ -158,6 +158,61 @@
       "parentReceptacles": [
         "Floor|+00.00|+00.38|+00.00"
       ]
+    },
+    {
+      "objectId": "Shelf|-02.39|+00.24|+06.30",
+      "objectType": "Shelf",
+      "pixels": 428,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.38|+00.00"
+      ]
+    },
+    {
+      "objectId": "Bowl|-02.45|+00.60|+04.79",
+      "objectType": "Bowl",
+      "pixels": 178,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CoffeeTable|-02.33|+00.00|+04.92"
+      ]
+    },
+    {
+      "objectId": "Box|-03.36|+00.19|+06.43",
+      "objectType": "Box",
+      "pixels": 157,
+      "pickupable": true,
+      "openable": true,
+      "isOpen": true,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.38|+00.00"
+      ]
+    },
+    {
+      "objectId": "KeyChain|-00.27|+00.70|+03.13",
+      "objectType": "KeyChain",
+      "pixels": 104,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-00.25|+00.00|+03.37"
+      ]
+    },
+    {
+      "objectId": "TissueBox|-02.74|+00.72|+06.13",
+      "objectType": "TissueBox",
+      "pixels": 69,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "TVStand|-02.39|+00.01|+06.30"
+      ]
     }
   ]
 }
