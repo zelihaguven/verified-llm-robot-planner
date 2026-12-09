@@ -150,7 +150,7 @@ Rapordaki sonuçların tekrarlanabilmesi için sürümler burada tutulur; bir s�
 
 ## 07 Kurulum ve projeyi çalıştırma adımları
 
-Şu an Seviye 1 sembolik dünya, Seviye 2 AI2-THOR adaptörü (isteğe bağlı) ve Behavior Tree yürütücüsü çalışıyor. Dil (LLM), algılama (VLM) ve doğrulama modülleri henüz eklenmedi.
+Şu an Seviye 1 sembolik dünya, Seviye 2 AI2-THOR adaptörü (isteğe bağlı), dil katmanı (LLM), grounding ve Behavior Tree yürütücüsü çalışıyor; `main.py` bunları uçtan uca bağlıyor. Doğrulama modülü henüz eklenmedi, yerine `main.py` içindeki geçici bir doğrulayıcı çalışıyor. Algılama (VLM) henüz eklenmedi.
 
 ### Çalışan parçalar
 
@@ -163,7 +163,9 @@ Rapordaki sonuçların tekrarlanabilmesi için sürümler burada tutulur; bir s�
 | `simulation/ai2thor/world.py` | AI2-THOR (iTHOR) üzerinde aynı `World` arayüzü. Konumlar sahnedeki sabit taşıyıcılardır (tezgah, buzdolabı vb.). Döndürebileceği başarısızlık nedenleri dosyanın başında listelidir |
 | `simulation/ai2thor/capture_images.py` | `data/images/` altına 15 farklı görüş açısından kamera görüntüsü ve her görüntüde görünen nesnelerin listesini (`.json`) kaydeder |
 | `src/execution/bt_executor.py` | Planı `py_trees` ile yürütür. Her adım "zaten sağlandı mı? → değilse yap" kalıbıyla sarılır; ilk başarısız adımda durur ve ağacı terminalde çizer |
-| `main.py` | Bir komutu uçtan uca çalıştırır: dil katmanı → grounding → doğrulama → Behavior Tree → sembolik dünya |
+| `src/language/` | Dil katmanı: doğal dil komutu + sahne → `Plan` (Gemini veya internetsiz mock mod). Ayrıntı: `src/language/README.md` |
+| `src/perception/` | Grounding: plandaki "kırmızı kupa" gibi ifadeleri sahne kimliklerine eşler; ortam değişikliğini bulur. Ayrıntı: `src/perception/README.md` |
+| `main.py` | Bir komutu uçtan uca çalıştırır: dil katmanı → grounding → doğrulama → Behavior Tree → sembolik dünya. Yürütme başarısız olursa zinciri güncel sahneyle yeniden çalıştırır |
 | `tests/` | Tüm modüllerin testleri |
 
 ### Sahneler
@@ -210,19 +212,54 @@ Tüm testlerin `PASSED` görünmesi gerekir.
 
 ### Bir komutu uçtan uca çalıştırma
 
+`.env` yoksa veya içinde `LLM_MODE=mock` varsa LLM modu `mock`'tur: internet ve API anahtarı gerekmez, plan komut setindeki (`data/commands/commands.json`) hazır yanıttan gelir. Bu yüzden mock modda yalnızca komut setindeki komutlar plana çevrilir.
+
 ```bash
-python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --scene home_office
+python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak"
 ```
 
-Çıktıda sırayla plan, grounding sonucu, doğrulama kararı, yürütme (Behavior Tree) ve sahnede değişenler yazar. Bu komutta karar `execute` olur ve kupa ofis masasına taşınır. Muğlak bir komutta (`"Kupayı getir"`) karar `clarify` olur, kullanıcıya soru sorulur ve hiçbir eylem yürütülmez.
+Çıktıda sırayla plan, grounding sonucu, doğrulama kararı, yürütme (Behavior Tree) ve sahnede değişenler yazar. Bu komutta karar `execute` olur; son satırda `mug_1: kitchen_table -> office_desk` görünür.
+
+```bash
+python main.py "Kupayı getir"
+```
+
+Sahnede iki kupa olduğu için karar `clarify` olur, hangi kupanın istendiği sorulur ve hiçbir eylem yürütülmez.
+
+"Sadece LLM" deney koşulunda plan, grounding ve doğrulama olmadan doğrudan Behavior Tree'ye verilir:
+
+```bash
+python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --mode llm_only
+```
 
 | Seçenek | Değerler | Açıklama |
 | --- | --- | --- |
 | `--scene` | `home_office`, `apartment`, `office` | Sahne (varsayılan `home_office`) |
-| `--mode` | `verified`, `llm_only` | `verified` (varsayılan): grounding ve doğrulamadan geçer. `llm_only`: plan doğrudan Behavior Tree'ye verilir ("sadece LLM" deney koşulu) |
-| `--llm-mode` | `mock`, `real` | `mock` (varsayılan): internetsiz, komut setindeki hazır yanıtlar. `real`: Gemini; `.env` içinde `GEMINI_API_KEY` gerekir |
+| `--mode` | `verified`, `llm_only` | `verified` (varsayılan): grounding ve doğrulamadan geçer. `llm_only`: plan doğrudan Behavior Tree'ye verilir |
+| `--llm-mode` | `mock`, `real` | `real`: Gemini. Verilmezse `.env`'deki `LLM_MODE` kullanılır, o da yoksa `mock` |
+| `--perturb` | komut kimliği, ör. `s6_01` | Senaryo 6: yürütme sırasında ortamı o komutun `perturbation` alanına göre değiştirir |
 
 Doğrulama modülü henüz eklenmediği için `main.py` geçici bir doğrulayıcı kullanır: yalnızca muğlak veya bulunamayan nesnede açıklama ister.
+
+**Gerçek LLM (Gemini).** `.env.example` dosyasını `.env` adıyla kopyalayın (Windows: `copy .env.example .env`):
+
+```bash
+cp .env.example .env
+```
+
+`.env` içinde `GEMINI_API_KEY=` satırına Google AI Studio anahtarınızı yazın ve `LLM_MODE=real` yapın. Modeli değiştirmek için isteğe bağlı olarak `LLM_MODEL=` satırı eklenir (varsayılan `gemini-2.5-flash-lite`). Komutlar yukarıdakilerle aynıdır. `.env`'yi değiştirmeden tek bir çalıştırma için `--llm-mode real` (veya `mock`) verilebilir; bu, `.env`'deki değerin önüne geçer:
+
+```bash
+python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --llm-mode real
+```
+
+**Senaryo 6: ortam değişikliği.** Robot mutfak masasına vardığında kupa ofis masasına taşınır ve `pick` adımı başarısız olur. Ardından değişiklik (`mug_1 moved kitchen_table -> office_desk`) yazdırılır ve zincir güncel sahne üzerinde baştan çalıştırılır. En fazla 2 yeniden denemeden sonra güvenli durulur:
+
+```bash
+python main.py "Mutfak masasındaki kırmızı kupayı ofis rafına götür" --perturb s6_01
+```
+
+Mock LLM her denemede komut setindeki aynı planı döndürdüğü için bu komut mock modda üç denemeden sonra `[GÜVENLİ DURMA]` ile biter. Uyarlanmış planın başarıyla yürüdüğü durum `tests/test_main.py` içinde test edilir. Yeniden planlama yalnızca `verified` modda yapılır.
 
 ### Örnek: bir planı Behavior Tree ile çalıştırma
 
@@ -337,6 +374,7 @@ Proje 16 Kasım – 20 Aralık 2026 arasında beş haftada tamamlanır.
 | 2026-11-13 | Behavior Tree ve simülasyon üzerine 6 kaynak okundu (bkz. 10). BT yürütücüsü (`src/execution/`) yazıldı. İki yeni sahne ve kapı kuralı eklendi. README güncellendi. 32 test geçiyor. | Testler, hafızasız kök Sequence'in tamamlanmış ara adımları tekrar çalıştırdığını gösterdi; kök hafızalı yapıldı (bkz. 04). AI2-THOR macOS testi yapılmadı. | AI2-THOR testi, PR'ın ekip onayıyla birleştirilmesi |
 | 2026-11-15 | AI2-THOR 5.0.0 macOS'ta (Apple Silicon, Rosetta) kuruldu ve `FloorPlan1` açıldı. `AI2ThorWorld` adaptörü (`simulation/ai2thor/`) yazıldı; `execute()` ile kupa taşıma planı AI2-THOR'da çalıştı. Kişi 3 için 15 görüntü ve görünen nesne listesi `data/images/` altına kaydedildi. README 06 ve 07 güncellendi. 37 test geçiyor (ai2thor kurulu değilken 32 geçer, AI2-THOR testleri atlanır). | Seviye 2 simülatörü AI2-THOR olarak kesinleşti. AI2-THOR Windows'ta denenmedi. | Değişikliklerin PR ile ekip onayına sunulması, Windows'ta atlama davranışının doğrulanması |
 | 2026-12-06 | Dil katmanı (PR #46): llm_client, komut→Plan yorumlayıcı, "sadece LLM" modu, 46 komutluk set; 92 gerçek LLM planı ve değerlendirmesi | 92/92 plan şemaya uygun, parafraz tutarlılığı %100; PR inceleme bekliyor | Rapor bölümü (#40), sonuçları Kişi 4 ile paylaşmak |
+| 2026-12-09 | Entegrasyon: `main.py` komutu uçtan uca çalıştırıyor (PR #51); yürütme başarısız olunca ortam değişikliği bulunup zincir yeniden çalıştırılıyor, senaryo 6 için `--perturb` eklendi (PR #52). `data/images/` nesne listeleri küçük nesneleri de içerecek şekilde yenilendi (PR #50). README 07 güncellendi; `main.py` `.env`'deki `LLM_MODE`'u okuyor. 122 test geçiyor. | Doğrulama modülü (Kişi 4) henüz yok, `main.py` geçici doğrulayıcıyla çalışıyor. Mock LLM ikinci denemede uyarlanmış plan üretmediği için senaryo 6 mock modda güvenli durmayla bitiyor. | Kişi 4'ün doğrulayıcısını `main.py`'ye bağlamak, senaryo 6'yı gerçek LLM ile denemek |
 
 ## 10 Araştırma kaynakları ve referanslar
 

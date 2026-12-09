@@ -6,6 +6,7 @@ Kullanım (depo kökünden):
     python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --scene home_office
     python main.py "Kupayı getir" --scene home_office --mode llm_only
     python main.py "..." --scene home_office --llm-mode real      # Gemini, .env'de GEMINI_API_KEY
+    (--llm-mode verilmezse .env'deki LLM_MODE kullanılır; o da yoksa mock)
     python main.py "Mutfak masasındaki kırmızı kupayı ofis rafına götür" --perturb s6_01   # senaryo 6
 
 Modlar:
@@ -236,7 +237,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("command", help="Doğal dil komutu (tırnak içinde)")
     parser.add_argument("--scene", default="home_office", help="Sahne kimliği (simulation/symbolic/scenes)")
     parser.add_argument("--mode", choices=["verified", "llm_only"], default="verified")
-    parser.add_argument("--llm-mode", choices=["mock", "real"], default="mock")
+    parser.add_argument("--llm-mode", choices=["mock", "real"], default=None,
+                        help=".env'deki LLM_MODE'u bu çalıştırma için geçersiz kılar (ikisi de yoksa mock)")
     parser.add_argument("--perturb", metavar="KOMUT_ID",
                         help="Senaryo 6: commands.json'daki bu komutun perturbation alanına göre ortamı değiştir")
     args = parser.parse_args(argv)
