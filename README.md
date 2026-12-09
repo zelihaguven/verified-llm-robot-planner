@@ -163,6 +163,7 @@ Rapordaki sonuçların tekrarlanabilmesi için sürümler burada tutulur; bir s�
 | `simulation/ai2thor/world.py` | AI2-THOR (iTHOR) üzerinde aynı `World` arayüzü. Konumlar sahnedeki sabit taşıyıcılardır (tezgah, buzdolabı vb.). Döndürebileceği başarısızlık nedenleri dosyanın başında listelidir |
 | `simulation/ai2thor/capture_images.py` | `data/images/` altına 15 farklı görüş açısından kamera görüntüsü ve her görüntüde görünen nesnelerin listesini (`.json`) kaydeder |
 | `src/execution/bt_executor.py` | Planı `py_trees` ile yürütür. Her adım "zaten sağlandı mı? → değilse yap" kalıbıyla sarılır; ilk başarısız adımda durur ve ağacı terminalde çizer |
+| `main.py` | Bir komutu uçtan uca çalıştırır: dil katmanı → grounding → doğrulama → Behavior Tree → sembolik dünya |
 | `tests/` | Tüm modüllerin testleri |
 
 ### Sahneler
@@ -206,6 +207,22 @@ pytest -v
 ```
 
 Tüm testlerin `PASSED` görünmesi gerekir.
+
+### Bir komutu uçtan uca çalıştırma
+
+```bash
+python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --scene home_office
+```
+
+Çıktıda sırayla plan, grounding sonucu, doğrulama kararı, yürütme (Behavior Tree) ve sahnede değişenler yazar. Bu komutta karar `execute` olur ve kupa ofis masasına taşınır. Muğlak bir komutta (`"Kupayı getir"`) karar `clarify` olur, kullanıcıya soru sorulur ve hiçbir eylem yürütülmez.
+
+| Seçenek | Değerler | Açıklama |
+| --- | --- | --- |
+| `--scene` | `home_office`, `apartment`, `office` | Sahne (varsayılan `home_office`) |
+| `--mode` | `verified`, `llm_only` | `verified` (varsayılan): grounding ve doğrulamadan geçer. `llm_only`: plan doğrudan Behavior Tree'ye verilir ("sadece LLM" deney koşulu) |
+| `--llm-mode` | `mock`, `real` | `mock` (varsayılan): internetsiz, komut setindeki hazır yanıtlar. `real`: Gemini; `.env` içinde `GEMINI_API_KEY` gerekir |
+
+Doğrulama modülü henüz eklenmediği için `main.py` geçici bir doğrulayıcı kullanır: yalnızca muğlak veya bulunamayan nesnede açıklama ister.
 
 ### Örnek: bir planı Behavior Tree ile çalıştırma
 
