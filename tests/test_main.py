@@ -65,8 +65,8 @@ def test_ambiguous_grounding_is_clarified():
 
 
 def test_cli_returns_zero_for_success_and_clarify(capsys):
-    assert main.main([S1_01.command, "--scene", "home_office"]) == 0
-    assert main.main([S2_01.command, "--scene", "home_office"]) == 0
+    assert main.main([S1_01.command, "--scene", "home_office", "--llm-mode", "mock"]) == 0
+    assert main.main([S2_01.command, "--scene", "home_office", "--llm-mode", "mock"]) == 0
     printed = capsys.readouterr().out
     assert "karar: execute" in printed and "karar: clarify" in printed
 
@@ -137,5 +137,29 @@ def test_s6_01_safe_stop_after_two_retries(monkeypatch):
 
 
 def test_cli_perturb_returns_one_on_safe_stop(capsys):
-    assert main.main([S6_01.command, "--perturb", "s6_01"]) == 1
+    assert main.main([S6_01.command, "--perturb", "s6_01", "--llm-mode", "mock"]) == 1
     assert "GÜVENLİ DURMA" in capsys.readouterr().out
+
+
+# --- LLM modu: --llm-mode verilmezse .env'deki LLM_MODE --------------------------
+
+def cli_llm_mode(monkeypatch, argv) -> str:
+    seen = {}
+
+    def fake_run(command, scene_id, mode, client, perturbation=None):
+        seen["mode"] = client.mode
+        return {"verification": None, "execution": None}
+
+    monkeypatch.setattr(main, "run", fake_run)
+    main.main([S1_01.command, *argv])
+    return seen["mode"]
+
+
+def test_cli_uses_llm_mode_from_env_when_flag_missing(monkeypatch):
+    monkeypatch.setenv("LLM_MODE", "real")
+    assert cli_llm_mode(monkeypatch, []) == "real"
+
+
+def test_cli_flag_overrides_env_llm_mode(monkeypatch):
+    monkeypatch.setenv("LLM_MODE", "real")
+    assert cli_llm_mode(monkeypatch, ["--llm-mode", "mock"]) == "mock"

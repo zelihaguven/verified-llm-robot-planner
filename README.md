@@ -212,7 +212,7 @@ Tüm testlerin `PASSED` görünmesi gerekir.
 
 ### Bir komutu uçtan uca çalıştırma
 
-Varsayılan LLM modu `mock`'tur: internet ve API anahtarı gerekmez, plan komut setindeki (`data/commands/commands.json`) hazır yanıttan gelir. Bu yüzden mock modda yalnızca komut setindeki komutlar plana çevrilir.
+`.env` yoksa veya içinde `LLM_MODE=mock` varsa LLM modu `mock`'tur: internet ve API anahtarı gerekmez, plan komut setindeki (`data/commands/commands.json`) hazır yanıttan gelir. Bu yüzden mock modda yalnızca komut setindeki komutlar plana çevrilir.
 
 ```bash
 python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak"
@@ -236,7 +236,7 @@ python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --mode
 | --- | --- | --- |
 | `--scene` | `home_office`, `apartment`, `office` | Sahne (varsayılan `home_office`) |
 | `--mode` | `verified`, `llm_only` | `verified` (varsayılan): grounding ve doğrulamadan geçer. `llm_only`: plan doğrudan Behavior Tree'ye verilir |
-| `--llm-mode` | `mock`, `real` | `mock` (varsayılan) veya `real` (Gemini) |
+| `--llm-mode` | `mock`, `real` | `real`: Gemini. Verilmezse `.env`'deki `LLM_MODE` kullanılır, o da yoksa `mock` |
 | `--perturb` | komut kimliği, ör. `s6_01` | Senaryo 6: yürütme sırasında ortamı o komutun `perturbation` alanına göre değiştirir |
 
 Doğrulama modülü henüz eklenmediği için `main.py` geçici bir doğrulayıcı kullanır: yalnızca muğlak veya bulunamayan nesnede açıklama ister.
@@ -247,7 +247,7 @@ Doğrulama modülü henüz eklenmediği için `main.py` geçici bir doğrulayıc
 cp .env.example .env
 ```
 
-`.env` içinde `GEMINI_API_KEY=` satırına Google AI Studio anahtarınızı yazın. Modeli değiştirmek için isteğe bağlı olarak `LLM_MODEL=` satırı eklenir (varsayılan `gemini-2.5-flash-lite`). `main.py` gerçek LLM'i `--llm-mode real` verildiğinde kullanır; `.env`'deki `LLM_MODE` satırı `python -m src.language` içindir:
+`.env` içinde `GEMINI_API_KEY=` satırına Google AI Studio anahtarınızı yazın ve `LLM_MODE=real` yapın. Modeli değiştirmek için isteğe bağlı olarak `LLM_MODEL=` satırı eklenir (varsayılan `gemini-2.5-flash-lite`). Komutlar yukarıdakilerle aynıdır. `.env`'yi değiştirmeden tek bir çalıştırma için `--llm-mode real` (veya `mock`) verilebilir; bu, `.env`'deki değerin önüne geçer:
 
 ```bash
 python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --llm-mode real
