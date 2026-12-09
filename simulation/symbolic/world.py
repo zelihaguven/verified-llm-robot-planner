@@ -101,6 +101,18 @@ class SymbolicWorld(World):
         obj.properties["open"] = is_open
         return SkillResult(success=True)
 
+    # --- Ortam değişikliği (senaryo 6) ---------------------------------------
+
+    def move_object(self, object_id: str, new_location: str) -> None:
+        """Nesneyi robot dışında biri taşımış gibi yeni konuma koyar (senaryo 6 canlandırması)."""
+        scene = self._require_scene()
+        obj = self._find_object(object_id)
+        if obj is None:
+            raise ValueError(f"Bilinmeyen nesne: {object_id}")
+        if all(loc.id != new_location for loc in scene.locations):
+            raise ValueError(f"Bilinmeyen konum: {new_location}")
+        obj.location = new_location
+
     # --- Yardımcılar --------------------------------------------------------
 
     def _require_scene(self) -> SceneGraph:
