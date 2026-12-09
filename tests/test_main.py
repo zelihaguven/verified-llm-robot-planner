@@ -1,4 +1,5 @@
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -146,7 +147,7 @@ def test_cli_perturb_returns_one_on_safe_stop(capsys):
 def cli_llm_mode(monkeypatch, argv) -> str:
     seen = {}
 
-    def fake_run(command, scene_id, mode, client, perturbation=None):
+    def fake_run(command, scene_id, mode, client, **kwargs):
         seen["mode"] = client.mode
         return {"verification": None, "execution": None}
 
@@ -163,3 +164,45 @@ def test_cli_uses_llm_mode_from_env_when_flag_missing(monkeypatch):
 def test_cli_flag_overrides_env_llm_mode(monkeypatch):
     monkeypatch.setenv("LLM_MODE", "real")
     assert cli_llm_mode(monkeypatch, ["--llm-mode", "mock"]) == "mock"
+
+
+# --- Dünya seçimi: --world symbolic|ai2thor (issue #22) ---------------------------
+
+def test_cli_world_defaults_to_symbolic_home_office(monkeypatch):
+    seen = {}
+
+    def fake_run(command, scene_id, mode, client, world=None, **kwargs):
+        seen.update(scene_id=scene_id, world=world)
+        return {"verification": None, "execution": None}
+
+    monkeypatch.setattr(main, "run", fake_run)
+    main.main([S1_01.command, "--llm-mode", "mock"])
+    assert seen["scene_id"] == "home_office" and isinstance(seen["world"], SymbolicWorld)
+
+
+def test_cli_perturb_is_rejected_for_ai2thor_before_opening_it(monkeypatch):
+    monkeypatch.setattr(main, "_make_world", lambda *a: pytest.fail("dünya açılmamalıydı"))
+    with pytest.raises(SystemExit):
+        main.main([S6_01.command, "--world", "ai2thor", "--perturb", "s6_01", "--llm-mode", "mock"])
+
+
+def test_scenario_1_runs_in_ai2thor_floorplan1():
+    pytest.importorskip("ai2thor")  # kurulu değilse atlanır
+    from simulation.ai2thor.world import AI2ThorWorld
+
+    source, target = "CounterTop|-01.87|+00.95|-01.21", "CounterTop|+00.69|+00.95|-02.48"
+    world = AI2ThorWorld("FloorPlan1")
+    try:
+        mug = next(o.id for o in world.get_scene_graph().objects if o.type == "Mug")
+        steps = [{"id": 1, "action": "navigate", "args": {"target": source}},
+                 {"id": 2, "action": "pick", "args": {"object": mug}},
+                 {"id": 3, "action": "navigate", "args": {"target": target}},
+                 {"id": 4, "action": "place", "args": {"target": target}}]
+        reply = json.dumps({"command": "Kupayı öbür tezgaha taşı", "status": "ok", "steps": steps})
+        client = SimpleNamespace(mode="scripted", generate=lambda prompt, **kwargs: reply)
+        out = main.run("Kupayı öbür tezgaha taşı", "FloorPlan1", "llm_only", client,
+                       log=lambda _: None, world=world)
+        assert out["execution"].success
+        assert next(o.location for o in world.get_scene_graph().objects if o.id == mug) == target
+    finally:
+        world.close()

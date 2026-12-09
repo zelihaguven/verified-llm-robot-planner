@@ -8,6 +8,11 @@ Kullanım (depo kökünden):
     python main.py "..." --scene home_office --llm-mode real      # Gemini, .env'de GEMINI_API_KEY
     (--llm-mode verilmezse .env'deki LLM_MODE kullanılır; o da yoksa mock)
     python main.py "Mutfak masasındaki kırmızı kupayı ofis rafına götür" --perturb s6_01   # senaryo 6
+    python main.py "<komut>" --world ai2thor --mode llm_only --llm-mode real   # AI2-THOR FloorPlan1
+
+Dünyalar: symbolic (varsayılan, sahne home_office) veya ai2thor (AI2-THOR, sahne FloorPlan1; ai2thor
+paketi gerekir). Grounding AI2-THOR konumlarının Türkçe adlarını henüz bilmediği için ai2thor'da
+llm_only modu kullanılır.
 
 Modlar:
     verified (varsayılan): plan grounding ve doğrulamadan geçer, yalnızca "execute" kararında yürütülür.
@@ -34,6 +39,7 @@ from src.interfaces import (
     SkillResult,
     VerificationIssue,
     VerificationResult,
+    World,
 )
 from src.language import CommandInterpreter
 from src.language.commands import Perturbation, load_commands
@@ -104,7 +110,7 @@ def _scene_changes(before: SceneGraph, after: SceneGraph) -> list[str]:
 
 
 def _run_chain(command: str, scene_id: str, mode: str, interpreter: CommandInterpreter,
-               world: SymbolicWorld, log: Callable[[str], None]) -> dict:
+               world: World, log: Callable[[str], None]) -> dict:
     """Zinciri dünyanın şu anki sahnesi üzerinde bir kez çalıştırır (dil -> ... -> yürütme)."""
     scene = world.get_scene_graph()
     out = {"plan": None, "grounding": None, "verification": None, "execution": None}
@@ -147,7 +153,7 @@ def _run_chain(command: str, scene_id: str, mode: str, interpreter: CommandInter
     return out
 
 
-def _watch_skills(world: SymbolicWorld, state: dict, perturbation: Perturbation | None,
+def _watch_skills(world: World, state: dict, perturbation: Perturbation | None,
                   log: Callable[[str], None]) -> None:
     """Dünyanın execute_skill'ini sarar.
 
@@ -176,7 +182,7 @@ def _watch_skills(world: SymbolicWorld, state: dict, perturbation: Perturbation 
 
 def run(command: str, scene_id: str = "home_office", mode: str = "verified",
         client: LLMClient | None = None, log: Callable[[str], None] = print,
-        perturbation: Perturbation | None = None) -> dict:
+        perturbation: Perturbation | None = None, world: World | None = None) -> dict:
     """Komutu çalıştırır; her aşamayı ``log`` ile yazar ve ara sonuçları döndürür.
 
     verified modda yürütme başarısız olursa güncel sahnedeki değişiklikler bulunur ve zincir
@@ -186,15 +192,16 @@ def run(command: str, scene_id: str = "home_office", mode: str = "verified",
     Dönen sözlük: son denemenin plan, grounding, verification, execution (yürütülmediyse None)
     değerleri; ayrıca executions (tüm yürütme sonuçları), changes (bulunan ortam değişiklikleri),
     safe_stop (güvenli durma nedeni veya None) ve world.
+    ``world`` verilmezse ``SymbolicWorld(scene_id)`` kullanılır; verilen dünyayı çağıran kapatır.
     """
     client = client or LLMClient(mode="mock")
-    world = SymbolicWorld(scene_id)
+    world = world or SymbolicWorld(scene_id)
     state = {"belief": world.get_scene_graph()}
     _watch_skills(world, state, perturbation, log)
     interpreter = CommandInterpreter(client=client, mode=mode)
     out = {"executions": [], "changes": [], "safe_stop": None, "world": world}
     log(f"Komut: {command}")
-    log(f"Sahne: {scene_id} | Mod: {mode} | LLM: {client.mode}"
+    log(f"Dünya: {type(world).__name__} | Sahne: {scene_id} | Mod: {mode} | LLM: {client.mode}"
         + (f" | ortam değişikliği: {perturbation.object} -> {perturbation.new_location}" if perturbation else ""))
 
     for attempt in range(MAX_RETRIES + 1):
@@ -232,22 +239,45 @@ def _perturbation_for(command_id: str) -> Perturbation:
     return record.perturbation
 
 
+DEFAULT_SCENES = {"symbolic": "home_office", "ai2thor": "FloorPlan1"}
+
+
+def _make_world(name: str, scene_id: str) -> World:
+    if name == "ai2thor":
+        # ai2thor paketi yalnızca burada (AI2ThorWorld.reset içinde) gerekir
+        from simulation.ai2thor.world import AI2ThorWorld
+        return AI2ThorWorld(scene_id)
+    return SymbolicWorld(scene_id)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Komutu uçtan uca çalıştırır: dil -> grounding -> doğrulama -> BT")
     parser.add_argument("command", help="Doğal dil komutu (tırnak içinde)")
-    parser.add_argument("--scene", default="home_office", help="Sahne kimliği (simulation/symbolic/scenes)")
+    parser.add_argument("--world", choices=["symbolic", "ai2thor"], default="symbolic",
+                        help="symbolic (varsayılan) veya ai2thor (AI2-THOR, ai2thor paketi gerekir)")
+    parser.add_argument("--scene", default=None,
+                        help="Sahne kimliği (varsayılan: symbolic için home_office, ai2thor için FloorPlan1)")
     parser.add_argument("--mode", choices=["verified", "llm_only"], default="verified")
     parser.add_argument("--llm-mode", choices=["mock", "real"], default=None,
                         help=".env'deki LLM_MODE'u bu çalıştırma için geçersiz kılar (ikisi de yoksa mock)")
     parser.add_argument("--perturb", metavar="KOMUT_ID",
                         help="Senaryo 6: commands.json'daki bu komutun perturbation alanına göre ortamı değiştir")
     args = parser.parse_args(argv)
+    if args.perturb and args.world != "symbolic":
+        parser.error("--perturb yalnızca --world symbolic ile kullanılabilir")
+    scene_id = args.scene or DEFAULT_SCENES[args.world]
 
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # Windows konsolunda Türkçe karakterler için
 
     perturbation = _perturbation_for(args.perturb) if args.perturb else None
-    out = run(args.command, args.scene, args.mode, LLMClient(mode=args.llm_mode), perturbation=perturbation)
+    world = _make_world(args.world, scene_id)
+    try:
+        out = run(args.command, scene_id, args.mode, LLMClient(mode=args.llm_mode),
+                  perturbation=perturbation, world=world)
+    finally:
+        if hasattr(world, "close"):
+            world.close()   # AI2-THOR: Unity sürecini kapat
     verification, execution = out["verification"], out["execution"]
     if verification is not None and verification.decision == "clarify":
         return 0
