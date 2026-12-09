@@ -1,9 +1,13 @@
+import json
+
 import pytest
 
 import main
 from simulation.symbolic.world import SymbolicWorld
 from src.common.llm_client import LLMClient
-from src.language.commands import find_command
+from src.language.commands import find_command, load_commands
+from src.language.lexicon import id_to_mention
+from src.perception.scene_update import SceneChange
 
 S1_01 = find_command("Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak")
 S2_01 = find_command("Kupayı getir", scene_id="home_office")
@@ -65,3 +69,73 @@ def test_cli_returns_zero_for_success_and_clarify(capsys):
     assert main.main([S2_01.command, "--scene", "home_office"]) == 0
     printed = capsys.readouterr().out
     assert "karar: execute" in printed and "karar: clarify" in printed
+
+
+# --- Yürütme hatası -> yeniden planlama döngüsü (issue #21, senaryo 6) ---------
+
+S6_01 = next(c for c in load_commands() if c.id == "s6_01")
+
+
+class ScriptedClient:
+    """Her çağrıda sıradaki planı döndüren sahte LLM (mock LLM ikinci çağrıda da eski planı verirdi)."""
+
+    mode = "scripted"
+
+    def __init__(self, *step_lists):
+        scene = SymbolicWorld("home_office").get_scene_graph()
+        self.responses = [json.dumps({
+            "command": S6_01.command, "status": "ok", "clarification_question": None,
+            "steps": [{"id": s.id, "action": s.action,
+                       "args": {k: id_to_mention(v, scene) for k, v in s.args.items()}} for s in steps],
+        }, ensure_ascii=False) for steps in step_lists]
+        self.calls = 0
+
+    def generate(self, prompt, **kwargs):
+        self.calls += 1
+        return self.responses[self.calls - 1]
+
+
+def run_s6(client) -> dict:
+    return main.run(S6_01.command, "home_office", "verified", client, log=lambda _: None,
+                    perturbation=S6_01.perturbation)
+
+
+def test_s6_01_replans_after_environment_change():
+    client = ScriptedClient(S6_01.mock_llm.steps, S6_01.expected_adapted_steps)
+    out = run_s6(client)
+
+    first, last = out["executions"][0], out["execution"]
+    assert not first.success and first.failed_step == 2 and first.reason == "robot_not_at_object"
+    assert out["changes"] == [SceneChange(object_id="mug_1", kind="moved",
+                                          old="kitchen_table", new="office_desk")]
+    assert client.calls == 2
+    assert [s.model_dump() for s in out["verification"].grounded_steps] == \
+           [s.model_dump() for s in S6_01.expected_adapted_steps]
+    assert last.success and out["safe_stop"] is None
+    assert mug_location(out["world"]) == "office_shelf"
+
+
+def test_s6_01_safe_stop_after_two_retries(monkeypatch):
+    # Mock LLM her seferinde eski planı verir: kupa artık mutfak masasında olmadığı için her deneme düşer.
+    calls = []
+    original = SymbolicWorld.execute_skill
+
+    def counting(self, action, args):
+        calls.append(action)
+        return original(self, action, args)
+
+    monkeypatch.setattr(SymbolicWorld, "execute_skill", counting)
+    out = run_s6(LLMClient(mode="mock"))
+
+    assert len(out["executions"]) == main.MAX_RETRIES + 1
+    assert all(not r.success and r.failed_step == 2 for r in out["executions"])
+    assert out["safe_stop"] and "robot_not_at_object" in out["safe_stop"]
+    assert len(out["changes"]) == 1                  # değişiklik yalnızca bir kez bulunur
+    assert calls == ["navigate", "pick", "pick", "pick"]   # durduktan sonra başka eylem yok
+    assert mug_location(out["world"]) == "office_desk"
+    assert out["world"].get_scene_graph().robot.holding is None
+
+
+def test_cli_perturb_returns_one_on_safe_stop(capsys):
+    assert main.main([S6_01.command, "--perturb", "s6_01"]) == 1
+    assert "GÜVENLİ DURMA" in capsys.readouterr().out
