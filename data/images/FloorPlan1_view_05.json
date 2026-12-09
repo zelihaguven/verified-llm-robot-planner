@@ -146,6 +146,26 @@
       "parentReceptacles": [
         "CounterTop|-01.87|+00.95|-01.21"
       ]
+    },
+    {
+      "objectId": "PaperTowelRoll|-02.06|+01.01|-00.81",
+      "objectType": "PaperTowelRoll",
+      "pixels": 376,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-01.87|+00.95|-01.21"
+      ]
+    },
+    {
+      "objectId": "Sink|-01.90|+00.97|-01.50",
+      "objectType": "Sink",
+      "pixels": 138,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
     }
   ]
 }

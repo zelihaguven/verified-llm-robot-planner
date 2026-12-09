@@ -32,7 +32,7 @@
     {
       "objectId": "Drawer|-01.31|+01.03|-00.92",
       "objectType": "Drawer",
-      "pixels": 12412,
+      "pixels": 12411,
       "pickupable": false,
       "openable": true,
       "isOpen": false,
@@ -41,7 +41,7 @@
     {
       "objectId": "Dresser|-01.33|+00.01|-00.75",
       "objectType": "Dresser",
-      "pixels": 11431,
+      "pixels": 11434,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -94,12 +94,23 @@
     {
       "objectId": "DeskLamp|-01.32|+01.24|-00.99",
       "objectType": "DeskLamp",
-      "pixels": 1514,
+      "pixels": 1512,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
       "parentReceptacles": [
         "Dresser|-01.33|+00.01|-00.75"
+      ]
+    },
+    {
+      "objectId": "Drawer|-01.31|+00.45|-00.92",
+      "objectType": "Drawer",
+      "pixels": 469,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.00|+00.00"
       ]
     }
   ]

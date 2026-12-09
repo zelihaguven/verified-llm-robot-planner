@@ -74,7 +74,7 @@
     {
       "objectId": "ShelvingUnit|+01.75|+00.01|-02.56",
       "objectType": "ShelvingUnit",
-      "pixels": 1779,
+      "pixels": 1780,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -179,6 +179,97 @@
       "openable": true,
       "isOpen": false,
       "parentReceptacles": []
+    },
+    {
+      "objectId": "Pan|+00.72|+00.90|-02.42",
+      "objectType": "Pan",
+      "pixels": 454,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|+00.69|+00.95|-02.48"
+      ]
+    },
+    {
+      "objectId": "Shelf|+01.75|+00.55|-02.56",
+      "objectType": "Shelf",
+      "pixels": 344,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Vase|+01.99|+00.56|-02.49",
+      "objectType": "Vase",
+      "pixels": 325,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.55|-02.56"
+      ]
+    },
+    {
+      "objectId": "Shelf|+01.75|+00.88|-02.56",
+      "objectType": "Shelf",
+      "pixels": 322,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Bottle|+01.54|+00.89|-02.54",
+      "objectType": "Bottle",
+      "pixels": 263,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.88|-02.56"
+      ]
+    },
+    {
+      "objectId": "Shelf|+01.75|+00.17|-02.56",
+      "objectType": "Shelf",
+      "pixels": 221,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Statue|+01.96|+00.18|-02.54",
+      "objectType": "Statue",
+      "pixels": 213,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.17|-02.56"
+      ]
+    },
+    {
+      "objectId": "LightSwitch|+02.33|+01.31|-00.16",
+      "objectType": "LightSwitch",
+      "pixels": 75,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Vase|+01.56|+00.56|-02.50",
+      "objectType": "Vase",
+      "pixels": 51,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.55|-02.56"
+      ]
     }
   ]
 }

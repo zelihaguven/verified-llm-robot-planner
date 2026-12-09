@@ -23,7 +23,7 @@
     {
       "objectId": "Desk|+02.21|+00.01|-01.26",
       "objectType": "Desk",
-      "pixels": 19572,
+      "pixels": 19566,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -34,7 +34,7 @@
     {
       "objectId": "Shelf|+01.80|+01.39|-01.38",
       "objectType": "Shelf",
-      "pixels": 6198,
+      "pixels": 6200,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -65,7 +65,7 @@
     {
       "objectId": "Shelf|+01.80|+00.92|-01.38",
       "objectType": "Shelf",
-      "pixels": 2105,
+      "pixels": 2104,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -85,7 +85,7 @@
     {
       "objectId": "Drawer|+01.62|+00.63|-01.18",
       "objectType": "Drawer",
-      "pixels": 1595,
+      "pixels": 1597,
       "pickupable": false,
       "openable": true,
       "isOpen": false,
@@ -112,7 +112,7 @@
     {
       "objectId": "Shelf|+02.70|+01.51|-01.38",
       "objectType": "Shelf",
-      "pixels": 873,
+      "pixels": 875,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -141,7 +141,7 @@
     {
       "objectId": "Drawer|+01.94|+00.63|-01.18",
       "objectType": "Drawer",
-      "pixels": 766,
+      "pixels": 765,
       "pickupable": false,
       "openable": true,
       "isOpen": false,
@@ -161,7 +161,7 @@
     {
       "objectId": "Drawer|+01.62|+00.41|-01.18",
       "objectType": "Drawer",
-      "pixels": 575,
+      "pixels": 573,
       "pickupable": false,
       "openable": true,
       "isOpen": false,
@@ -178,6 +178,101 @@
       "isOpen": false,
       "parentReceptacles": [
         "Floor|+00.00|+00.00|+00.00"
+      ]
+    },
+    {
+      "objectId": "TissueBox|+02.32|+01.05|-01.38",
+      "objectType": "TissueBox",
+      "pixels": 365,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+02.48|+01.15|-01.38"
+      ]
+    },
+    {
+      "objectId": "Bowl|+02.45|+00.80|-01.21",
+      "objectType": "Bowl",
+      "pixels": 334,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Desk|+02.21|+00.01|-01.26"
+      ]
+    },
+    {
+      "objectId": "LightSwitch|+02.66|+01.28|+01.90",
+      "objectType": "LightSwitch",
+      "pixels": 195,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Drawer|+02.82|+00.63|-01.18",
+      "objectType": "Drawer",
+      "pixels": 157,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Mug|+02.82|+00.80|-01.22",
+      "objectType": "Mug",
+      "pixels": 138,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Desk|+02.21|+00.01|-01.26"
+      ]
+    },
+    {
+      "objectId": "CreditCard|+01.78|+00.80|-01.19",
+      "objectType": "CreditCard",
+      "pixels": 98,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Desk|+02.21|+00.01|-01.26"
+      ]
+    },
+    {
+      "objectId": "KeyChain|+01.74|+00.80|-01.29",
+      "objectType": "KeyChain",
+      "pixels": 87,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Desk|+02.21|+00.01|-01.26"
+      ]
+    },
+    {
+      "objectId": "Drawer|+02.82|+00.41|-01.18",
+      "objectType": "Drawer",
+      "pixels": 85,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.00|+00.00"
+      ]
+    },
+    {
+      "objectId": "Pen|+01.93|+00.81|-01.18",
+      "objectType": "Pen",
+      "pixels": 56,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Desk|+02.21|+00.01|-01.26"
       ]
     }
   ]

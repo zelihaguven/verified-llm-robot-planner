@@ -34,7 +34,7 @@
     {
       "objectId": "Stool|+00.74|+00.00|+00.56",
       "objectType": "Stool",
-      "pixels": 8189,
+      "pixels": 8188,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -157,6 +157,121 @@
       "parentReceptacles": [
         "CounterTop|-01.87|+00.95|-01.21"
       ]
+    },
+    {
+      "objectId": "Bowl|+00.27|+01.10|-00.75",
+      "objectType": "Bowl",
+      "pixels": 456,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "HousePlant|-01.95|+00.89|-02.52",
+      "objectType": "HousePlant",
+      "pixels": 380,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-01.87|+00.95|-01.21"
+      ]
+    },
+    {
+      "objectId": "Bread|-00.52|+01.17|-00.03",
+      "objectType": "Bread",
+      "pixels": 360,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "Sink|-01.90|+00.97|-01.50",
+      "objectType": "Sink",
+      "pixels": 239,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Toaster|-01.84|+00.90|+00.13",
+      "objectType": "Toaster",
+      "pixels": 192,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-01.87|+00.95|-01.21"
+      ]
+    },
+    {
+      "objectId": "StoveBurner|-00.47|+00.92|-02.37",
+      "objectType": "StoveBurner",
+      "pixels": 129,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Pot|-01.22|+00.90|-02.36",
+      "objectType": "Pot",
+      "pixels": 115,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-01.87|+00.95|-01.21"
+      ]
+    },
+    {
+      "objectId": "Tomato|-00.39|+01.14|-00.81",
+      "objectType": "Tomato",
+      "pixels": 83,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "Apple|-00.47|+01.15|+00.48",
+      "objectType": "Apple",
+      "pixels": 77,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "Lettuce|-01.81|+00.97|-00.94",
+      "objectType": "Lettuce",
+      "pixels": 76,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-01.87|+00.95|-01.21"
+      ]
+    },
+    {
+      "objectId": "StoveKnob|-00.33|+00.88|-02.19",
+      "objectType": "StoveKnob",
+      "pixels": 54,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
     }
   ]
 }

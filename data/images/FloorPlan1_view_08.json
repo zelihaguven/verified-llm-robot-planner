@@ -153,7 +153,7 @@
     {
       "objectId": "ShelvingUnit|+01.75|+00.01|-02.56",
       "objectType": "ShelvingUnit",
-      "pixels": 1285,
+      "pixels": 1284,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -231,6 +231,166 @@
       "pixels": 506,
       "pickupable": false,
       "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Drawer|+00.95|+00.83|-02.20",
+      "objectType": "Drawer",
+      "pixels": 450,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Drawer|-01.56|+00.84|-00.20",
+      "objectType": "Drawer",
+      "pixels": 413,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Sink|-01.90|+00.97|-01.50|SinkBasin",
+      "objectType": "SinkBasin",
+      "pixels": 314,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Tomato|-00.39|+01.14|-00.81",
+      "objectType": "Tomato",
+      "pixels": 306,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "Shelf|+01.75|+00.88|-02.56",
+      "objectType": "Shelf",
+      "pixels": 274,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Vase|+01.99|+00.56|-02.49",
+      "objectType": "Vase",
+      "pixels": 227,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.55|-02.56"
+      ]
+    },
+    {
+      "objectId": "Bottle|+01.54|+00.89|-02.54",
+      "objectType": "Bottle",
+      "pixels": 189,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Shelf|+01.75|+00.88|-02.56"
+      ]
+    },
+    {
+      "objectId": "Kettle|+01.04|+00.90|-02.60",
+      "objectType": "Kettle",
+      "pixels": 186,
+      "pickupable": true,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|+00.69|+00.95|-02.48"
+      ]
+    },
+    {
+      "objectId": "ButterKnife|-00.41|+01.11|-00.46",
+      "objectType": "ButterKnife",
+      "pixels": 161,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-00.08|+01.15|00.00"
+      ]
+    },
+    {
+      "objectId": "Faucet|-02.15|+00.91|-01.50",
+      "objectType": "Faucet",
+      "pixels": 159,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Drawer|-01.56|+00.66|-00.20",
+      "objectType": "Drawer",
+      "pixels": 134,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Pot|-01.22|+00.90|-02.36",
+      "objectType": "Pot",
+      "pixels": 130,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-01.87|+00.95|-01.21"
+      ]
+    },
+    {
+      "objectId": "Pan|+00.72|+00.90|-02.42",
+      "objectType": "Pan",
+      "pixels": 125,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|+00.69|+00.95|-02.48"
+      ]
+    },
+    {
+      "objectId": "SoapBottle|-01.99|+00.90|-02.03",
+      "objectType": "SoapBottle",
+      "pixels": 87,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CounterTop|-01.87|+00.95|-01.21"
+      ]
+    },
+    {
+      "objectId": "StoveBurner|-00.04|+00.92|-02.37",
+      "objectType": "StoveBurner",
+      "pixels": 82,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "StoveBurner|-00.47|+00.92|-02.37",
+      "objectType": "StoveBurner",
+      "pixels": 80,
+      "pickupable": false,
+      "openable": false,
       "isOpen": false,
       "parentReceptacles": []
     }

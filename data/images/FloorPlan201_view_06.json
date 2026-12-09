@@ -14,7 +14,7 @@
     {
       "objectId": "Sofa|-02.40|00.00|+03.42",
       "objectType": "Sofa",
-      "pixels": 42862,
+      "pixels": 42863,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -34,7 +34,7 @@
     {
       "objectId": "Curtains|-00.08|+02.42|+00.97",
       "objectType": "Curtains",
-      "pixels": 17598,
+      "pixels": 17599,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -65,7 +65,7 @@
     {
       "objectId": "Pillow|-03.15|+00.68|+03.42",
       "objectType": "Pillow",
-      "pixels": 1725,
+      "pixels": 1724,
       "pickupable": true,
       "openable": false,
       "isOpen": false,
@@ -96,7 +96,7 @@
     {
       "objectId": "SideTable|-00.25|+00.00|+03.37",
       "objectType": "SideTable",
-      "pixels": 963,
+      "pixels": 962,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -108,6 +108,116 @@
       "objectId": "Drawer|-00.31|+00.63|+03.37",
       "objectType": "Drawer",
       "pixels": 623,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "FloorLamp|-00.57|+00.00|+00.02",
+      "objectType": "FloorLamp",
+      "pixels": 492,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.38|+00.00"
+      ]
+    },
+    {
+      "objectId": "Vase|-00.26|+00.70|+03.41",
+      "objectType": "Vase",
+      "pixels": 388,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-00.25|+00.00|+03.37"
+      ]
+    },
+    {
+      "objectId": "GarbageCan|-04.86|00.00|+00.27",
+      "objectType": "GarbageCan",
+      "pixels": 388,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.38|+00.00"
+      ]
+    },
+    {
+      "objectId": "DeskLamp|-00.27|+00.70|+03.61",
+      "objectType": "DeskLamp",
+      "pixels": 189,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-00.25|+00.00|+03.37"
+      ]
+    },
+    {
+      "objectId": "Chair|-01.86|+00.02|+01.04",
+      "objectType": "Chair",
+      "pixels": 131,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.38|+00.00"
+      ]
+    },
+    {
+      "objectId": "Laptop|-01.70|+00.68|+01.66",
+      "objectType": "Laptop",
+      "pixels": 111,
+      "pickupable": true,
+      "openable": true,
+      "isOpen": true,
+      "parentReceptacles": [
+        "Chair|-01.34|+00.02|+01.43",
+        "Chair|-01.86|+00.02|+01.84",
+        "DiningTable|-02.27|-00.02|+01.42"
+      ]
+    },
+    {
+      "objectId": "Chair|-02.51|+00.02|+00.99",
+      "objectType": "Chair",
+      "pixels": 100,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.38|+00.00"
+      ]
+    },
+    {
+      "objectId": "HousePlant|-02.93|+00.60|-00.09",
+      "objectType": "HousePlant",
+      "pixels": 82,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-02.94|+00.00|-00.10"
+      ]
+    },
+    {
+      "objectId": "SideTable|-02.11|+00.00|-00.14",
+      "objectType": "SideTable",
+      "pixels": 76,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.38|+00.00"
+      ]
+    },
+    {
+      "objectId": "Drawer|-02.11|+00.65|-00.07",
+      "objectType": "Drawer",
+      "pixels": 60,
       "pickupable": false,
       "openable": true,
       "isOpen": false,

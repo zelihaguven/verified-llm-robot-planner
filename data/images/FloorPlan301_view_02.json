@@ -61,6 +61,15 @@
       "parentReceptacles": [
         "Floor|+00.00|+00.00|+00.00"
       ]
+    },
+    {
+      "objectId": "LightSwitch|+02.66|+01.28|+01.90",
+      "objectType": "LightSwitch",
+      "pixels": 126,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
     }
   ]
 }

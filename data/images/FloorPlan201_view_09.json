@@ -36,7 +36,7 @@
     {
       "objectId": "ArmChair|-04.38|+00.00|+06.02",
       "objectType": "ArmChair",
-      "pixels": 19075,
+      "pixels": 19076,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -47,7 +47,7 @@
     {
       "objectId": "Floor|+00.00|+00.38|+00.00",
       "objectType": "Floor",
-      "pixels": 19044,
+      "pixels": 19043,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -93,6 +93,28 @@
       "pickupable": true,
       "openable": true,
       "isOpen": true,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.38|+00.00"
+      ]
+    },
+    {
+      "objectId": "TissueBox|-02.74|+00.72|+06.13",
+      "objectType": "TissueBox",
+      "pixels": 414,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "TVStand|-02.39|+00.01|+06.30"
+      ]
+    },
+    {
+      "objectId": "CoffeeTable|-02.33|+00.00|+04.92",
+      "objectType": "CoffeeTable",
+      "pixels": 153,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
       "parentReceptacles": [
         "Floor|+00.00|+00.38|+00.00"
       ]

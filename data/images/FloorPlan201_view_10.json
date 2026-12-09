@@ -158,6 +158,28 @@
       "parentReceptacles": [
         "Sofa|-02.40|00.00|+03.42"
       ]
+    },
+    {
+      "objectId": "Bowl|-02.45|+00.60|+04.79",
+      "objectType": "Bowl",
+      "pixels": 182,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "CoffeeTable|-02.33|+00.00|+04.92"
+      ]
+    },
+    {
+      "objectId": "TissueBox|-02.74|+00.72|+06.13",
+      "objectType": "TissueBox",
+      "pixels": 93,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "TVStand|-02.39|+00.01|+06.30"
+      ]
     }
   ]
 }

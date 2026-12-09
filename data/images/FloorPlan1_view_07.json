@@ -59,6 +59,15 @@
       "openable": false,
       "isOpen": false,
       "parentReceptacles": []
+    },
+    {
+      "objectId": "Shelf|+01.75|+00.55|-02.56",
+      "objectType": "Shelf",
+      "pixels": 111,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
     }
   ]
 }

@@ -25,7 +25,7 @@
     {
       "objectId": "Dresser|-01.33|+00.01|-00.75",
       "objectType": "Dresser",
-      "pixels": 14143,
+      "pixels": 14152,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -45,7 +45,7 @@
     {
       "objectId": "Statue|-01.30|+01.24|-00.78",
       "objectType": "Statue",
-      "pixels": 5858,
+      "pixels": 5855,
       "pickupable": true,
       "openable": false,
       "isOpen": false,
@@ -85,7 +85,7 @@
     {
       "objectId": "AlarmClock|-01.28|+01.24|-00.47",
       "objectType": "AlarmClock",
-      "pixels": 1882,
+      "pixels": 1880,
       "pickupable": true,
       "openable": false,
       "isOpen": false,
@@ -96,7 +96,7 @@
     {
       "objectId": "Drawer|-01.31|+01.03|-00.92",
       "objectType": "Drawer",
-      "pixels": 934,
+      "pixels": 935,
       "pickupable": false,
       "openable": true,
       "isOpen": false,
@@ -132,6 +132,37 @@
       "parentReceptacles": [
         "Bed|-00.64|+00.01|+00.87"
       ]
+    },
+    {
+      "objectId": "BaseballBat|+02.84|+00.29|+01.82",
+      "objectType": "BaseballBat",
+      "pixels": 435,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Floor|+00.00|+00.00|+00.00"
+      ]
+    },
+    {
+      "objectId": "CellPhone|-00.26|+00.56|+00.52",
+      "objectType": "CellPhone",
+      "pixels": 148,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Bed|-00.64|+00.01|+00.87"
+      ]
+    },
+    {
+      "objectId": "LightSwitch|+02.66|+01.28|+01.90",
+      "objectType": "LightSwitch",
+      "pixels": 77,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
     }
   ]
 }

@@ -14,7 +14,7 @@
     {
       "objectId": "Curtains|-00.08|+02.42|+00.97",
       "objectType": "Curtains",
-      "pixels": 210083,
+      "pixels": 210084,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -25,7 +25,7 @@
     {
       "objectId": "Floor|+00.00|+00.38|+00.00",
       "objectType": "Floor",
-      "pixels": 35076,
+      "pixels": 35073,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -43,7 +43,7 @@
     {
       "objectId": "SideTable|-00.25|+00.00|+03.37",
       "objectType": "SideTable",
-      "pixels": 12706,
+      "pixels": 12709,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -54,7 +54,7 @@
     {
       "objectId": "DeskLamp|-00.27|+00.70|+03.61",
       "objectType": "DeskLamp",
-      "pixels": 10772,
+      "pixels": 10771,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -85,11 +85,22 @@
     {
       "objectId": "Drawer|-00.31|+00.63|+03.37",
       "objectType": "Drawer",
-      "pixels": 2206,
+      "pixels": 2207,
       "pickupable": false,
       "openable": true,
       "isOpen": false,
       "parentReceptacles": []
+    },
+    {
+      "objectId": "KeyChain|-00.27|+00.70|+03.13",
+      "objectType": "KeyChain",
+      "pixels": 249,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-00.25|+00.00|+03.37"
+      ]
     }
   ]
 }

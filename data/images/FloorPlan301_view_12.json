@@ -61,6 +61,26 @@
       "parentReceptacles": [
         "Floor|+00.00|+00.00|+00.00"
       ]
+    },
+    {
+      "objectId": "Book|-00.90|+00.56|+01.18",
+      "objectType": "Book",
+      "pixels": 485,
+      "pickupable": true,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Bed|-00.64|+00.01|+00.87"
+      ]
+    },
+    {
+      "objectId": "LightSwitch|+02.66|+01.28|+01.90",
+      "objectType": "LightSwitch",
+      "pixels": 170,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
     }
   ]
 }

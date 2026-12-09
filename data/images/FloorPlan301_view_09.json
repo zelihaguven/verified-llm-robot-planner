@@ -185,6 +185,17 @@
       "parentReceptacles": [
         "Dresser|-01.33|+00.01|-00.75"
       ]
+    },
+    {
+      "objectId": "Statue|-01.30|+01.24|-00.78",
+      "objectType": "Statue",
+      "pixels": 497,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Dresser|-01.33|+00.01|-00.75"
+      ]
     }
   ]
 }

@@ -109,6 +109,49 @@
       "parentReceptacles": [
         "Floor|+00.00|+00.38|+00.00"
       ]
+    },
+    {
+      "objectId": "HousePlant|-02.93|+00.60|-00.09",
+      "objectType": "HousePlant",
+      "pixels": 463,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-02.94|+00.00|-00.10"
+      ]
+    },
+    {
+      "objectId": "Newspaper|-02.76|+00.68|+01.18",
+      "objectType": "Newspaper",
+      "pixels": 387,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Chair|-02.51|+00.02|+00.99",
+        "DiningTable|-02.27|-00.02|+01.42"
+      ]
+    },
+    {
+      "objectId": "Statue|-01.76|+00.73|-00.13",
+      "objectType": "Statue",
+      "pixels": 298,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-02.11|+00.00|-00.14"
+      ]
+    },
+    {
+      "objectId": "LightSwitch|-03.31|+01.34|-00.32",
+      "objectType": "LightSwitch",
+      "pixels": 77,
+      "pickupable": false,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": []
     }
   ]
 }

@@ -23,7 +23,7 @@
     {
       "objectId": "DiningTable|-02.27|-00.02|+01.42",
       "objectType": "DiningTable",
-      "pixels": 44916,
+      "pixels": 44917,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -40,7 +40,7 @@
     {
       "objectId": "Curtains|-00.08|+02.42|+00.97",
       "objectType": "Curtains",
-      "pixels": 42262,
+      "pixels": 42259,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -80,7 +80,7 @@
     {
       "objectId": "SideTable|-02.11|+00.00|-00.14",
       "objectType": "SideTable",
-      "pixels": 9088,
+      "pixels": 9087,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -144,7 +144,7 @@
     {
       "objectId": "FloorLamp|-00.57|+00.00|+00.02",
       "objectType": "FloorLamp",
-      "pixels": 3546,
+      "pixels": 3543,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -155,7 +155,7 @@
     {
       "objectId": "HousePlant|-02.93|+00.60|-00.09",
       "objectType": "HousePlant",
-      "pixels": 3371,
+      "pixels": 3370,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
@@ -256,7 +256,7 @@
     {
       "objectId": "Plate|-02.40|+00.68|+01.68",
       "objectType": "Plate",
-      "pixels": 659,
+      "pixels": 658,
       "pickupable": true,
       "openable": false,
       "isOpen": false,
@@ -279,12 +279,78 @@
     {
       "objectId": "DeskLamp|-00.27|+00.70|+03.61",
       "objectType": "DeskLamp",
-      "pixels": 533,
+      "pixels": 534,
       "pickupable": false,
       "openable": false,
       "isOpen": false,
       "parentReceptacles": [
         "SideTable|-00.25|+00.00|+03.37"
+      ]
+    },
+    {
+      "objectId": "RemoteControl|-02.58|+00.74|-00.15",
+      "objectType": "RemoteControl",
+      "pixels": 404,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-02.11|+00.00|-00.14"
+      ]
+    },
+    {
+      "objectId": "Drawer|-00.31|+00.63|+03.37",
+      "objectType": "Drawer",
+      "pixels": 336,
+      "pickupable": false,
+      "openable": true,
+      "isOpen": false,
+      "parentReceptacles": []
+    },
+    {
+      "objectId": "Vase|-00.26|+00.70|+03.41",
+      "objectType": "Vase",
+      "pixels": 168,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-00.25|+00.00|+03.37"
+      ]
+    },
+    {
+      "objectId": "Pen|-03.00|+00.69|+01.46",
+      "objectType": "Pen",
+      "pixels": 131,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Chair|-03.12|+00.02|+01.41",
+        "DiningTable|-02.27|-00.02|+01.42"
+      ]
+    },
+    {
+      "objectId": "Pencil|-02.83|+00.68|+01.51",
+      "objectType": "Pencil",
+      "pixels": 59,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "Chair|-03.12|+00.02|+01.41",
+        "DiningTable|-02.27|-00.02|+01.42"
+      ]
+    },
+    {
+      "objectId": "Watch|-02.10|+00.73|-00.06",
+      "objectType": "Watch",
+      "pixels": 55,
+      "pickupable": true,
+      "openable": false,
+      "isOpen": false,
+      "parentReceptacles": [
+        "SideTable|-02.11|+00.00|-00.14"
       ]
     }
   ]
