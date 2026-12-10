@@ -152,4 +152,5 @@ pytest tests/test_grounding.py tests/test_scene_update.py tests/test_vlm.py test
 - Yeni bir sahne veya konum eklenirse Türkçe adı `src/language/lexicon.py` içine de eklenmelidir; yoksa konum adı İngilizce kalır ve eşleşmez.
 - Konumlar ad ile eşlenir; "ofisteki masa" gibi farklı söylenişler henüz tanınmaz.
 - AI2-THOR'da her sahne tek bir odadır, bu yüzden orada oda bilgisi belirsizliği gidermez; adaylar renk (VLM'den) ile ayırt edilir.
-- VLM değerlendirmesi nesneleri türe göre sayar; aynı türden iki nesnenin hangisinin bulunduğu ayırt
+- VLM değerlendirmesi nesneleri türe göre sayar; aynı türden iki nesnenin hangisinin bulunduğu ayırt edilmez.
+- Doğru nesne listeleri simülatörün görünürlük ölçütüne bağlıdır; kalan eksikler kesinliğin bir aralık olarak verilmesiyle ele alındı.
