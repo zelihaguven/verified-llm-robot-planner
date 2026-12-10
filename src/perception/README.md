@@ -1,6 +1,6 @@
 # src/perception/
 
-Algılama ve grounding katmanı (Kişi 3). Plandaki doğal dil ifadelerini ("kırmızı kupa", "depo rafı") sahnedeki gerçek nesne ve konum kimliklerine bağlar.
+Algılama ve grounding katmanı (Kişi 3). Plandaki doğal dil ifadelerini ("kırmızı kupa", "depo rafı") sahnedeki gerçek nesne ve konum kimliklerine bağlar, ortam değişikliğini algılar ve görüntülerden nesne listesi çıkarır.
 
 ## Dosyalar
 
@@ -8,8 +8,25 @@ Algılama ve grounding katmanı (Kişi 3). Plandaki doğal dil ifadelerini ("kı
 | --- | --- | --- |
 | `grounding.py` | Plandaki nesne (`ground_mention`) ve konum (`ground_location`) ifadelerini sahnedeki kimliklere eşler; `ground_plan(plan, sahne)` planın tüm argümanlarını eşler | Hazır |
 | `scene_update.py` | Görev sırasında ortam değişikliğini algılar ve scene graph'ı günceller (senaryo 6) | Hazır |
-| `vlm.py` | Görüntüden nesne listesi (tür, renk, konum) çıkaran VLM modülü | Yapılacak |
-| Değerlendirme scripti | VLM çıktısını `data/images/` altındaki doğru nesne listeleriyle karşılaştırır, sonucu `results/` altına yazar | Yapılacak |
+| `vlm.py` | Görüntüden nesne listesi (tür, renk, üzerinde durduğu yüzey) çıkaran VLM modülü; `llm_client` üzerinden, prompt v1 ve v2 | Hazır |
+| `evaluate_vlm.py` | VLM çıktısını `data/images/` altındaki doğru nesne listeleriyle karşılaştırır, sonucu `results/vlm_eval/` altına yazar | Hazır |
+| `evaluate_grounding.py` | Dil katmanının gerçek planlarındaki argümanları eşler, beklenen kimliklerle karşılaştırır, sonucu `results/grounding_eval/` altına yazar | Hazır |
+
+## Sonuçlar (10 Aralık 2026)
+
+**Grounding** (`results/grounding_eval/`): Dil katmanının verified planlarında 131 argümanın 131'i tek adaya eşleniyor; beklenen planı olan 122 argümanın hepsi doğru (nesneler 33/33, konumlar 89/89). Kalan 9 argüman, beklenen planı olmayan güvensiz komutlara (senaryo 7) aittir.
+
+**VLM** (45 görüntü, 774 nesne, `gemini-3.5-flash-lite`, `temperature=0`):
+
+| Ölçüm | Prompt v1 (varsayılan) | Prompt v2 (ek analiz) |
+| --- | --- | --- |
+| Kesinlik (katı / hoşgörülü) | 0,897 / 0,962 | 0,871 / 0,960 |
+| Duyarlılık | 0,461 | 0,645 |
+| Küçük nesne duyarlılığı (< 1000 piksel) | 0,386 | 0,540 |
+| Yüzey doğruluğu | 0,899 | 0,857 |
+| Sonuç klasörü | `results/vlm_eval/` | `results/vlm_eval_v2/` |
+
+En çok kaçırılanlar tekrar eden mobilya parçaları (çekmece, raf, dolap). Hoşgörülü kesinlik, modelin "fazladan" söylediği ama sahnenin başka bir görüntüsünde bulunan nesneleri doğru sayar; gerçek değer iki kesinlik arasındadır.
 
 ## Grounding nasıl çalışır
 
@@ -21,7 +38,7 @@ Algılama ve grounding katmanı (Kişi 3). Plandaki doğal dil ifadelerini ("kı
    - birden çok aday → `ambiguous` (sistem kullanıcıya soru sorar)
    - aday yok → `not_found`
 
-Rengi bilinmeyen nesneler (ör. AI2-THOR'da renk bilgisi yoktur) renk yüzünden elenmez; renk VLM'den gelecektir.
+Rengi bilinmeyen nesneler (ör. AI2-THOR'da renk bilgisi yoktur) renk yüzünden elenmez; renk VLM'den gelir.
 
 Grounding bilinçli olarak dil modeliyle değil, sözlük ve kurallarla yapılır: her çalıştırmada aynı sonucu verir ve test edilebilir.
 
@@ -32,8 +49,6 @@ Plan adımında `target` argümanı konum, `object` argümanı nesne olarak eşl
 - Konum adları dil katmanının sözlüğünden gelir (`src/language/lexicon.py`, `LOCATION_TR`): "depo rafı" → `storage_shelf`, "ofis masasına" → `office_desk`.
 - Kapı gibi özel adlı nesneler aynı sözlüğün `OBJECT_NAME_OVERRIDES` kısmından eşlenir: "depo kapısı" → `door_storage`.
 - Zaten kimlik olarak verilen değerler ("mug_1", "storage_shelf") olduğu gibi kabul edilir.
-
-Dil katmanının gerçek planlarında (`data/llm_plans/verified`, gemini-3.5-flash-lite) 131 argümanın 131'i tek adaya eşleniyor ve hepsi komut setindeki beklenen kimliklerle aynı. Bu, `tests/test_grounding.py` içinde test olarak da kontrol ediliyor.
 
 ## Örnek
 
@@ -83,6 +98,36 @@ belief, changes = update_scene_graph(belief, yeni)
 
 Değişiklik türleri: `moved`, `opened`, `closed`, `appeared`, `disappeared`. Robotun elinde taşıdığı nesnenin yer değiştirmesi ortam değişikliği sayılmaz.
 
+## VLM modülü
+
+```python
+from pathlib import Path
+from src.perception.vlm import detect_objects
+
+objects = detect_objects(Path("data/images/FloorPlan1_view_01.png"))
+# -> [DetectedObject(type='Kettle', color='silver', on_top_of='CounterTop'), ...]
+objects_v2 = detect_objects(Path("data/images/FloorPlan1_view_01.png"), prompt_version="v2")
+```
+
+- Gemini'ye `src/common/llm_client.py` üzerinden gidilir: önbellek, 429/503'te yeniden deneme ve mock mod buradan gelir. API anahtarı herkesin kendi `.env` dosyasından okunur.
+- Prompt, AI2-THOR'un 62 nesne türü adını listeler; çıktı doğru listelerle doğrudan karşılaştırılabilir.
+- v1 varsayılandır. v2 ("nasıl bakılacağı": sistematik tarama, küçük nesneler, yapı parçaları, tekrar edenleri tek tek sayma) ek analiz olarak bir kez çalıştırıldı.
+- Yanıt pydantic ile doğrulanır; bozuk tek kayıt atlanır, JSON olmayan yanıtta `VLMError` verilir.
+
+## Değerlendirmeleri çalıştırma
+
+```bash
+# Grounding (Gemini'ye gitmez, saniyeler sürer)
+python -m src.perception.evaluate_grounding
+
+# VLM (gerçek Gemini; .env içinde GEMINI_API_KEY olmalı)
+LLM_MODE=real LLM_MODEL=gemini-3.5-flash-lite python -m src.perception.evaluate_vlm --limit 3      # deneme
+LLM_MODE=real LLM_MODEL=gemini-3.5-flash-lite python -m src.perception.evaluate_vlm --delay 5      # 45 görüntü, v1
+LLM_MODE=real LLM_MODEL=gemini-3.5-flash-lite python -m src.perception.evaluate_vlm --prompt v2 --delay 5
+```
+
+Windows PowerShell'de önce `$env:LLM_MODE="real"` ve `$env:LLM_MODEL="gemini-3.5-flash-lite"` yazılır, sonra `python -m ...` komutları çalıştırılır. Yanıtlar önbelleğe yazıldığı için aynı komutu tekrar çalıştırmak API'ye gitmez ve aynı sonucu verir.
+
 ## Yeni kelime eklemek
 
 - Nesne türü, renk veya oda: `grounding.py` başındaki `TYPE_WORDS`, `COLOR_WORDS` veya `ROOM_WORDS` sözlüğüne bir satır eklenir, ör. `"tabak": "plate"`.
@@ -90,15 +135,21 @@ Değişiklik türleri: `moved`, `opened`, `closed`, `appeared`, `disappeared`. R
 
 ## Testler
 
+Hiçbiri internete çıkmaz (mock mod veya sahte model).
+
 - `tests/test_grounding.py`: üç durum (unique, ambiguous, not_found), oda bilgisiyle belirsizliğin giderilmesi, ekler ve büyük harfler, konumlar ve kapılar, dil katmanının gerçek planlarının tamamı.
 - `tests/test_scene_update.py`: taşınan, açılan/kapanan, eklenen/kaybolan nesneler; robotun taşıdığı nesne; senaryo 6 baştan sona.
+- `tests/test_vlm.py`: mock mod, görüntünün ve prompt'un modele gönderilmesi, prompt v1/v2 seçimi, farklı yanıt biçimleri.
+- `tests/test_evaluate_vlm.py`: doğru / kaçırılan / fazladan sayımı, sahnedeki fazladan nesnelerin ayrılması, çıktı dosyaları.
+- `tests/test_evaluate_grounding.py`: gerçek planlarda her argümanın eşleşmesi ve sonuç dosyaları.
 
 ```bash
-pytest tests/test_grounding.py tests/test_scene_update.py -v
+pytest tests/test_grounding.py tests/test_scene_update.py tests/test_vlm.py tests/test_evaluate_vlm.py tests/test_evaluate_grounding.py -v
 ```
 
 ## Bilinen sınırlar
 
 - Yeni bir sahne veya konum eklenirse Türkçe adı `src/language/lexicon.py` içine de eklenmelidir; yoksa konum adı İngilizce kalır ve eşleşmez.
 - Konumlar ad ile eşlenir; "ofisteki masa" gibi farklı söylenişler henüz tanınmaz.
-- AI2-THOR'da her sahne tek bir odadır, bu yüzden orada oda bilgisi belirsizliği gidermez; adaylar renk (VLM'den) ile ayırt edilecek.
+- AI2-THOR'da her sahne tek bir odadır, bu yüzden orada oda bilgisi belirsizliği gidermez; adaylar renk (VLM'den) ile ayırt edilir.
+- VLM değerlendirmesi nesneleri türe göre sayar; aynı türden iki nesnenin hangisinin bulunduğu ayırt
