@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-10",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "v1",
+  "images": 45,
+  "ground_truth_objects": 774,
+  "predicted_objects": 398,
+  "true_positive": 357,
+  "precision": 0.897,
+  "precision_lenient": 0.962,
+  "extra_in_scene": 26,
+  "extra_not_in_scene": 15,
+  "recall": 0.461,
+  "recall_small_objects": 0.386,
+  "small_object_threshold_pixels": 1000,
+  "surface_accuracy": 0.899,
+  "most_missed": [
+    [
+      "drawer",
+      115
+    ],
+    [
+      "shelf",
+      55
+    ],
+    [
+      "cabinet",
+      36
+    ],
+    [
+      "floor",
+      33
+    ],
+    [
+      "window",
+      13
+    ],
+    [
+      "countertop",
+      11
+    ],
+    [
+      "stoveburner",
+      10
+    ],
+    [
+      "chair",
+      9
+    ],
+    [
+      "sidetable",
+      8
+    ],
+    [
+      "book",
+      6
+    ]
+  ],
+  "most_extra": [
+    [
+      "curtains",
+      5
+    ],
+    [
+      "boots",
+      5
+    ],
+    [
+      "stool",
+      3
+    ],
+    [
+      "desk",
+      3
+    ],
+    [
+      "cabinet",
+      2
+    ],
+    [
+      "floorlamp",
+      2
+    ],
+    [
+      "countertop",
+      2
+    ],
+    [
+      "armchair",
+      2
+    ],
+    [
+      "sidetable",
+      2
+    ],
+    [
+      "stoveburner",
+      1
+    ]
+  ],
+  "most_extra_not_in_scene": [
+    [
+      "desk",
+      3
+    ],
+    [
+      "stool",
+      2
+    ],
+    [
+      "countertop",
+      2
+    ],
+    [
+      "sidetable",
+      2
+    ],
+    [
+      "newspaper",
+      1
+    ],
+    [
+      "floorlamp",
+      1
+    ],
+    [
+      "blinds",
+      1
+    ],
+    [
+      "beanbag",
+      1
+    ],
+    [
+      "shelvingunit",
+      1
+    ],
+    [
+      "houseplant",
+      1
+    ]
+  ]
+}
