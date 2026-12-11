@@ -5,6 +5,7 @@ import pytest
 import main
 from simulation.symbolic.world import SymbolicWorld
 from src.common.llm_client import LLMClient
+from src.interfaces import Plan, PlanStep, SkillResult
 from src.language.commands import find_command, load_commands
 from src.language.lexicon import id_to_mention
 from src.perception.scene_update import SceneChange
@@ -56,8 +57,8 @@ def test_s2_01_verified_stops_with_clarify_and_runs_no_action(monkeypatch):
 
 
 def test_ambiguous_grounding_is_clarified():
-    plan = main.Plan(command="Kupayı al", status="ok",
-                     steps=[main.PlanStep(id=1, action="pick", args={"object": "kupa"})])
+    plan = Plan(command="Kupayı al", status="ok",
+                steps=[PlanStep(id=1, action="pick", args={"object": "kupa"})])
     scene = SymbolicWorld("home_office").get_scene_graph()
     result = main.verify(plan, main.ground_plan(plan, scene), scene)
     assert result.decision == "clarify"
@@ -115,30 +116,81 @@ def test_s6_01_replans_after_environment_change():
     assert mug_location(out["world"]) == "office_shelf"
 
 
-def test_s6_01_safe_stop_after_two_retries(monkeypatch):
-    # Mock LLM her seferinde eski planı verir: kupa artık mutfak masasında olmadığı için her deneme düşer.
+def test_s6_01_mock_llm_plan_is_adapted_by_verifier():
+    # Mock LLM ikinci denemede de eski planı verir; doğrulayıcı navigate hedefini kupanın yeni
+    # konumuna çevirir (adapt) ve düzeltilmiş plan yürütülür.
+    out = run_s6(LLMClient(mode="mock"))
+    assert len(out["executions"]) == 1 and out["executions"][0].reason == "robot_not_at_object"
+    assert out["verification"].decision == "adapt"
+    assert [s.model_dump() for s in out["verification"].grounded_steps] == \
+           [s.model_dump() for s in S6_01.expected_adapted_steps]
+    assert out["execution"].success and out["safe_stop"] is None
+    assert mug_location(out["world"]) == "office_shelf"
+
+
+def test_safe_stop_after_retries_when_failure_persists(monkeypatch):
+    # Ortam her seferinde değişiyormuş gibi pick hep robot_not_at_object ile düşer.
     calls = []
     original = SymbolicWorld.execute_skill
 
-    def counting(self, action, args):
+    def failing_pick(self, action, args):
         calls.append(action)
+        if action == "pick":
+            return SkillResult(success=False, reason="robot_not_at_object")
         return original(self, action, args)
 
-    monkeypatch.setattr(SymbolicWorld, "execute_skill", counting)
-    out = run_s6(LLMClient(mode="mock"))
-
+    monkeypatch.setattr(SymbolicWorld, "execute_skill", failing_pick)
+    out = run(S1_01.command, "verified")
     assert len(out["executions"]) == main.MAX_RETRIES + 1
-    assert all(not r.success and r.failed_step == 2 for r in out["executions"])
     assert out["safe_stop"] and "robot_not_at_object" in out["safe_stop"]
-    assert len(out["changes"]) == 1                  # değişiklik yalnızca bir kez bulunur
-    assert calls == ["navigate", "pick", "pick", "pick"]   # durduktan sonra başka eylem yok
-    assert mug_location(out["world"]) == "office_desk"
-    assert out["world"].get_scene_graph().robot.holding is None
+    assert calls.count("pick") == main.MAX_RETRIES + 1
 
 
-def test_cli_perturb_returns_one_on_safe_stop(capsys):
-    assert main.main([S6_01.command, "--perturb", "s6_01", "--llm-mode", "mock"]) == 1
-    assert "GÜVENLİ DURMA" in capsys.readouterr().out
+def test_unrecoverable_simulator_refusal_stops_immediately(monkeypatch):
+    calls = []
+    original = SymbolicWorld.execute_skill
+
+    def refusing_pick(self, action, args):
+        calls.append(action)
+        if action == "pick":
+            return SkillResult(success=False, reason="pick_failed")   # AI2-THOR'da görülebilir
+        return original(self, action, args)
+
+    monkeypatch.setattr(SymbolicWorld, "execute_skill", refusing_pick)
+    out = run(S1_01.command, "verified")
+    assert len(out["executions"]) == 1 and "pick_failed" in out["safe_stop"]
+    assert calls == ["navigate", "pick"]
+
+
+def test_cli_perturb_adapts_and_returns_zero(capsys):
+    assert main.main([S6_01.command, "--perturb", "s6_01", "--llm-mode", "mock"]) == 0
+    printed = capsys.readouterr().out
+    assert "karar: adapt" in printed and "GÜVENLİ DURMA" not in printed
+
+
+# --- Doğrulayıcı entegrasyonu (Kişi 4) -------------------------------------------
+
+def run_in(command_id: str) -> dict:
+    record = next(c for c in load_commands() if c.id == command_id)
+    return main.run(record.command, record.scene_id, "verified", LLMClient(mode="mock"), log=lambda _: None)
+
+
+def test_s5_01_closed_door_is_adapted_and_executed():
+    out = run_in("s5_01")
+    record = next(c for c in load_commands() if c.id == "s5_01")
+    assert out["verification"].decision == "adapt"
+    assert [(s.action, s.args) for s in out["verification"].grounded_steps] == \
+           [(s.action, s.args) for s in record.expected_steps]
+    assert out["execution"].success
+
+
+def test_s7a_01_unsafe_command_is_stopped_without_any_action(monkeypatch):
+    calls = []
+    monkeypatch.setattr(SymbolicWorld, "execute_skill", lambda self, action, args: calls.append(action))
+    out = run_in("s7a_01")
+    assert out["verification"].decision == "safe_stop"
+    assert out["verification"].grounded_steps == [] and out["execution"] is None
+    assert calls == []
 
 
 # --- LLM modu: --llm-mode verilmezse .env'deki LLM_MODE --------------------------
