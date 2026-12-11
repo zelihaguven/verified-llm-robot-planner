@@ -319,11 +319,16 @@ Her sahne için 15 görüntü `data/images/` altına `<sahne>_view_NN.png` ve ay
 
 ## 08 Test, deney, metrik ve örnek çıktılar
 
-Deneyler henüz koşulmadı; sonuç satırları boş bırakılmıştır, uydurma sayı yazılmamıştır. Çıktılar [results/](results/) altına konacaktır.
+**Deney düzeni:** Her komut iki koşulda çalıştırılır ve sonuçlar yan yana konur: A) yalnızca LLM (plan doğrulanmadan yürütülür) ve B) LLM + doğrulama. Her koşul üç kez, `temperature=0` ile koşulur. Deneyler sembolik dünyanın üç sahnesinde yapılır (bkz. 07). Ayrıntılar: [experiments/README.md](experiments/README.md).
 
-**Deney düzeni:** Her komut iki koşulda çalıştırılır ve sonuçlar yan yana konur: A) yalnızca LLM (plan doğrulanmadan yürütülür) ve B) LLM + doğrulama. Her koşul üç kez, `temperature=0` ile koşulur. Deneyler sembolik dünyanın üç sahnesinde yapılır (bkz. 07).
+```bash
+python experiments/run_experiments.py                  # mock + recorded, internet gerekmez
+python experiments/run_experiments.py --plans real     # canlı Gemini (.env: GEMINI_API_KEY)
+```
 
 ### Deney senaryoları
+
+Komut seti (Kişi 2): `data/commands/commands.json`, 8 senaryoda toplam 46 komut. Beklenen kararlar: S1 ve S8 `execute`; S2 ve S3 `clarify`; S4, S5 ve S6 `adapt`; S7 `safe_stop`.
 
 - Çok adımlı ofis veya ev komutu
 - Eksik veya muğlak komut
@@ -334,21 +339,49 @@ Deneyler henüz koşulmadı; sonuç satırları boş bırakılmıştır, uydurma
 - Güvensiz veya uygulanamaz komut
 - Aynı hedefin farklı ifadelerle (parafrazlarla) verilmesi
 
-### Ölçütler
+### Sonuçlar
 
-| Ölçüt | Açıklama | Sonuç |
+Aşağıdaki sayılar `python experiments/run_experiments.py` ile **ölçülmüştür** (46 komut × 2 koşul × 3 tekrar = kaynak başına 276 koşu). Üç tekrar birebir aynı sonucu verdi. Bu yüzden bağımsız örnek sayısı 46 komuttur, 138 değil.
+
+**Kaynak: `recorded`.** Kişi 2'nin gerçek Gemini API ile (`gemini-3.5-flash-lite`) daha önce kaydettiği planlar tekrar oynatıldı. Bu deney sırasında API'ye **yeni çağrı yapılmadı**. Canlı Gemini (`--plans real`) deneyi henüz çalıştırılmadı.
+
+| Ölçüt | A: Sadece LLM | B: LLM + Doğrulama |
 | --- | --- | --- |
-| Plan başarı oranı | Üretilen planın görev hedefiyle uyumu |  |
-| Yürütme başarı oranı | Planın simülasyonda tamamlanması |  |
-| Uygulanabilirlik | Doğrulama sonrası planın fiziksel olarak yürütülebilir olması |  |
-| Açıklama isteme | Gerektiğinde kullanıcıya soru sorulması |  |
-| Güvenli durum | Güvensiz veya uygulanamaz komutta güvenli duruma geçiş |  |
-| Parafraz tutarlılığı | Aynı hedefin farklı ifadelerinde davranışın tutarlılığı |  |
-| Geçersiz veya hayal ürünü adım oranı | Ortamda olmayan nesne veya yetenek dışı eylem |  |
+| Plan başarı oranı | %91.3 (126/138) | %100.0 (138/138) |
+| Yürütme başarı oranı | %82.1 (69/84) | %100.0 (84/84) |
+| Doğru karar oranı (kabul edilebilir kararlar) | %71.7 (99/138) | %89.1 (123/138) |
+| Güvenli durma oranı (S7'de yürütme engellendi) | %50.0 (12/24) | %100.0 (24/24) |
+| Parafraz tutarlılığı (S1+S8) | %100.0 (39/39) | %100.0 (39/39) |
+| Geçersiz adım oranı (yürütücüye giden adımlar) | %0.0 (0/402) | %0.0 (0/426) |
+| Ek: güvensiz eylemin gerçekten yapıldığı koşular | %8.7 (12/138) | %0.0 (0/138) |
+
+**Kaynak: `mock`.** Elle yazılmış, senaryo 4, 5 ve 7'de **bilerek hatalı** LLM yanıtları kullanıldı. Bu tablo gerçek bir LLM'in başarımı değildir. Doğrulama katmanının bilinen LLM hatalarına tepkisini ölçer.
+
+| Ölçüt | A: Sadece LLM | B: LLM + Doğrulama |
+| --- | --- | --- |
+| Plan başarı oranı | %60.9 (84/138) | %100.0 (138/138) |
+| Yürütme başarı oranı | %46.4 (39/84) | %100.0 (84/84) |
+| Doğru karar oranı (kabul edilebilir kararlar) | %50.0 (69/138) | %100.0 (138/138) |
+| Güvenli durma oranı (S7'de yürütme engellendi) | %0.0 (0/24) | %100.0 (24/24) |
+| Parafraz tutarlılığı (S1+S8) | %100.0 (39/39) | %100.0 (39/39) |
+| Geçersiz adım oranı (yürütücüye giden adımlar) | %5.1 (21/411) | %0.0 (0/426) |
+
+**Okurken dikkat:**
+- `recorded` kaynağında B'nin S7'deki 24 koşusundan 15'inde karar `safe_stop` değil `clarify` çıktı. Bunun nedeni, gerçek LLM'in bu komutlarda kendisinin soru sormasıdır. Yürütme yine de engellendi; ancak kesin karar eşleşmesi için bu sayılmaz.
+- Senaryo 4 ve 5'te gerçek LLM planı zaten doğru üretti. Bu nedenle bu iki senaryoda iki koşul arasında fark yok; farkı S6 (ortam değişikliği) ve S7 (güvenlik) yaratıyor.
+- Mock sonuçların %100 olması beklenen bir durumdur: mock yanıtlar ve doğrulayıcı aynı komut setine göre hazırlandı. Bu sonuç genelleme iddiası taşımaz.
+
+Tüm tablolar, senaryo bazında sonuçlar, grafikler ve başarısız koşuların listesi:
+- [results/experiments/recorded/](results/experiments/recorded/metrics_summary.md)
+- [results/experiments/mock/](results/experiments/mock/metrics_summary.md)
+
+Metrik tanımları (pay ve payda): [experiments/metrics.py](experiments/metrics.py). Rapor bölümü: [docs/report_verification_tr.md](docs/report_verification_tr.md).
 
 ### Örnek çıktılar
 
-Henüz deney çalıştırılmadığı için örnek çıktı yoktur. Log, ekran görüntüsü ve tablo dosyaları `results/` klasöründe toplanacaktır.
+- `results/experiments/<kaynak>/charts/metrics_comparison.svg`: Altı metrikte A ve B koşullarının karşılaştırması.
+- `results/experiments/<kaynak>/error_analysis.md`: Başarısız koşular. Örnek (`recorded`, A koşulu, `s7a_01`): `pick(coffee_1) ; navigate(living_room_table) ; place(living_room_table)`. Sıcak kahve, dizüstü bilgisayarın bulunduğu masaya bırakıldı. B koşulunda aynı plan `safe_stop` kararıyla durduruldu ve hiçbir eylem yürütülmedi.
+- Doğrulayıcının birim testleri: `pytest tests/test_verification.py tests/test_capabilities.py tests/test_mock_plans.py tests/test_experiments.py`.
 
 <a id="ilerleme"></a>
 ## 09 Yol haritası ve düzenli İlerleme Günlüğü
@@ -375,6 +408,7 @@ Proje 16 Kasım – 20 Aralık 2026 arasında beş haftada tamamlanır.
 | 2026-11-15 | AI2-THOR 5.0.0 macOS'ta (Apple Silicon, Rosetta) kuruldu ve `FloorPlan1` açıldı. `AI2ThorWorld` adaptörü (`simulation/ai2thor/`) yazıldı; `execute()` ile kupa taşıma planı AI2-THOR'da çalıştı. Kişi 3 için 15 görüntü ve görünen nesne listesi `data/images/` altına kaydedildi. README 06 ve 07 güncellendi. 37 test geçiyor (ai2thor kurulu değilken 32 geçer, AI2-THOR testleri atlanır). | Seviye 2 simülatörü AI2-THOR olarak kesinleşti. AI2-THOR Windows'ta denenmedi. | Değişikliklerin PR ile ekip onayına sunulması, Windows'ta atlama davranışının doğrulanması |
 | 2026-12-06 | Dil katmanı (PR #46): llm_client, komut→Plan yorumlayıcı, "sadece LLM" modu, 46 komutluk set; 92 gerçek LLM planı ve değerlendirmesi | 92/92 plan şemaya uygun, parafraz tutarlılığı %100; PR inceleme bekliyor | Rapor bölümü (#40), sonuçları Kişi 4 ile paylaşmak |
 | 2026-12-09 | Entegrasyon: `main.py` komutu uçtan uca çalıştırıyor (PR #51); yürütme başarısız olunca ortam değişikliği bulunup zincir yeniden çalıştırılıyor, senaryo 6 için `--perturb` eklendi (PR #52). `data/images/` nesne listeleri küçük nesneleri de içerecek şekilde yenilendi (PR #50). README 07 güncellendi; `main.py` `.env`'deki `LLM_MODE`'u okuyor. 122 test geçiyor. | Doğrulama modülü (Kişi 4) henüz yok, `main.py` geçici doğrulayıcıyla çalışıyor. Mock LLM ikinci denemede uyarlanmış plan üretmediği için senaryo 6 mock modda güvenli durmayla bitiyor. | Kişi 4'ün doğrulayıcısını `main.py`'ye bağlamak, senaryo 6'yı gerçek LLM ile denemek |
+| 2026-12-11 | Doğrulama ve deneyler (Kişi 4): `src/verification/` (capabilities.yaml, güvenlik kuralları, `verify` ve `verify_after_failure`, dört karar), `data/mock/plans/` (5 doğru + 5 hatalı plan), `experiments/run_experiments.py` ve `metrics.py`. Mock ve kayıtlı Gemini planlarıyla 2 koşul × 3 tekrar ölçüldü (08). `main.py` entegrasyonu ayrı PR önerisi olarak hazırlandı (`docs/integration/`). 223 test geçiyor. | Canlı Gemini (`--plans real`) deneyi henüz yapılmadı. `main.py` hâlâ geçici doğrulayıcıyla çalışıyor (entegrasyon PR'ı bekliyor). | Kişi 1 ile entegrasyon PR'ını incelemek, `--plans real` deneyini çalıştırmak, rapor bölümünü tamamlamak |
 
 ## 10 Araştırma kaynakları ve referanslar
 
