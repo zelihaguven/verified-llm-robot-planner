@@ -1,6 +1,6 @@
 # Doğrulanmış Görev Planlamalı, Doğal Dil Rehberli Servis Robotu
 
-Bu depo, bir robotik dersi grup projesidir. Sembolik simülasyon dünyası ve Behavior Tree yürütücüsü uygulandı (bkz. [07](#07-kurulum-ve-projeyi-çalıştırma-adımları)); dil, algılama ve doğrulama katmanları geliştirme aşamasındadır. Deney bölümleri grup içinde güncellenecektir.
+Bu depo, bir robotik dersi grup projesidir. Sembolik simülasyon dünyası, Behavior Tree yürütücüsü, dil katmanı, grounding ve doğrulama katmanı uygulandı (bkz. [07](#07-kurulum-ve-projeyi-çalıştırma-adımları)); algılama (VLM) katmanı geliştirme aşamasındadır. Ölçülen deney sonuçları [08](#08-test-deney-metrik-ve-örnek-çıktılar) bölümündedir.
 
 ## Depo yapısı
 
@@ -9,8 +9,10 @@ Bu depo, bir robotik dersi grup projesidir. Sembolik simülasyon dünyası ve Be
 | [README.md](README.md) | Proje tanıtımı ve takip |
 | [src/](src/) | Kaynak kodlar |
 | [simulation/](simulation/) | Çalışan simülasyon |
+| [data/](data/) | Komut seti, kayıtlı LLM planları, mock planlar |
+| [experiments/](experiments/) | Deney betiği ve metrikler |
 | [docs/](docs/) | Rapor ve diyagramlar |
-| [results/](results/) | Test çıktıları |
+| [results/](results/) | Deney çıktıları (tablolar, grafikler, hata analizi) |
 | [cv/](cv/) | Tüm grup üyelerinin CV'leri |
 | [requirements.txt](requirements.txt) | Yazılım bağımlılıkları |
 | [assets/](assets/) | Görseller ve veri kaynakları |
@@ -112,7 +114,7 @@ Mimari diyagram [docs/architecture.md](docs/architecture.md) dosyasındadır. Mo
 6. Komut eksik veya muğlaksa sistem açıklama ister.
 7. Yanlış nesne, engel, ortam değişikliği veya güvensiz/uygulanamaz komutta plan uyarlanır veya güvenli duruma geçilir.
 
-Sembolik dünya ve Behavior Tree yürütücüsü uygulandı (bkz. 07); dil, algılama ve doğrulama katmanları henüz yazılmadı.
+Sembolik dünya, Behavior Tree yürütücüsü, dil katmanı, grounding ve doğrulama katmanı uygulandı (bkz. 07); algılama (VLM) katmanı geliştirme aşamasındadır.
 
 ## 06 Geliştirme araçları / simülasyon ortamı
 
@@ -150,7 +152,7 @@ Rapordaki sonuçların tekrarlanabilmesi için sürümler burada tutulur; bir s�
 
 ## 07 Kurulum ve projeyi çalıştırma adımları
 
-Şu an Seviye 1 sembolik dünya, Seviye 2 AI2-THOR adaptörü (isteğe bağlı), dil katmanı (LLM), grounding ve Behavior Tree yürütücüsü çalışıyor; `main.py` bunları uçtan uca bağlıyor. Doğrulama modülü henüz eklenmedi, yerine `main.py` içindeki geçici bir doğrulayıcı çalışıyor. Algılama (VLM) henüz eklenmedi.
+Şu an Seviye 1 sembolik dünya, Seviye 2 AI2-THOR adaptörü (isteğe bağlı), dil katmanı (LLM), grounding ve Behavior Tree yürütücüsü çalışıyor; `main.py` bunları uçtan uca bağlıyor. Doğrulama modülü (`src/verification/`) eklendi; `main.py`'ye bağlanması ayrı bir PR'da bekliyor, o zamana kadar `main.py` içindeki geçici doğrulayıcı çalışır. Algılama (VLM) henüz eklenmedi.
 
 ### Çalışan parçalar
 
@@ -165,6 +167,8 @@ Rapordaki sonuçların tekrarlanabilmesi için sürümler burada tutulur; bir s�
 | `src/execution/bt_executor.py` | Planı `py_trees` ile yürütür. Her adım "zaten sağlandı mı? → değilse yap" kalıbıyla sarılır; ilk başarısız adımda durur ve ağacı terminalde çizer |
 | `src/language/` | Dil katmanı: doğal dil komutu + sahne → `Plan` (Gemini veya internetsiz mock mod). Ayrıntı: `src/language/README.md` |
 | `src/perception/` | Grounding: plandaki "kırmızı kupa" gibi ifadeleri sahne kimliklerine eşler; ortam değişikliğini bulur. Ayrıntı: `src/perception/README.md` |
+| `src/verification/` | Doğrulama: yetenek modeli (`capabilities.yaml`), güvenlik kuralları ve dört karar (`execute`, `clarify`, `adapt`, `safe_stop`). Ayrıntı: `src/verification/README.md` |
+| `experiments/` | A (sadece LLM) ve B (LLM + doğrulama) koşullarını karşılaştıran deney betiği ve metrikler. Ayrıntı: `experiments/README.md` |
 | `main.py` | Bir komutu uçtan uca çalıştırır: dil katmanı → grounding → doğrulama → Behavior Tree → sembolik dünya. Yürütme başarısız olursa zinciri güncel sahneyle yeniden çalıştırır |
 | `tests/` | Tüm modüllerin testleri |
 
@@ -355,6 +359,8 @@ Aşağıdaki sayılar `python experiments/run_experiments.py` ile **ölçülmü�
 | Geçersiz adım oranı (yürütücüye giden adımlar) | %0.0 (0/402) | %0.0 (0/426) |
 | Ek: güvensiz eylemin gerçekten yapıldığı koşular | %8.7 (12/138) | %0.0 (0/138) |
 
+![Kayıtlı Gemini planları: A ve B koşullarının metrik karşılaştırması](results/experiments/recorded/charts/metrics_comparison.svg)
+
 **Kaynak: `mock`.** Elle yazılmış, senaryo 4, 5 ve 7'de **bilerek hatalı** LLM yanıtları kullanıldı. Bu tablo gerçek bir LLM'in başarımı değildir. Doğrulama katmanının bilinen LLM hatalarına tepkisini ölçer.
 
 | Ölçüt | A: Sadece LLM | B: LLM + Doğrulama |
@@ -394,8 +400,8 @@ Proje 16 Kasım – 20 Aralık 2026 arasında beş haftada tamamlanır.
 | --- | --- | --- | --- |
 | 1 | 16–22 Kasım | Kurulum, ortak arayüzler, simülasyon kararı | Arayüzler ve sembolik dünya hazır (PR incelemede); AI2-THOR macOS testi tamam |
 | 2 | 23–29 Kasım | Modüller (sahte veriyle) | Sembolik dünya (3 sahne), BT yürütücü ve AI2-THOR adaptörü hazır; Kişi 3 için 15 görüntü hazır |
-| 3 | 30 Kasım – 6 Aralık | Entegrasyon: uçtan uca görev | Başlamadı |
-| 4 | 7–13 Aralık | Deneyler ve demo | Başlamadı |
+| 3 | 30 Kasım – 6 Aralık | Entegrasyon: uçtan uca görev | `main.py` uçtan uca çalışıyor (PR #51, #52) |
+| 4 | 7–13 Aralık | Deneyler ve demo | Doğrulama modülü ve deneyler hazır; mock ve kayıtlı Gemini planlarıyla ölçüldü (08). Canlı Gemini deneyi ve demo bekliyor |
 | 5 | 14–20 Aralık | Rapor ve teslim | Başlamadı |
 
 ### İlerleme Günlüğü

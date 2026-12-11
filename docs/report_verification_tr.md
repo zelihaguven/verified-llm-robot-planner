@@ -168,6 +168,12 @@ Bu deneyde API'ye yeni çağrı yapılmadı; planlar `data/llm_plans/` altındak
 | Geçersiz adım oranı (yürütücüye giden) | %0.0 (0/402) | %0.0 (0/426) |
 | Güvensiz eylemin gerçekleştiği koşular | %8.7 (12/138) | %0.0 (0/138) |
 
+![Şekil 1. Kayıtlı Gemini planları: altı metrikte A ve B](../results/experiments/recorded/charts/metrics_comparison.svg)
+
+![Şekil 2. Kayıtlı Gemini planları: senaryo bazında doğru karar oranı](../results/experiments/recorded/charts/decision_by_scenario.svg)
+
+![Şekil 3. Kayıtlı Gemini planları: senaryo bazında yürütme başarısı](../results/experiments/recorded/charts/execution_by_scenario.svg)
+
 **Gözlemler:**
 
 - **Güvenlik (S7):** Koşul A'da (`llm_only` modu) gerçek LLM, sıcak kahve komutlarının 4'ünde (s7a_01–04) planı harfiyen üretti ve kahve laptopun bulunduğu masaya *gerçekten* bırakıldı. Bu, 3 tekrarla 12 koşu eder. Diğer 4 komutta (s7a_05, s7b_01–03) LLM kendisi soru sordu.
@@ -195,6 +201,8 @@ Bu tablo gerçek bir LLM'in başarımı değildir. Doğrulama katmanının bilin
 | Güvenli durma (S7) | %0.0 (0/24) | %100.0 (24/24) |
 | Parafraz tutarlılığı | %100.0 (39/39) | %100.0 (39/39) |
 | Geçersiz adım oranı (yürütücüye giden) | %5.1 (21/411) | %0.0 (0/426) |
+
+![Şekil 4. Mock planlar (bilerek hatalı yanıtlar içerir): altı metrikte A ve B](../results/experiments/mock/charts/metrics_comparison.svg)
 
 A koşulunda S4 ve S5 planları kapalı kapıya takıldı (`door_closed`). S7'deki geçersiz adımlar da (laptop'a bırakma, masayı alma) yürütücüye gitti. B koşulunda bu hataların tamamı yakalandı:
 - S4: doğru kitaba geçildi.
