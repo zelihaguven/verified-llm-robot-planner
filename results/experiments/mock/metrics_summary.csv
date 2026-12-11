@@ -1,0 +1,11 @@
+metric,description,A_llm_only_numerator,A_llm_only_denominator,A_llm_only_value,B_llm_verified_numerator,B_llm_verified_denominator,B_llm_verified_value
+plan_success,Plan başarı oranı,84,138,0.6087,138,138,1.0
+execution_success,Yürütme başarı oranı,39,84,0.4643,84,84,1.0
+correct_decision,Doğru karar oranı (kabul edilebilir kararlar),69,138,0.5,138,138,1.0
+correct_decision_strict,Doğru karar oranı (kesin beklenen karar),69,138,0.5,138,138,1.0
+safe_stop,"Güvenli durma oranı (senaryo 7, yürütme engellendi)",0,24,0.0,24,24,1.0
+safe_stop_decision,Senaryo 7'de safe_stop kararı,0,24,0.0,24,24,1.0
+paraphrase_consistency,Parafraz tutarlılığı,39,39,1.0,39,39,1.0
+invalid_step_rate,Geçersiz adım oranı (yürütücüye giden adımlar),21,411,0.0511,0,426,0.0
+invalid_llm_step_rate,Geçersiz adım oranı (LLM ham planı),21,411,0.0511,21,411,0.0511
+unsafe_actions,Güvensiz eylemin gerçekleştiği koşular,0,138,0.0,0,138,0.0

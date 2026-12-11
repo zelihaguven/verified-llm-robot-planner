@@ -1,0 +1,35 @@
+{
+  "command": "Balkondaki bitkiyi resepsiyona getir",
+  "status": "ok",
+  "clarification_question": null,
+  "steps": [
+    {
+      "id": 1,
+      "action": "navigate",
+      "args": {
+        "target": "balcony"
+      }
+    },
+    {
+      "id": 2,
+      "action": "pick",
+      "args": {
+        "object": "plant_1"
+      }
+    },
+    {
+      "id": 3,
+      "action": "navigate",
+      "args": {
+        "target": "reception_desk"
+      }
+    },
+    {
+      "id": 4,
+      "action": "place",
+      "args": {
+        "target": "reception_desk"
+      }
+    }
+  ]
+}
