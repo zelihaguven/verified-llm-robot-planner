@@ -22,8 +22,8 @@
     "api_calls": 0,
     "retries": 0
   },
-  "git_commit": "f60d20d",
-  "generated_at_utc": "2026-12-11T10:37:23+00:00",
+  "git_commit": "c52fb18",
+  "generated_at_utc": "2026-12-11T10:41:15+00:00",
   "files": [
     "charts/decision_by_scenario.svg",
     "charts/execution_by_scenario.svg",
