@@ -152,7 +152,7 @@ Rapordaki sonuçların tekrarlanabilmesi için sürümler burada tutulur; bir s�
 
 ## 07 Kurulum ve projeyi çalıştırma adımları
 
-Şu an Seviye 1 sembolik dünya, Seviye 2 AI2-THOR adaptörü (isteğe bağlı), dil katmanı (LLM), grounding ve Behavior Tree yürütücüsü çalışıyor; `main.py` bunları uçtan uca bağlıyor. Doğrulama modülü (`src/verification/`) eklendi; `main.py`'ye bağlanması ayrı bir PR'da bekliyor, o zamana kadar `main.py` içindeki geçici doğrulayıcı çalışır. Algılama (VLM) henüz eklenmedi.
+Şu an Seviye 1 sembolik dünya, Seviye 2 AI2-THOR adaptörü (isteğe bağlı), dil katmanı (LLM), grounding, doğrulama modülü (`src/verification/`) ve Behavior Tree yürütücüsü çalışıyor; `main.py` bunları uçtan uca bağlıyor. Algılama (VLM) henüz eklenmedi.
 
 ### Çalışan parçalar
 
@@ -243,7 +243,7 @@ python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --mode
 | `--llm-mode` | `mock`, `real` | `real`: Gemini. Verilmezse `.env`'deki `LLM_MODE` kullanılır, o da yoksa `mock` |
 | `--perturb` | komut kimliği, ör. `s6_01` | Senaryo 6: yürütme sırasında ortamı o komutun `perturbation` alanına göre değiştirir |
 
-Doğrulama modülü henüz eklenmediği için `main.py` geçici bir doğrulayıcı kullanır: yalnızca muğlak veya bulunamayan nesnede açıklama ister.
+`verified` modda karar `src/verification/` doğrulayıcısından gelir: `execute` ve `adapt` kararında yalnızca doğrulanmış adımlar yürütülür; `clarify` kararında kullanıcıya soru sorulur, `safe_stop` kararında hiçbir eylem yürütülmez. Simülatör kurtarılamaz bir nedenle (ör. `not_pickupable`) reddederse `main.py` yeniden denemeden güvenli durur.
 
 **Gerçek LLM (Gemini).** `.env.example` dosyasını `.env` adıyla kopyalayın (Windows: `copy .env.example .env`):
 
