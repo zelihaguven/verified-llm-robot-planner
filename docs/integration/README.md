@@ -1,11 +1,8 @@
 # Entegrasyon önerisi: doğrulayıcının `main.py`'ye bağlanması (Kişi 4 → Kişi 1)
 
-`main.py` Kişi 1'in dosyasıdır. Bu yüzden Kişi 4 dalında (`claude/inspiring-noether-unomhw`) **değiştirilmemiştir**. Önerilen değişiklik ayrı bir dalda (`claude/integration-verifier-main`) hazırlanmıştır. Bu klasördeki yama dosyası o dalın tek commit'idir. Kişi 1'in incelemesi ve onayıyla ayrı bir PR olarak açılması önerilir.
+`main.py` Kişi 1'in dosyasıdır. Bu yüzden Kişi 4'ün doğrulama ve deney dalında (`claude/inspiring-noether-unomhw`) **değiştirilmemiştir**. Entegrasyon ayrı bir dalda (`claude/integration-verifier-main`) ve ayrı bir PR olarak sunulmuştur. Bu dal, doğrulama dalının üzerine tek bir commit ekler; o yüzden doğrulama PR'ı birleştikten sonra birleştirilmelidir.
 
-- Yama: [`0001-main-verifier-integration.patch`](0001-main-verifier-integration.patch)
-- Uygulamak için (Kişi 4 dalı birleştirildikten sonra, depo kökünde): `git am docs/integration/0001-main-verifier-integration.patch`
-
-## Önerilen PR açıklaması
+## Entegrasyon PR'ının içeriği
 
 **Başlık:** `main.py`: geçici doğrulayıcı yerine `src.verification.verify`
 
