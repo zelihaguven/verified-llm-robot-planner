@@ -30,7 +30,7 @@ Düzenli ilerleme kaydının asıl yeri bu dosyanın [09](#ilerleme) bölümüd�
 | --- | --- | --- |
 | Zeliha Ilgın Güven | [zelihaguven](https://github.com/zelihaguven) | [Zeliha_Ilgin_Guven_CV.pdf](cv/Zeliha_Ilgin_Guven_CV.pdf) |
 | Neslihan Özdemir | [Neslihan-Ozdemir](https://github.com/Neslihan-Ozdemir) | [Neslihan_Özdemir_Cv.pdf](cv/Neslihan_Özdemir_Cv.pdf) |
-| Tuğba Önen | [tugba1205](https://github.com/tugba1205) | [CV](cv/Tugba_Onen_CV.pdf) |
+| Tuğba Önen | [tugba1205](https://github.com/tugba1205) | [Tugba_Onen_CV.pdf](cv/Tugba_Onen_CV.pdf) |
 | Buse Yılmaz | [buse-yilmaz](https://github.com/buse-yilmaz) | [CV](cv/Buse_Yilmaz_CV.pdf) |
 
 Diğer üyelerin GitHub kullanıcı adları ve CV'leri eklenecektir.
