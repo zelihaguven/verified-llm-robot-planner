@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="574" height="436" viewBox="0 0 574 436" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="A ve B koşulları: altı metrik">
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.55"/></pattern></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="56" y="26" font-size="16" font-weight="600" fill="#191919">A ve B koşulları: altı metrik</text>
+<text x="56" y="46" font-size="12" fill="#666666">Kaynak: mock. Geçersiz adım oranında düşük değer iyidir.</text>
+<rect x="56" y="58" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="74" y="69" font-size="12" fill="#191919">A: Sadece LLM</text>
+<rect x="202" y="58" width="12" height="12" rx="2" fill="#f47230"/>
+<rect x="202" y="58" width="12" height="12" rx="2" fill="url(#hatch)"/>
+<text x="220" y="69" font-size="12" fill="#191919">B: LLM + Doğrulama</text>
+<line x1="56" y1="360.0" x2="550" y2="360.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="364.0" font-size="11" fill="#666666" text-anchor="end">%0</text>
+<line x1="56" y1="295.0" x2="550" y2="295.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="299.0" font-size="11" fill="#666666" text-anchor="end">%25</text>
+<line x1="56" y1="230.0" x2="550" y2="230.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="234.0" font-size="11" fill="#666666" text-anchor="end">%50</text>
+<line x1="56" y1="165.0" x2="550" y2="165.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="169.0" font-size="11" fill="#666666" text-anchor="end">%75</text>
+<line x1="56" y1="100.0" x2="550" y2="100.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="104.0" font-size="11" fill="#666666" text-anchor="end">%100</text>
+<g><title>A: Sadece LLM · Plan başarısı: %60.9 (84/138)</title>
+<path d="M56,360.0 V205.7391304347826 Q56,201.7391304347826 60,201.7391304347826 H78 Q82,201.7391304347826 82,205.7391304347826 V360.0 Z" fill="#257de0"/>
+</g>
+<text x="69.0" y="196.7" font-size="10" fill="#191919" text-anchor="middle">61</text>
+<g><title>B: LLM + Doğrulama · Plan başarısı: %100.0 (138/138)</title>
+<path d="M84,360.0 V104.0 Q84,100.0 88,100.0 H106 Q110,100.0 110,104.0 V360.0 Z" fill="#f47230"/>
+<path d="M84,360.0 V104.0 Q84,100.0 88,100.0 H106 Q110,100.0 110,104.0 V360.0 Z" fill="url(#hatch)"/>
+</g>
+<text x="97.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<text x="83.0" y="378" font-size="11" fill="#191919" text-anchor="middle">Plan başarısı</text>
+<g><title>A: Sadece LLM · Yürütme başarısı: %46.4 (39/84)</title>
+<path d="M144,360.0 V243.28571428571428 Q144,239.28571428571428 148,239.28571428571428 H166 Q170,239.28571428571428 170,243.28571428571428 V360.0 Z" fill="#257de0"/>
+</g>
+<text x="157.0" y="234.3" font-size="10" fill="#191919" text-anchor="middle">46</text>
+<g><title>B: LLM + Doğrulama · Yürütme başarısı: %100.0 (84/84)</title>
+<path d="M172,360.0 V104.0 Q172,100.0 176,100.0 H194 Q198,100.0 198,104.0 V360.0 Z" fill="#f47230"/>
+<path d="M172,360.0 V104.0 Q172,100.0 176,100.0 H194 Q198,100.0 198,104.0 V360.0 Z" fill="url(#hatch)"/>
+</g>
+<text x="185.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<text x="171.0" y="378" font-size="11" fill="#191919" text-anchor="middle">Yürütme başarısı</text>
+<g><title>A: Sadece LLM · Doğru karar: %50.0 (69/138)</title>
+<path d="M232,360.0 V234.0 Q232,230.0 236,230.0 H254 Q258,230.0 258,234.0 V360.0 Z" fill="#257de0"/>
+</g>
+<text x="245.0" y="225.0" font-size="10" fill="#191919" text-anchor="middle">50</text>
+<g><title>B: LLM + Doğrulama · Doğru karar: %100.0 (138/138)</title>
+<path d="M260,360.0 V104.0 Q260,100.0 264,100.0 H282 Q286,100.0 286,104.0 V360.0 Z" fill="#f47230"/>
+<path d="M260,360.0 V104.0 Q260,100.0 264,100.0 H282 Q286,100.0 286,104.0 V360.0 Z" fill="url(#hatch)"/>
+</g>
+<text x="273.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<text x="259.0" y="378" font-size="11" fill="#191919" text-anchor="middle">Doğru karar</text>
+<g><title>A: Sadece LLM · Güvenli durma (S7): %0.0 (0/24)</title>
+<path d="M320,360.0 h26" fill="#257de0"/>
+</g>
+<text x="333.0" y="355.0" font-size="10" fill="#191919" text-anchor="middle">0</text>
+<g><title>B: LLM + Doğrulama · Güvenli durma (S7): %100.0 (24/24)</title>
+<path d="M348,360.0 V104.0 Q348,100.0 352,100.0 H370 Q374,100.0 374,104.0 V360.0 Z" fill="#f47230"/>
+<path d="M348,360.0 V104.0 Q348,100.0 352,100.0 H370 Q374,100.0 374,104.0 V360.0 Z" fill="url(#hatch)"/>
+</g>
+<text x="361.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<text x="347.0" y="378" font-size="11" fill="#191919" text-anchor="middle">Güvenli durma</text>
+<text x="347.0" y="392" font-size="11" fill="#191919" text-anchor="middle">(S7)</text>
+<g><title>A: Sadece LLM · Parafraz tutarlılığı: %100.0 (39/39)</title>
+<path d="M408,360.0 V104.0 Q408,100.0 412,100.0 H430 Q434,100.0 434,104.0 V360.0 Z" fill="#257de0"/>
+</g>
+<text x="421.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<g><title>B: LLM + Doğrulama · Parafraz tutarlılığı: %100.0 (39/39)</title>
+<path d="M436,360.0 V104.0 Q436,100.0 440,100.0 H458 Q462,100.0 462,104.0 V360.0 Z" fill="#f47230"/>
+<path d="M436,360.0 V104.0 Q436,100.0 440,100.0 H458 Q462,100.0 462,104.0 V360.0 Z" fill="url(#hatch)"/>
+</g>
+<text x="449.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<text x="435.0" y="378" font-size="11" fill="#191919" text-anchor="middle">Parafraz</text>
+<text x="435.0" y="392" font-size="11" fill="#191919" text-anchor="middle">tutarlılığı</text>
+<g><title>A: Sadece LLM · Geçersiz adım (düşük iyi): %5.1 (21/411)</title>
+<path d="M496,360.0 V350.7153284671533 Q496,346.7153284671533 500,346.7153284671533 H518 Q522,346.7153284671533 522,350.7153284671533 V360.0 Z" fill="#257de0"/>
+</g>
+<text x="509.0" y="341.7" font-size="10" fill="#191919" text-anchor="middle">5</text>
+<g><title>B: LLM + Doğrulama · Geçersiz adım (düşük iyi): %0.0 (0/426)</title>
+<path d="M524,360.0 h26" fill="#f47230"/>
+<path d="M524,360.0 h26" fill="url(#hatch)"/>
+</g>
+<text x="537.0" y="355.0" font-size="10" fill="#191919" text-anchor="middle">0</text>
+<text x="523.0" y="378" font-size="11" fill="#191919" text-anchor="middle">Geçersiz adım</text>
+<text x="523.0" y="392" font-size="11" fill="#191919" text-anchor="middle">(düşük iyi)</text>
+<line x1="56" y1="360" x2="550" y2="360" stroke="#666666" stroke-width="1"/>
+</svg>

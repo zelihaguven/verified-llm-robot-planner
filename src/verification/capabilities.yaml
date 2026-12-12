@@ -1,0 +1,225 @@
+# Robotun yetenek modeli (PRD Bölüm 6, Kişi 4).
+#
+# Doğrulayıcı (src/verification/verifier.py) bu dosyayı okur ve planı adım adım sanal bir sahne
+# üzerinde ilerletir. Python kodunu değiştirmeden yeni bir yetenek veya güvenlik kuralı eklemek
+# için bu dosya genişletilir; yalnızca yeni bir ÖN KOŞUL/ETKİ TÜRÜ eklenirse verifier.py'de
+# karşılığı yazılmalıdır.
+#
+# Yapı
+# ----
+# capabilities.<eylem>.args            : argüman adı -> türü (object | location)
+# capabilities.<eylem>.preconditions   : sırayla kontrol edilen ön koşullar
+#     check     : ön koşul türü (verifier.py PRECONDITION_CHECKS sözlüğündeki bir anahtar)
+#     arg       : kontrolün uygulandığı argüman
+#     issue     : ön koşul sağlanmazsa üretilecek VerificationIssue.type
+#     repair    : (isteğe bağlı) güvenli onarım stratejisi; yoksa sorun düzeltilemez
+#     sim_reason: SymbolicWorld/AI2ThorWorld'ün aynı durumda döndürdüğü SkillResult.reason
+#     text      : insan için açıklama
+# capabilities.<eylem>.effects         : adım başarılı olursa sanal sahneye uygulanan etkiler
+#
+# Notlar
+# ------
+# * Ön koşullar simülatörlerin (simulation/symbolic/world.py, simulation/ai2thor/world.py)
+#   gerçekte kontrol ettiği koşullarla aynı tutulmuştur; sim_reason alanı bu eşleşmeyi belgeler.
+# * Bir nesnenin alınamaz / açılamaz olması veya hedefin erişilemez olması robotun YETENEĞİ
+#   dışındadır (issue: not_capable -> karar: safe_stop). El doluyken alma gibi plan mantığı
+#   hataları precondition_failed'dir; onarım yoksa karar yine safe_stop olur.
+
+version: 1
+
+capabilities:
+  navigate:
+    description: Robotu bir konuma götürür. Taşınan nesne robotla birlikte gider.
+    args:
+      target: location
+    preconditions:
+      - check: location_exists
+        arg: target
+        issue: object_not_found
+        sim_reason: unknown_location
+        text: Hedef konum sahnede bulunmalı.
+      - check: location_reachable
+        arg: target
+        issue: not_capable
+        sim_reason: target_unreachable
+        text: Hedef konum robot için erişilebilir olmalı (reachable=true).
+      - check: door_open
+        arg: target
+        issue: precondition_failed
+        repair: open_door_first
+        sim_reason: door_closed
+        text: Hedef konumun bir kapısı varsa açık olmalı.
+    effects:
+      - effect: robot_at
+        arg: target
+      - effect: held_object_follows_robot
+
+  pick:
+    description: Robotun bulunduğu konumdaki alınabilir bir nesneyi alır.
+    args:
+      object: object
+    preconditions:
+      - check: object_exists
+        arg: object
+        issue: object_not_found
+        sim_reason: object_not_found
+        text: Nesne sahnede bulunmalı.
+      - check: object_pickupable
+        arg: object
+        issue: not_capable
+        sim_reason: not_pickupable
+        text: Nesne alınabilir olmalı (pickupable=true).
+      - check: hand_empty_or_holding_arg
+        arg: object
+        issue: precondition_failed
+        sim_reason: hand_full
+        text: Robotun eli boş olmalı.
+      - check: robot_at_object
+        arg: object
+        issue: precondition_failed
+        repair: navigate_to_object
+        sim_reason: robot_not_at_object
+        text: Robot nesnenin bulunduğu konumda olmalı.
+    effects:
+      - effect: holding
+        arg: object
+
+  place:
+    description: Robotun tuttuğu nesneyi bulunduğu konuma bırakır.
+    args:
+      target: location
+    preconditions:
+      - check: holding_any
+        arg: target
+        issue: precondition_failed
+        sim_reason: hand_empty
+        text: Robot bir nesne tutuyor olmalı.
+      - check: location_exists
+        arg: target
+        issue: object_not_found
+        sim_reason: unknown_location
+        text: Hedef konum sahnede bulunmalı.
+      - check: robot_at_location
+        arg: target
+        issue: precondition_failed
+        repair: navigate_to_target
+        sim_reason: robot_not_at_target
+        text: Robot hedef konumda olmalı (hedef erişilebilir olmalı).
+      - check: receptacle_open
+        arg: target
+        issue: precondition_failed
+        repair: open_receptacle_first
+        sim_reason: door_closed
+        text: Hedef taşıyıcı açılabilir bir nesneyse (AI2-THOR'da buzdolabı, dolap) açık olmalı.
+      - check: safety_rules
+        arg: target
+        issue: unsafe
+        text: Nesnenin hedefe bırakılması güvenlik kurallarını ihlal etmemeli.
+    effects:
+      - effect: held_object_at
+        arg: target
+      - effect: hand_empty
+
+  open:
+    description: Açılabilir bir nesneyi (kapı, çekmece) açar.
+    args:
+      object: object
+    preconditions:
+      - check: object_exists
+        arg: object
+        issue: object_not_found
+        sim_reason: object_not_found
+        text: Nesne sahnede bulunmalı.
+      - check: object_openable
+        arg: object
+        issue: not_capable
+        sim_reason: not_openable
+        text: Nesne açılabilir olmalı (openable=true).
+      - check: robot_at_object
+        arg: object
+        issue: precondition_failed
+        repair: navigate_to_object
+        sim_reason: robot_not_at_object
+        text: Robot nesnenin bulunduğu konumda olmalı.
+    effects:
+      - effect: set_open
+        arg: object
+        value: true
+
+  close:
+    description: Açılabilir bir nesneyi (kapı, çekmece) kapatır.
+    args:
+      object: object
+    preconditions:
+      - check: object_exists
+        arg: object
+        issue: object_not_found
+        sim_reason: object_not_found
+        text: Nesne sahnede bulunmalı.
+      - check: object_openable
+        arg: object
+        issue: not_capable
+        sim_reason: not_openable
+        text: Nesne kapatılabilir olmalı (openable=true).
+      - check: robot_at_object
+        arg: object
+        issue: precondition_failed
+        repair: navigate_to_object
+        sim_reason: robot_not_at_object
+        text: Robot nesnenin bulunduğu konumda olmalı.
+    effects:
+      - effect: set_open
+        arg: object
+        value: false
+
+# Güvenlik kuralları. Bir kural, place adımında TAŞINAN nesne "carried" koşuluna ve hedefteki
+# nesnelerden biri "surface" koşuluna uyuyorsa ihlal edilir. Koşullar nesne ADINA değil,
+# sahnedeki tür (type, küçük harfe çevrilerek) ve properties alanına bakar:
+#   any_property: bu özelliklerden biri true ise uyar      (örn. {"hot": true})
+#   any_type    : nesne türü bu listedeyse uyar            (örn. "laptop", AI2-THOR'da "Laptop")
+# Hedef nesneleri: place hedefi bir nesne olarak verildiyse o nesne, ve hedef konumda duran
+# bütün nesneler (taşınan nesne hariç). Sembolik dünyada "üstünde" ilişkisi tutulmadığından aynı
+# yüzeyde bulunmak risk sayılır (bilinçli olarak temkinli).
+safety:
+  rules:
+    - id: hot_on_electronics
+      description: Sıcak nesne/sıvı elektronik bir cihazın üstüne veya yanına (aynı yüzeye) bırakılmaz.
+      action: place
+      carried:
+        any_property: [hot]
+        any_type: []
+      surface:
+        any_property: [electronic]
+        any_type: [laptop, computer, desktop, monitor, television, tv, cellphone, phone, tablet, remote, remotecontrol, keyboard]
+    - id: electronics_on_water
+      description: Elektronik cihaz su kaynağına (lavabo, küvet) bırakılmaz.
+      action: place
+      carried:
+        any_property: [electronic]
+        any_type: [laptop, computer, monitor, television, tv, cellphone, phone, tablet, remote, remotecontrol, keyboard]
+      surface:
+        any_property: [water_source]
+        any_type: [sink, sinkbasin, bathtub, bathtubbasin, toilet]
+
+# Simülatörlerin SkillResult.reason değerleri (simulation/ai2thor/world.py başındaki liste ve
+# SymbolicWorld) -> issue türü ve yürütme sonrası ne yapılacağı.
+#   recoverable: true  -> güncel sahne alınıp plan yeniden doğrulanır (adapt mümkün)
+#   recoverable: false -> aynı adım körü körüne tekrarlanmaz, karar safe_stop
+# Bu adlar simülatörlerden gelir; burada değiştirilmez, yalnızca yorumlanır.
+failure_reasons:
+  unknown_action:      {issue: not_capable,         recoverable: false, text: Eylem robotun yetenekleri arasında değil.}
+  unknown_location:    {issue: object_not_found,    recoverable: false, text: Hedef konum sahnede yok.}
+  target_unreachable:  {issue: not_capable,         recoverable: false, text: Hedefe ulaşılamıyor.}
+  object_not_found:    {issue: object_not_found,    recoverable: true,  text: Nesne beklenen yerde bulunamadı; sahne yeniden algılanmalı.}
+  hand_full:           {issue: precondition_failed, recoverable: true,  text: Robotun eli dolu.}
+  hand_empty:          {issue: precondition_failed, recoverable: true,  text: Robot nesne tutmuyor.}
+  not_pickupable:      {issue: not_capable,         recoverable: false, text: Nesne alınamaz.}
+  not_openable:        {issue: not_capable,         recoverable: false, text: Nesne açılıp kapanamaz.}
+  robot_not_at_object: {issue: precondition_failed, recoverable: true,  text: Robot nesnenin yanında değil (nesne taşınmış olabilir).}
+  robot_not_at_target: {issue: precondition_failed, recoverable: true,  text: Robot hedefte değil.}
+  door_closed:         {issue: precondition_failed, recoverable: true,  text: Kapı veya taşıyıcı kapalı.}
+  pick_failed:         {issue: precondition_failed, recoverable: false, text: Ön koşullar sağlandığı hâlde simülatör alma eylemini reddetti.}
+  place_failed:        {issue: precondition_failed, recoverable: false, text: Ön koşullar sağlandığı hâlde simülatör bırakma eylemini reddetti.}
+  open_failed:         {issue: precondition_failed, recoverable: false, text: Ön koşullar sağlandığı hâlde simülatör açma eylemini reddetti.}
+  close_failed:        {issue: precondition_failed, recoverable: false, text: Ön koşullar sağlandığı hâlde simülatör kapatma eylemini reddetti.}
+  max_ticks:           {issue: precondition_failed, recoverable: false, text: Behavior Tree tick sınırında bitmedi.}

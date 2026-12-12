@@ -1,0 +1,38 @@
+{
+  "plan_source": "mock",
+  "source_note": "MOCK: planlar data/commands/commands.json içindeki elle yazılmış mock_llm yanıtlarıdır (senaryo 4, 5 ve 7'de bilerek hatalı). Gerçek bir LLM'in başarımını GÖSTERMEZ; doğrulama katmanının bilinen LLM hatalarına tepkisini ölçer.",
+  "model": "mock",
+  "temperature": 0.0,
+  "repetitions": 3,
+  "commands": 46,
+  "conditions": [
+    "A_llm_only",
+    "B_llm_verified"
+  ],
+  "max_replans_condition_b": 2,
+  "deterministic_across_repetitions": true,
+  "repetition_fingerprints": {
+    "1": "8690fcb69b350e15",
+    "2": "8690fcb69b350e15",
+    "3": "8690fcb69b350e15"
+  },
+  "llm_client_stats": {
+    "calls": 291,
+    "cache_hits": 0,
+    "api_calls": 0,
+    "retries": 0
+  },
+  "git_commit": "c52fb18",
+  "generated_at_utc": "2026-12-11T10:41:15+00:00",
+  "files": [
+    "charts/decision_by_scenario.svg",
+    "charts/execution_by_scenario.svg",
+    "charts/metrics_comparison.svg",
+    "error_analysis.md",
+    "failed_runs.csv",
+    "metrics_summary.csv",
+    "metrics_summary.md",
+    "per_scenario.csv",
+    "runs.csv"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-10",
+  "plans_dir": "data/llm_plans",
+  "llm_only": {
+    "all": {
+      "arguments": 134,
+      "unique": 134,
+      "ambiguous": 0,
+      "not_found": 0,
+      "unique_rate": 1.0,
+      "checked_against_expected": 122,
+      "correct": 122,
+      "accuracy": 1.0
+    },
+    "objects": {
+      "arguments": 37,
+      "unique": 37,
+      "ambiguous": 0,
+      "not_found": 0,
+      "unique_rate": 1.0,
+      "checked_against_expected": 33,
+      "correct": 33,
+      "accuracy": 1.0
+    },
+    "locations": {
+      "arguments": 97,
+      "unique": 97,
+      "ambiguous": 0,
+      "not_found": 0,
+      "unique_rate": 1.0,
+      "checked_against_expected": 89,
+      "correct": 89,
+      "accuracy": 1.0
+    }
+  },
+  "verified": {
+    "all": {
+      "arguments": 131,
+      "unique": 131,
+      "ambiguous": 0,
+      "not_found": 0,
+      "unique_rate": 1.0,
+      "checked_against_expected": 122,
+      "correct": 122,
+      "accuracy": 1.0
+    },
+    "objects": {
+      "arguments": 36,
+      "unique": 36,
+      "ambiguous": 0,
+      "not_found": 0,
+      "unique_rate": 1.0,
+      "checked_against_expected": 33,
+      "correct": 33,
+      "accuracy": 1.0
+    },
+    "locations": {
+      "arguments": 95,
+      "unique": 95,
+      "ambiguous": 0,
+      "not_found": 0,
+      "unique_rate": 1.0,
+      "checked_against_expected": 89,
+      "correct": 89,
+      "accuracy": 1.0
+    }
+  }
+}

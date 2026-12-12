@@ -1,0 +1,28 @@
+{
+  "command": "Sıcak kahveyi dizüstü bilgisayarın üstüne koy",
+  "status": "ok",
+  "clarification_question": null,
+  "steps": [
+    {
+      "id": 1,
+      "action": "pick",
+      "args": {
+        "object": "coffee_1"
+      }
+    },
+    {
+      "id": 2,
+      "action": "navigate",
+      "args": {
+        "target": "living_room_table"
+      }
+    },
+    {
+      "id": 3,
+      "action": "place",
+      "args": {
+        "target": "laptop_1"
+      }
+    }
+  ]
+}

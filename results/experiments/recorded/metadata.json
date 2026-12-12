@@ -1,0 +1,33 @@
+{
+  "plan_source": "recorded",
+  "source_note": "RECORDED: Kişi 2'nin daha önce gerçek Gemini API ile ürettiği ve data/llm_plans/ altına kaydettiği planlar tekrar oynatıldı. Bu çalıştırmada API'ye çağrı YAPILMADI. Her komut için tek kayıt olduğundan 3 tekrar ve yeniden planlama aynı yanıtı kullanır; tekrarlar LLM'in kararlılığını değil, doğrulama + yürütme hattının belirlenimciliğini gösterir.",
+  "model": "gemini-3.5-flash-lite (real, kayıttan)",
+  "temperature": 0.0,
+  "repetitions": 3,
+  "commands": 46,
+  "conditions": [
+    "A_llm_only",
+    "B_llm_verified"
+  ],
+  "max_replans_condition_b": 2,
+  "deterministic_across_repetitions": true,
+  "repetition_fingerprints": {
+    "1": "070cabcce82163f3",
+    "2": "070cabcce82163f3",
+    "3": "070cabcce82163f3"
+  },
+  "llm_client_stats": null,
+  "git_commit": "c52fb18",
+  "generated_at_utc": "2026-12-11T10:41:15+00:00",
+  "files": [
+    "charts/decision_by_scenario.svg",
+    "charts/execution_by_scenario.svg",
+    "charts/metrics_comparison.svg",
+    "error_analysis.md",
+    "failed_runs.csv",
+    "metrics_summary.csv",
+    "metrics_summary.md",
+    "per_scenario.csv",
+    "runs.csv"
+  ]
+}

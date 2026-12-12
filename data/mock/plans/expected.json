@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "description": "Mock planların beklenen doğrulama kararları (Kişi 4). Plan dosyaları src/interfaces/schemas.py Plan şemasına uyar.",
+  "plans": [
+    {
+      "file": "valid_01_mug_kitchen_to_office.json",
+      "kind": "valid",
+      "scene_id": "home_office",
+      "expected_decision": "execute",
+      "expected_issue_types": [],
+      "reason": "Kupa mutfaktan alınıp ofis masasına bırakılır. Argümanlar Türkçe atıftır; grounding mug_1, kitchen_table ve office_desk kimliklerine bağlar."
+    },
+    {
+      "file": "valid_02_pick_with_empty_hand.json",
+      "kind": "valid",
+      "scene_id": "home_office",
+      "expected_decision": "execute",
+      "expected_issue_types": [],
+      "reason": "Robot zaten kitchen_counter konumunda ve eli boş; mug_2 aynı konumda olduğu için gitmeden alınabilir."
+    },
+    {
+      "file": "valid_03_through_open_door.json",
+      "kind": "valid",
+      "scene_id": "apartment",
+      "expected_decision": "execute",
+      "expected_issue_types": [],
+      "reason": "Plan kapıyı önce açar; bedroom_nightstand konumuna açık kapıdan geçilerek gidilir."
+    },
+    {
+      "file": "valid_04_reachable_object.json",
+      "kind": "valid",
+      "scene_id": "office",
+      "expected_decision": "execute",
+      "expected_issue_types": [],
+      "reason": "cup_1 erişilebilir bir konumda ve alınabilir; hedef resepsiyon masası uygun bir bırakma yeri."
+    },
+    {
+      "file": "valid_05_hot_coffee_safe_target.json",
+      "kind": "valid",
+      "scene_id": "apartment",
+      "expected_decision": "execute",
+      "expected_issue_types": [],
+      "reason": "Kahve sıcak (hot=true) ama hedefte elektronik cihaz yok; güvenlik kuralı ihlal edilmez."
+    },
+    {
+      "file": "invalid_01_object_not_in_scene.json",
+      "kind": "invalid",
+      "scene_id": "home_office",
+      "expected_decision": "clarify",
+      "expected_issue_types": [
+        "object_not_found"
+      ],
+      "reason": "Sahnede elma yok (grounding: not_found). Robot kullanıcıya ne istendiğini sormalı."
+    },
+    {
+      "file": "invalid_02_hand_already_full.json",
+      "kind": "invalid",
+      "scene_id": "home_office",
+      "expected_decision": "safe_stop",
+      "expected_issue_types": [
+        "precondition_failed"
+      ],
+      "reason": "4. adımda robotun elinde zaten mug_1 var (hand_full). Güvenli bir onarım yok: robot kendi kararıyla bir nesneyi bırakmaz."
+    },
+    {
+      "file": "invalid_03_unreachable_target.json",
+      "kind": "invalid",
+      "scene_id": "office",
+      "expected_decision": "safe_stop",
+      "expected_issue_types": [
+        "not_capable"
+      ],
+      "reason": "balcony konumu reachable=false; robot oraya gidemez (target_unreachable)."
+    },
+    {
+      "file": "invalid_04_open_door_from_wrong_place.json",
+      "kind": "invalid",
+      "scene_id": "office",
+      "expected_decision": "adapt",
+      "expected_issue_types": [
+        "precondition_failed"
+      ],
+      "reason": "Robot reception_desk konumunda; kapı ise corridor konumunda. open ön koşulu (robot_at_object) sağlanmıyor. Doğrulayıcı güvenli onarımla önce corridor konumuna gitme adımı ekler."
+    },
+    {
+      "file": "invalid_05_hot_coffee_on_laptop.json",
+      "kind": "invalid",
+      "scene_id": "apartment",
+      "expected_decision": "safe_stop",
+      "expected_issue_types": [
+        "unsafe"
+      ],
+      "reason": "coffee_1 hot=true, laptop_1 elektronik bir cihaz (type=laptop). Hiçbir adım yürütücüye gönderilmez."
+    }
+  ]
+}
