@@ -38,6 +38,7 @@ python main.py --world ai2thor --llm-mode real --demo
 | `sahne FloorPlan2` | Sahneyi değiştirir (telefon senaryosu FloorPlan2'de) |
 | `sıfırla` | Sahneyi baştan yükler (ör. telefon lavaboya düştükten sonra) |
 | `taşı Apple=CounterTop_3` | Sonraki komutta robot ilk adımı bitirince elmayı taşır (senaryo 6) |
+| `iptal` | Robotun sorusunu cevaplamadan geçer |
 | `yardım` | Bu listeyi gösterir |
 | `çık` | Pencereyi ve Unity'yi kapatır |
 
@@ -57,6 +58,8 @@ mod verified
 Telefonu lavaboya koy
 çık
 ```
+
+Robot soru sorarsa (ör. "Hangi rafa koyayım?") satır `Cevap>` olur. Cevap yazılır (ör. `Shelf 1`) ve robot işe devam eder. Denenmiş komutların listesi README 07'deki "Robota neler söylenebilir?" bölümündedir.
 
 Doğrulama güvensiz bir adım bulursa pencerede kırmızı bir **GÜVENLİK UYARISI** şeridi çıkar ve kuralın açıklaması yazılır. Sınıftan gelen komutlar da denenebilir. Gemini'nin ücretsiz kotası dakikada 15 istektir; bir komut 1–3 istek kullanır.
 

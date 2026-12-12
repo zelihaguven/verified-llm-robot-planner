@@ -354,3 +354,18 @@ def test_interactive_move_applies_to_next_command_and_scene_persists(monkeypatch
 
 def test_interactive_ends_when_input_ends(monkeypatch, capsys):
     assert "Komut>" in run_interactive(monkeypatch, capsys, [])
+
+
+def test_interactive_answer_to_question_is_added_to_command(monkeypatch, capsys):
+    seen = []
+    real_run = main.run
+
+    def spy(command, *args, **kwargs):
+        seen.append(command)
+        return real_run(command, *args, **kwargs)
+
+    monkeypatch.setattr(main, "run", spy)
+    out = run_interactive(monkeypatch, capsys, ["Kupayı getir", "mutfak masasındaki", "Kupayı getir", "iptal", "çık"])
+    assert "Cevap>" in out and "Soru iptal edildi" in out
+    assert seen[1].startswith('Kupayı getir (Robot sordu: "') and seen[1].endswith("Kullanıcının cevabı: mutfak masasındaki)")
+    assert len(seen) == 3

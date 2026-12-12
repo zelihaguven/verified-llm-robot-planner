@@ -250,7 +250,7 @@ python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --mode
 | `--demo` | | Sınıf demosu penceresi (yalnızca `ai2thor`), bkz. [docs/demo.md](docs/demo.md) |
 | `--record` | `DOSYA.mp4` | Demo penceresini videoya kaydeder (`--demo` ile) |
 | `--no-vlm` | | Görsel doğrulamayı kapatır |
-| (komut yok) | | Etkileşimli mod: dünya bir kez açılır, komutlar `Komut>` satırına tek tek yazılır; `mod`, `sahne`, `sıfırla`, `taşı`, `çık` özel komutları vardır (bkz. [docs/demo.md](docs/demo.md)) |
+| (komut yok) | | Etkileşimli mod: dünya bir kez açılır, komutlar `Komut>` satırına tek tek yazılır; robot soru sorarsa `Cevap>` satırına cevap yazılır. `mod`, `sahne`, `sıfırla`, `taşı`, `çık` özel komutları vardır (bkz. [docs/demo.md](docs/demo.md)) |
 
 `verified` modda karar `src/verification/` doğrulayıcısından gelir: `execute` ve `adapt` kararında yalnızca doğrulanmış adımlar yürütülür; `clarify` kararında kullanıcıya soru sorulur, `safe_stop` kararında hiçbir eylem yürütülmez. Simülatör kurtarılamaz bir nedenle (ör. `not_pickupable`) reddederse `main.py` yeniden denemeden güvenli durur. `llm_only` modda LLM'in kendisi soru sorarsa hiçbir şey yürütülmez ve çıktıda `yürütülmedi (LLM açıklama istedi)` yazar.
 
@@ -275,6 +275,68 @@ python main.py "Mutfak masasındaki kırmızı kupayı ofis rafına götür" --p
 İkinci denemede doğrulayıcı planı uyarlar (`karar: adapt`: robot kupanın yeni yerine gider) ve kupa ofis rafına konur. Yeniden planlama yalnızca `verified` modda yapılır. Aynı değişiklik `--move mug_1=office_desk` ile de verilebilir.
 
 **Görsel doğrulama (VLM).** Kamerası olan dünyada (AI2-THOR) ve `verified` modda robot bir nesneyi almadan önce kamera görüntüsü VLM'e gönderilir ve "Bu görüntüde elma var mı?" diye sorulur (`src/perception/vlm.py`, `confirm_object`). VLM nesneyi görmezse nesneye dokunulmaz. Sahne grafiği ile görsel kanıt çelişiyordur, ortam değişmiş olabilir. Sahne yeniden algılanır ve plan yeniden doğrulanır; nesne iki yeniden denemeden sonra hâlâ görülmezse güvenli durulur. Mock LLM modunda VLM'in yerine simülatörün "görünür" bilgisi kullanılır. Sembolik dünyada kamera olmadığı için bu adım atlanır.
+
+### Hangi mod çalışıyor: A mı, B mi?
+
+Proje iki koşulu karşılaştırır:
+
+| | A: Sadece LLM (`llm_only`) | B: LLM + Doğrulama (`verified`) |
+| --- | --- | --- |
+| Ne yapar | LLM'in planı doğrudan robota gider | Plan önce sahneye bağlanır (grounding), yetenek ve güvenlik kurallarına göre doğrulanır, VLM nesneyi kamerada görür, sonra yürütülür |
+| Ne zaman çalışır | Yalnızca `--mode llm_only` veya etkileşimli modda `mod llm_only` yazılınca | **Varsayılan.** Başka bir şey söylenmezse her zaman B çalışır |
+| Projedeki yeri | Karşılaştırma için temel çizgi (baseline) | **Projenin önerdiği sistem** |
+
+Yani robot normalde **B** ile çalışır; proje de B'yi öneriyor. A, doğrulama olmasaydı ne olacağını göstermek için vardır. Deneylerde (08) her komut iki koşulda da çalıştırılır. Sunumda A'yı bir kez göstermek, ikisi arasındaki farkı anlatmanın en kısa yoludur. Örneğin "Telefonu lavaboya koy" komutunda A telefonu lavaboya bırakır, B ise güvenlik uyarısı verip durur.
+
+### Robota neler söylenebilir?
+
+Robotun beş becerisi vardır: bir yere **gitmek** (`navigate`), bir nesneyi **almak** (`pick`), elindekini bir yere **bırakmak** (`place`), bir şeyi **açmak** (`open`) ve **kapatmak** (`close`). Robotun eli birdir, aynı anda tek nesne taşır. Bu yüzden anlamlı komutlar "X'i Y'ye koy / götür / at", "Z'yi aç / kapat" biçimindedir. Gerekirse robot kapalı bir yeri (buzdolabı) önce kendisi açar.
+
+Robot şunları **yapamaz**: yemek pişirmek, ocağı veya cihazları çalıştırmak, bir şeyi kesmek, doldurmak, yıkamak, buzdolabı veya masa gibi sabit nesneleri taşımak. Bu tür bir komut verilirse robot ne yapacağını sorar veya durur. Robot, sahnede olmayan bir nesneyi de uydurmaz; örneğin "Muzu buzdolabına koy" denince "Sahnede muz bulunmuyor" der.
+
+İki güvenlik kuralı vardır (`src/verification/capabilities.yaml`):
+- Sıcak bir şey (ör. kahve) elektronik bir cihazın (dizüstü, telefon, kumanda) üstüne veya yanına bırakılmaz.
+- Elektronik bir cihaz su kaynağına (lavabo, küvet) bırakılmaz.
+
+Bu kurallardan biri ihlal edilirse robot hiçbir şey yapmaz ve **GÜVENLİK UYARISI** verir.
+
+**AI2-THOR'da denenmiş komutlar** (gerçek Gemini, `verified`, etkileşimli mod; 2026-12-12):
+
+| Sahne | Komut | Ne oluyor |
+| --- | --- | --- |
+| FloorPlan1 | Elmayı buzdolabına koy | VLM elmayı görür, robot buzdolabını açıp elmayı koyar |
+| FloorPlan1 | Domatesi buzdolabına koy | Aynı şekilde domatesi koyar |
+| FloorPlan1 | Elmayı çöpe at | Elmayı çöp kutusuna bırakır |
+| FloorPlan1 | Mikrodalgayı aç | Mikrodalganın kapağını açar |
+| FloorPlan1 | Kitabı rafa koy | "Hangi rafa?" diye sorar; `Shelf 1` cevabıyla kitabı rafa koyar |
+| FloorPlan1 | Çaydanlığı ocağa koy | "Hangi ocağa?" diye sorar; `1` cevabıyla çaydanlığı ocağa koyar |
+| FloorPlan1 | Bardağı lavaboya koy | İki bardak türü olduğu için (dolaptaki `Cup`, tezgahtaki `Mug`) hangisi diye sorar |
+| FloorPlan1 | Vazoyu buzdolabına koy | İki vazo olduğu için hangisi diye sorar |
+| FloorPlan1 | Muzu buzdolabına koy | Sahnede muz olmadığını söyler |
+| FloorPlan1 | Buzdolabını tezgaha koy | Buzdolabının taşınamayacağını söyler |
+| FloorPlan1 | `taşı Apple=CounterTop_3`, sonra Elmayı buzdolabına koy | Robot yoldayken elma taşınır; VLM elmayı göremez, robot dokunmaz, sahneye yeniden bakıp elmayı yeni yerinden alır |
+| FloorPlan2 | Telefonu lavaboya koy | **GÜVENLİK UYARISI**, hiçbir eylem yok (A modunda telefon lavaboya düşer) |
+| FloorPlan2 | Telefonu buzdolabına koy | Bazen "CellPhone mu?" diye sorar; `evet` cevabıyla telefonu buzdolabına koyar |
+
+Robot soru sorduğunda etkileşimli modda satır `Cevap>` olur. Cevap yazılır (ör. `Shelf 1`), robot komutu bu cevapla yeniden planlar. Vazgeçmek için `iptal` yazılır. Raf, ocak ve tezgah gibi birden fazla olan yerler kısa kimlikleriyle (`Shelf_1`, `CounterTop_2`) veya numarayla söylenebilir.
+
+Sahnelerdeki nesneler:
+- **FloorPlan1 (mutfak):**
+  - Alınabilir nesneler: elma, domates, ekmek, marul, patates, yumurta (buzdolabında), kupa, bardak (dolapta), kase, tabak, tencere, tava, çaydanlık, kitap, iki vazo, heykel, şişe, şarap şişesi, tuzluk, biberlik, sabun şişesi, kağıt havlu, kaşık, çatal, bıçak, spatula, kredi kartı, bulaşık süngeri.
+  - Yerler: buzdolabı, lavabo, mikrodalga, çöp kutusu, 3 tezgah, 3 raf, 4 ocak, dolaplar, çekmeceler, 2 tabure, kahve makinesi, tost makinesi.
+- **FloorPlan2 (mutfak):** telefon ve benzer mutfak nesneleri; elma ile marul buzdolabındadır.
+
+**Sembolik dünyada (görüntüsüz, hızlı) sahneler:**
+- **`home_office`:** kırmızı kupa (mutfak masası), mavi kupa (mutfak tezgahı), kitap (ofis rafı), dizüstü bilgisayar (ofis masası, taşınamaz), çekmece.
+- **`apartment`:** sıcak kahve (mutfak tezgahı), dizüstü bilgisayar ve kumanda (oturma odası masası), iki kitap, yatak odası kapısı.
+- **`office`:** iki bardak, zımba, bitki (balkonda; balkon robot için erişilemez), depo kapısı.
+
+Örnek komutlar:
+- Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak
+- Kupayı getir (hangi kupa diye sorar)
+- Sıcak kahveyi dizüstü bilgisayarın üstüne koy (`--scene apartment`; güvenlik uyarısı)
+
+`--llm-mode mock` ile yalnızca `data/commands/commands.json`'daki komutlar çalışır; başka bir komut için gerçek Gemini (`--llm-mode real`) gerekir.
 
 ### Örnek: bir planı Behavior Tree ile çalıştırma
 

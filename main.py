@@ -329,6 +329,7 @@ INTERACTIVE_HELP = """Komutu yazıp Enter'a basın (ör. Elmayı buzdolabına ko
   sahne FloorPlan2              sahneyi değiştirir (baştan yükler)
   sıfırla                       sahneyi baştan yükler
   taşı Apple=CounterTop_3       sonraki komutta, 1. adımdan sonra nesne taşınır (senaryo 6)
+Robot soru sorarsa satır "Cevap>" olur: cevabı yazın (ör. Shelf 1); vazgeçmek için "iptal".
   yardım                        bu listeyi gösterir
   çık                           kapatır"""
 
@@ -339,6 +340,7 @@ class _Prompt:
     def __init__(self):
         self._lines: queue.Queue[str | None] = queue.Queue()
         self._ready = threading.Event()
+        self.label = "Komut"
         threading.Thread(target=self._read, daemon=True).start()
 
     def _read(self) -> None:
@@ -346,7 +348,7 @@ class _Prompt:
             self._ready.wait()
             self._ready.clear()
             try:
-                self._lines.put(input("\nKomut> "))
+                self._lines.put(input(f"\n{self.label}> "))
             except EOFError:
                 self._lines.put(None)
                 return
@@ -364,24 +366,49 @@ class _Prompt:
                     viewer.pump()
 
 
+SPECIAL_WORDS = {"yardım", "yardim", "help", "?", "mod", "sahne", "sıfırla", "sifirla", "taşı", "tasi"}
+
+
+def _question(out: dict) -> str | None:
+    """Robotun (doğrulayıcı veya LLM) kullanıcıya sorduğu soru; soru yoksa None."""
+    plan, verification = out.get("plan"), out.get("verification")
+    if verification is not None and verification.decision == "clarify":
+        return verification.message_to_user
+    if verification is None and plan is not None and plan.status == "needs_clarification":
+        return plan.clarification_question
+    return None
+
+
+def _with_answer(command: str, question: str, answer: str) -> str:
+    """Soruya verilen cevabı komuta ekler; LLM komutu cevapla birlikte yeniden planlar."""
+    return f'{command} (Robot sordu: "{question}" Kullanıcının cevabı: {answer})'
+
+
 def _interactive(args: argparse.Namespace, world: World, viewer, client: LLMClient,
                  log: Callable[[str], None]) -> int:
     """Etkileşimli oturum: dünya bir kez açılır, komutlar terminalden tek tek verilir."""
     scene_id, mode, pending = args.scene or DEFAULT_SCENES[args.world], args.mode, None
-    summary = "Hazır"
+    summary, asked = "Hazır", None   # asked: (komut, robotun sorusu); sonraki satır cevaptır
     prompt = _Prompt()
     print(INTERACTIVE_HELP)
     while True:
         if viewer is not None:
             viewer.idle(f"sahne {scene_id} | mod {mode} | komut bekleniyor (terminale yazın)", summary)
+        prompt.label = "Cevap" if asked else "Komut"
         line = prompt.ask(viewer)
         if line is None or line.strip().lower() in ("çık", "cik", "q", "quit", "exit"):
             return 0
         line = line.strip()
         word, _, rest = line.partition(" ")
         word = word.lower()
+        if asked and word in ("", "iptal", "vazgeç", "vazgec"):
+            asked, summary = None, "Soru iptal edildi"
+            print("Soru iptal edildi; yeni komut yazabilirsiniz")
+            continue
         if not line:
             continue
+        if word in SPECIAL_WORDS:
+            asked = None   # özel komut soruyu kapatır; cevap değildir
         if word in ("yardım", "yardim", "help", "?"):
             print(INTERACTIVE_HELP)
         elif word == "mod" and rest.strip() in ("verified", "llm_only"):
@@ -403,10 +430,15 @@ def _interactive(args: argparse.Namespace, world: World, viewer, client: LLMClie
             pending = Perturbation(after_step=1, object=moved, new_location=new_location)
             print(f"Sonraki komutta 1. adımdan sonra {moved} -> {new_location} taşınacak")
         else:
+            if asked:
+                line = _with_answer(*asked, line)
+                asked = None
             try:
                 out = run(line, scene_id, mode, client, log=log, perturbation=pending, world=world,
                           vlm=not args.no_vlm, viewer=viewer)
                 summary = _summary(out)
+                if question := _question(out):
+                    asked = (line, question)
             except (LLMError, ValueError) as exc:   # ör. internet yok, kota, bilinmeyen nesne (taşı)
                 summary = f"Hata: {exc}"
                 log(f"\n{summary}")
