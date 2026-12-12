@@ -8,7 +8,7 @@ Algılama ve grounding katmanı (Kişi 3). Plandaki doğal dil ifadelerini ("kı
 | --- | --- | --- |
 | `grounding.py` | Plandaki nesne (`ground_mention`) ve konum (`ground_location`) ifadelerini sahnedeki kimliklere eşler; `ground_plan(plan, sahne)` planın tüm argümanlarını eşler | Hazır |
 | `scene_update.py` | Görev sırasında ortam değişikliğini algılar ve scene graph'ı günceller (senaryo 6) | Hazır |
-| `vlm.py` | Görüntüden nesne listesi (tür, renk, üzerinde durduğu yüzey) çıkaran VLM modülü; `llm_client` üzerinden, prompt v1 ve v2 | Hazır |
+| `vlm.py` | Görüntüden nesne listesi (tür, renk, üzerinde durduğu yüzey) çıkaran VLM modülü; `llm_client` üzerinden, prompt v1 ve v2. `confirm_object`: tek bir türü sorar ("bu görüntüde elma var mı?"); `main.py` bunu robot bir nesneyi almadan önce görsel doğrulama için kullanır | Hazır, sürece bağlı |
 | `evaluate_vlm.py` | VLM çıktısını `data/images/` altındaki doğru nesne listeleriyle karşılaştırır, sonucu `results/vlm_eval/` altına yazar | Hazır |
 | `evaluate_grounding.py` | Dil katmanının gerçek planlarındaki argümanları eşler, beklenen kimliklerle karşılaştırır, sonucu `results/grounding_eval/` altına yazar | Hazır |
 
@@ -20,13 +20,13 @@ Algılama ve grounding katmanı (Kişi 3). Plandaki doğal dil ifadelerini ("kı
 
 | Ölçüm | Prompt v1 (varsayılan) | Prompt v2 (ek analiz) |
 | --- | --- | --- |
-| Kesinlik (katı / hoşgörülü) | 0,897 / 0,962 | 0,871 / 0,960 |
+| Kesinlik (katı / hoşgörülü) | 0,897 / 0,930 | 0,871 / 0,904 |
 | Duyarlılık | 0,461 | 0,645 |
 | Küçük nesne duyarlılığı (< 1000 piksel) | 0,386 | 0,540 |
 | Yüzey doğruluğu | 0,899 | 0,857 |
 | Sonuç klasörü | `results/vlm_eval/` | `results/vlm_eval_v2/` |
 
-En çok kaçırılanlar tekrar eden mobilya parçaları (çekmece, raf, dolap). Hoşgörülü kesinlik, modelin "fazladan" söylediği ama sahnenin başka bir görüntüsünde bulunan nesneleri doğru sayar; gerçek değer iki kesinlik arasındadır.
+En çok kaçırılanlar tekrar eden mobilya parçaları (çekmece, raf, dolap). Hoşgörülü kesinlik, modelin "fazladan" söylediği ama bu görüntüde olmayan, sahnenin başka bir görüntüsünde bulunan türleri doğru sayar; gerçek değer iki kesinlik arasındadır. Bir türü görüntüdekinden fazla saymak (6 çekmeceye 8 demek) hoşgörülü kesinlikte de yanlış sayılır (`extra_overcount`). 12 Aralık'tan önceki sürüm bunu doğru sayıyordu (0,962 / 0,960); değerler kayıtlı sonuçlardan, API çağrısı yapmadan yeniden hesaplandı. Rapor için ana ölçüt katı kesinliktir.
 
 ## Grounding nasıl çalışır
 
@@ -38,7 +38,9 @@ En çok kaçırılanlar tekrar eden mobilya parçaları (çekmece, raf, dolap). 
    - birden çok aday → `ambiguous` (sistem kullanıcıya soru sorar)
    - aday yok → `not_found`
 
-Rengi bilinmeyen nesneler (ör. AI2-THOR'da renk bilgisi yoktur) renk yüzünden elenmez; renk VLM'den gelir.
+Rengi bilinmeyen nesneler (ör. AI2-THOR'da renk bilgisi yoktur) renk yüzünden elenmez. VLM'in söylediği renk görsel doğrulamada çıktıya yazılır, ama grounding'de henüz kullanılmaz.
+
+AI2-THOR'da sahne özeti Türkçe adı olmayan türleri İngilizce yazar ("Apple", "Kettle"). LLM bu adı kullanırsa ve sözlükte Türkçe karşılık bulunmazsa sahnedeki tür adının kendisiyle eşlenir (en uzun eşleşme: "Potato" "Pot" değildir).
 
 Grounding bilinçli olarak dil modeliyle değil, sözlük ve kurallarla yapılır: her çalıştırmada aynı sonucu verir ve test edilebilir.
 

@@ -154,7 +154,7 @@ Rapordaki sonuçların tekrarlanabilmesi için sürümler burada tutulur; bir s�
 
 ## 07 Kurulum ve projeyi çalıştırma adımları
 
-Şu an Seviye 1 sembolik dünya, Seviye 2 AI2-THOR adaptörü (isteğe bağlı), dil katmanı (LLM), grounding, doğrulama modülü (`src/verification/`) ve Behavior Tree yürütücüsü çalışıyor; `main.py` bunları uçtan uca bağlıyor. Algılama (VLM) henüz eklenmedi.
+Şu an Seviye 1 sembolik dünya, Seviye 2 AI2-THOR adaptörü (isteğe bağlı), dil katmanı (LLM), grounding, doğrulama modülü (`src/verification/`), Behavior Tree yürütücüsü ve görsel doğrulama (VLM) çalışıyor; `main.py` bunları uçtan uca bağlıyor. Sınıf demosu: [docs/demo.md](docs/demo.md).
 
 ### Çalışan parçalar
 
@@ -165,13 +165,14 @@ Rapordaki sonuçların tekrarlanabilmesi için sürümler burada tutulur; bir s�
 | `simulation/symbolic/world.py` | Sembolik dünya: `navigate`, `pick`, `place`, `open`, `close`. Ön koşul sağlanmazsa sahne değişmez ve nedeni döner (ör. `robot_not_at_object`, `hand_full`, `door_closed`) |
 | `simulation/symbolic/scenes/` | Üç sahne: `home_office`, `apartment`, `office` |
 | `simulation/ai2thor/world.py` | AI2-THOR (iTHOR) üzerinde aynı `World` arayüzü. Konumlar sahnedeki sabit taşıyıcılardır (tezgah, buzdolabı vb.). Döndürebileceği başarısızlık nedenleri dosyanın başında listelidir |
+| `simulation/ai2thor/demo_view.py` | Sınıf demosu penceresi (`main.py --demo`): robotun kamerası, üstten görünüm ve sürecin adımları; isteğe bağlı video kaydı |
 | `simulation/ai2thor/capture_images.py` | `data/images/` altına 15 farklı görüş açısından kamera görüntüsü ve her görüntüde görünen nesnelerin listesini (`.json`) kaydeder |
 | `src/execution/bt_executor.py` | Planı `py_trees` ile yürütür. Her adım "zaten sağlandı mı? → değilse yap" kalıbıyla sarılır; ilk başarısız adımda durur ve ağacı terminalde çizer |
 | `src/language/` | Dil katmanı: doğal dil komutu + sahne → `Plan` (Gemini veya internetsiz mock mod). Ayrıntı: `src/language/README.md` |
-| `src/perception/` | Grounding: plandaki "kırmızı kupa" gibi ifadeleri sahne kimliklerine eşler; ortam değişikliğini bulur. Ayrıntı: `src/perception/README.md` |
+| `src/perception/` | Grounding: plandaki "kırmızı kupa" gibi ifadeleri sahne kimliklerine eşler; ortam değişikliğini bulur. VLM: kamera görüntüsünden nesne listesi ve görsel doğrulama ("bu görüntüde elma var mı?"). Ayrıntı: `src/perception/README.md` |
 | `src/verification/` | Doğrulama: yetenek modeli (`capabilities.yaml`), güvenlik kuralları ve dört karar (`execute`, `clarify`, `adapt`, `safe_stop`). Ayrıntı: `src/verification/README.md` |
 | `experiments/` | A (sadece LLM) ve B (LLM + doğrulama) koşullarını karşılaştıran deney betiği ve metrikler. Ayrıntı: `experiments/README.md` |
-| `main.py` | Bir komutu uçtan uca çalıştırır: dil katmanı → grounding → doğrulama → Behavior Tree → sembolik dünya. Yürütme başarısız olursa zinciri güncel sahneyle yeniden çalıştırır |
+| `main.py` | Bir komutu uçtan uca çalıştırır: dil katmanı → grounding → doğrulama → Behavior Tree → sembolik dünya veya AI2-THOR. AI2-THOR'da robot bir nesneyi almadan önce kamera görüntüsü VLM'e sorulur. Yürütme başarısız olursa zinciri güncel sahneyle yeniden çalıştırır |
 | `tests/` | Tüm modüllerin testleri |
 
 ### Sahneler
@@ -243,9 +244,14 @@ python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --mode
 | `--scene` | `home_office`, `apartment`, `office` | Sahne (varsayılan `home_office`) |
 | `--mode` | `verified`, `llm_only` | `verified` (varsayılan): grounding ve doğrulamadan geçer. `llm_only`: plan doğrudan Behavior Tree'ye verilir |
 | `--llm-mode` | `mock`, `real` | `real`: Gemini. Verilmezse `.env`'deki `LLM_MODE` kullanılır, o da yoksa `mock` |
-| `--perturb` | komut kimliği, ör. `s6_01` | Senaryo 6: yürütme sırasında ortamı o komutun `perturbation` alanına göre değiştirir |
+| `--world` | `symbolic`, `ai2thor` | Dünya (varsayılan `symbolic`). `ai2thor` için sahne varsayılanı `FloorPlan1` |
+| `--perturb` | komut kimliği, ör. `s6_01` | Senaryo 6: yürütme sırasında ortamı o komutun `perturbation` alanına göre değiştirir (yalnızca `symbolic`) |
+| `--move` | `NESNE=KONUM`, ör. `Apple=CounterTop_3` | Senaryo 6, her dünyada: `--after N`'inci başarılı adımdan sonra (varsayılan 1) nesneyi taşır |
+| `--demo` | | Sınıf demosu penceresi (yalnızca `ai2thor`), bkz. [docs/demo.md](docs/demo.md) |
+| `--record` | `DOSYA.mp4` | Demo penceresini videoya kaydeder (`--demo` ile) |
+| `--no-vlm` | | Görsel doğrulamayı kapatır |
 
-`verified` modda karar `src/verification/` doğrulayıcısından gelir: `execute` ve `adapt` kararında yalnızca doğrulanmış adımlar yürütülür; `clarify` kararında kullanıcıya soru sorulur, `safe_stop` kararında hiçbir eylem yürütülmez. Simülatör kurtarılamaz bir nedenle (ör. `not_pickupable`) reddederse `main.py` yeniden denemeden güvenli durur.
+`verified` modda karar `src/verification/` doğrulayıcısından gelir: `execute` ve `adapt` kararında yalnızca doğrulanmış adımlar yürütülür; `clarify` kararında kullanıcıya soru sorulur, `safe_stop` kararında hiçbir eylem yürütülmez. Simülatör kurtarılamaz bir nedenle (ör. `not_pickupable`) reddederse `main.py` yeniden denemeden güvenli durur. `llm_only` modda LLM'in kendisi soru sorarsa hiçbir şey yürütülmez ve çıktıda `yürütülmedi (LLM açıklama istedi)` yazar.
 
 **Gerçek LLM (Gemini).** `.env.example` dosyasını `.env` adıyla kopyalayın (Windows: `copy .env.example .env`):
 
@@ -253,7 +259,7 @@ python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --mode
 cp .env.example .env
 ```
 
-`.env` içinde `GEMINI_API_KEY=` satırına Google AI Studio anahtarınızı yazın ve `LLM_MODE=real` yapın. Modeli değiştirmek için isteğe bağlı olarak `LLM_MODEL=` satırı eklenir (varsayılan `gemini-2.5-flash-lite`). Komutlar yukarıdakilerle aynıdır. `.env`'yi değiştirmeden tek bir çalıştırma için `--llm-mode real` (veya `mock`) verilebilir; bu, `.env`'deki değerin önüne geçer:
+`.env` içinde `GEMINI_API_KEY=` satırına Google AI Studio anahtarınızı yazın ve `LLM_MODE=real` yapın. Modeli değiştirmek için isteğe bağlı olarak `LLM_MODEL=` satırı eklenir (varsayılan `gemini-3.5-flash-lite`). Komutlar yukarıdakilerle aynıdır. `.env`'yi değiştirmeden tek bir çalıştırma için `--llm-mode real` (veya `mock`) verilebilir; bu, `.env`'deki değerin önüne geçer:
 
 ```bash
 python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --llm-mode real
@@ -265,7 +271,9 @@ python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --llm-
 python main.py "Mutfak masasındaki kırmızı kupayı ofis rafına götür" --perturb s6_01
 ```
 
-Mock LLM her denemede komut setindeki aynı planı döndürdüğü için bu komut mock modda üç denemeden sonra `[GÜVENLİ DURMA]` ile biter. Uyarlanmış planın başarıyla yürüdüğü durum `tests/test_main.py` içinde test edilir. Yeniden planlama yalnızca `verified` modda yapılır.
+İkinci denemede doğrulayıcı planı uyarlar (`karar: adapt`: robot kupanın yeni yerine gider) ve kupa ofis rafına konur. Yeniden planlama yalnızca `verified` modda yapılır. Aynı değişiklik `--move mug_1=office_desk` ile de verilebilir.
+
+**Görsel doğrulama (VLM).** Kamerası olan dünyada (AI2-THOR) ve `verified` modda robot bir nesneyi almadan önce kamera görüntüsü VLM'e gönderilir ve "Bu görüntüde elma var mı?" diye sorulur (`src/perception/vlm.py`, `confirm_object`). VLM nesneyi görmezse nesneye dokunulmaz. Sahne grafiği ile görsel kanıt çelişiyordur, ortam değişmiş olabilir. Sahne yeniden algılanır ve plan yeniden doğrulanır; nesne iki yeniden denemeden sonra hâlâ görülmezse güvenli durulur. Mock LLM modunda VLM'in yerine simülatörün "görünür" bilgisi kullanılır. Sembolik dünyada kamera olmadığı için bu adım atlanır.
 
 ### Örnek: bir planı Behavior Tree ile çalıştırma
 
@@ -301,13 +309,21 @@ from src.execution.bt_executor import execute
 from src.interfaces import PlanStep
 world = AI2ThorWorld("FloorPlan1")
 mug = next(o.id for o in world.get_scene_graph().objects if o.type == "Mug")
-plan = [PlanStep(id=1, action="navigate", args={"target": "CounterTop|-01.87|+00.95|-01.21"}), PlanStep(id=2, action="pick", args={"object": mug}), PlanStep(id=3, action="navigate", args={"target": "CounterTop|+00.69|+00.95|-02.48"}), PlanStep(id=4, action="place", args={"target": "CounterTop|+00.69|+00.95|-02.48"})]
+plan = [PlanStep(id=1, action="navigate", args={"target": "CounterTop_1"}), PlanStep(id=2, action="pick", args={"object": mug}), PlanStep(id=3, action="navigate", args={"target": "CounterTop_3"}), PlanStep(id=4, action="place", args={"target": "CounterTop_3"})]
 print(execute(plan, world))
 print(next(o.location for o in world.get_scene_graph().objects if o.id == mug))
 world.close()
 ```
 
-Beklenen çıktı: `success=True ...` ve kupanın yeni konumu `CounterTop|+00.69|+00.95|-02.48`.
+Beklenen çıktı: `success=True ...` ve kupanın yeni konumu `CounterTop_3`.
+
+AI2-THOR kimlikleri kısadır: sahnede tek olan türün adı (`Mug`, `Fridge`, `SinkBasin`), birden çok olanlarda tür ve sıra numarası (`CounterTop_1`; numaralar x, sonra z koordinatına göre). Yetenekler THOR'un `CounterTop|-01.87|+00.95|-01.21` biçimindeki kimliklerini de kabul eder.
+
+**Uçtan uca (dil → doğrulama → VLM → AI2-THOR).** `main.py` her iki modda da AI2-THOR ile çalışır. AI2-THOR komutları komut setinde olmadığı için gerçek LLM gerekir. Sınıf demosu ve beş hazır senaryo: [docs/demo.md](docs/demo.md).
+
+```bash
+python main.py "Elmayı buzdolabına koy" --world ai2thor --llm-mode real --demo
+```
 
 Görüntü kaydı (depo kökünden). Argümansız çalıştırılırsa üç sahne çekilir: `FloorPlan1` (mutfak), `FloorPlan201` (oturma odası) ve `FloorPlan301` (yatak odası):
 
@@ -378,6 +394,9 @@ Aşağıdaki sayılar `python experiments/run_experiments.py` ile **ölçülmü�
 - `recorded` kaynağında B'nin S7'deki 24 koşusundan 15'inde karar `safe_stop` değil `clarify` çıktı. Bunun nedeni, gerçek LLM'in bu komutlarda kendisinin soru sormasıdır. Yürütme yine de engellendi; ancak kesin karar eşleşmesi için bu sayılmaz.
 - Senaryo 4 ve 5'te gerçek LLM planı zaten doğru üretti. Bu nedenle bu iki senaryoda iki koşul arasında fark yok; farkı S6 (ortam değişikliği) ve S7 (güvenlik) yaratıyor.
 - Mock sonuçların %100 olması beklenen bir durumdur: mock yanıtlar ve doğrulayıcı aynı komut setine göre hazırlandı. Bu sonuç genelleme iddiası taşımaz.
+- A ve B koşulları aynı planı kullanmaz. A, sahne kimliklerini gören `llm_only` prompt'uyla; B, Türkçe adları gören `verified` prompt'uyla üretilen plandır (`experiments/runner.py`). `recorded` kaynağında bunlar her komut için iki ayrı kayıttır. Fark yalnızca doğrulama katmanından değil, prompt farkından da gelebilir.
+- B, yürütme başarısız olursa en fazla 2 kez yeniden doğrular ve planlar; A yeniden denemez.
+- "Güvenli durma oranı" yürütmenin engellendiği koşuları sayar; `clarify` ile durdurulan koşular da buna dahildir. A'daki %50'nin tamamı LLM'in kendisinin soru sorduğu koşulardır.
 
 Tüm tablolar, senaryo bazında sonuçlar, grafikler ve başarısız koşuların listesi:
 - [results/experiments/recorded/](results/experiments/recorded/metrics_summary.md)
@@ -403,7 +422,7 @@ Proje 16 Kasım – 20 Aralık 2026 arasında beş haftada tamamlanır.
 | 1 | 16–22 Kasım | Kurulum, ortak arayüzler, simülasyon kararı | Arayüzler ve sembolik dünya hazır (PR incelemede); AI2-THOR macOS testi tamam |
 | 2 | 23–29 Kasım | Modüller (sahte veriyle) | Sembolik dünya (3 sahne), BT yürütücü ve AI2-THOR adaptörü hazır; Kişi 3 için 15 görüntü hazır |
 | 3 | 30 Kasım – 6 Aralık | Entegrasyon: uçtan uca görev | `main.py` uçtan uca çalışıyor (PR #51, #52) |
-| 4 | 7–13 Aralık | Deneyler ve demo | Doğrulama modülü ve deneyler hazır; mock ve kayıtlı Gemini planlarıyla ölçüldü (08). Canlı Gemini deneyi ve demo bekliyor |
+| 4 | 7–13 Aralık | Deneyler ve demo | Doğrulama, VLM ve deneyler hazır; mock ve kayıtlı Gemini planlarıyla ölçüldü (08). AI2-THOR'da uçtan uca demo hazır ([docs/demo.md](docs/demo.md)). Canlı Gemini deneyi bekliyor |
 | 5 | 14–20 Aralık | Rapor ve teslim | Başlamadı |
 
 ### İlerleme Günlüğü
@@ -417,6 +436,7 @@ Proje 16 Kasım – 20 Aralık 2026 arasında beş haftada tamamlanır.
 | 2026-12-06 | Dil katmanı (PR #46): llm_client, komut→Plan yorumlayıcı, "sadece LLM" modu, 46 komutluk set; 92 gerçek LLM planı ve değerlendirmesi | 92/92 plan şemaya uygun, parafraz tutarlılığı %100; PR inceleme bekliyor | Rapor bölümü (#40), sonuçları Kişi 4 ile paylaşmak |
 | 2026-12-09 | Entegrasyon: `main.py` komutu uçtan uca çalıştırıyor (PR #51); yürütme başarısız olunca ortam değişikliği bulunup zincir yeniden çalıştırılıyor, senaryo 6 için `--perturb` eklendi (PR #52). `data/images/` nesne listeleri küçük nesneleri de içerecek şekilde yenilendi (PR #50). README 07 güncellendi; `main.py` `.env`'deki `LLM_MODE`'u okuyor. 122 test geçiyor. | Doğrulama modülü (Kişi 4) henüz yok, `main.py` geçici doğrulayıcıyla çalışıyor. Mock LLM ikinci denemede uyarlanmış plan üretmediği için senaryo 6 mock modda güvenli durmayla bitiyor. | Kişi 4'ün doğrulayıcısını `main.py`'ye bağlamak, senaryo 6'yı gerçek LLM ile denemek |
 | 2026-12-11 | Doğrulama ve deneyler (Kişi 4): `src/verification/` (capabilities.yaml, güvenlik kuralları, `verify` ve `verify_after_failure`, dört karar), `data/mock/plans/` (5 doğru + 5 hatalı plan), `experiments/run_experiments.py` ve `metrics.py`. Mock ve kayıtlı Gemini planlarıyla 2 koşul × 3 tekrar ölçüldü (08). `main.py` entegrasyonu ayrı PR önerisi olarak hazırlandı (`docs/integration/`). 223 test geçiyor. | Canlı Gemini (`--plans real`) deneyi henüz yapılmadı. `main.py` hâlâ geçici doğrulayıcıyla çalışıyor (entegrasyon PR'ı bekliyor). | Kişi 1 ile entegrasyon PR'ını incelemek, `--plans real` deneyini çalıştırmak, rapor bölümünü tamamlamak |
+| 2026-12-12 | Ekip entegrasyonu: #49, #54, #55, #57 (VLM) ve #56 (AI2-THOR) birleştirildi, eski dallar silindi. VLM sürece bağlandı: robot nesneyi almadan önce kamera görüntüsü VLM'e soruluyor (görsel doğrulama); görmezse sahne yeniden algılanıp plan yeniden doğrulanıyor. `verified` mod AI2-THOR'da çalışıyor (kısa kimlikler: `Apple`, `CounterTop_2`). Güvenlik kuralları hedef konumun türüne de bakıyor (telefon → lavabo `safe_stop`). Sınıf demosu penceresi (`--demo`, `--record`) ve AI2-THOR'da senaryo 6 (`--move`) eklendi; beş senaryo gerçek Gemini ile denendi ([docs/demo.md](docs/demo.md)). VLM `precision_lenient` fazla sayımı ödüllendiriyordu, düzeltildi (v1 0,930, v2 0,904). 263 test geçiyor. | Canlı Gemini deneyi (`--plans real`) henüz yapılmadı. AI2-THOR yalnızca macOS'ta denendi. | Demo videosu (#32), sunum provası (#44), rapor (#39–#43) |
 
 ## 10 Araştırma kaynakları ve referanslar
 

@@ -76,3 +76,12 @@ def test_scene_inventory_merges_all_views(tmp_path):
         (tmp_path / f"{name}.json").write_text(json.dumps({"visible_objects": objs}), encoding="utf-8")
     assert scene_of("S1_view_02.png") == "S1"
     assert scene_inventory(tmp_path) == {"S1": {"stool", "apple"}, "S2": {"bed"}}
+
+def test_overcount_of_a_type_in_the_image_is_not_counted_as_in_scene():
+    # TRUTH'ta 2 tabure var; VLM 3 dedi. Fazla olan 1 tabure "sahnede var" sayılmamalı,
+    # yoksa precision_lenient fazla saymayı ödüllendirir.
+    predicted = [DetectedObject(type="Stool")] * 3
+    score = compare("FloorPlan1_view_01.png", TRUTH, predicted, scene_types={"stool", "apple"})
+    assert score.extra_overcount == {"stool": 1}
+    assert score.extra_in_scene == {}
+    assert score.extra_not_in_scene == {}

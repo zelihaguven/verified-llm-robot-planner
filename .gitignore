@@ -64,3 +64,6 @@ devel/
 Thumbs.db
 !.env.example
 cache/
+
+# Demo videoları (main.py --demo --record demo/...)
+demo/

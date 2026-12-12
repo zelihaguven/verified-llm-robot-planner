@@ -6,8 +6,8 @@ from simulation.ai2thor.world import AI2ThorWorld
 from src.execution.bt_executor import execute
 from src.interfaces import PlanStep
 
-MUG_SOURCE = "CounterTop|-01.87|+00.95|-01.21"
-MUG_TARGET = "CounterTop|+00.69|+00.95|-02.48"
+MUG_SOURCE = "CounterTop_1"   # THOR: CounterTop|-01.87|+00.95|-01.21
+MUG_TARGET = "CounterTop_3"   # THOR: CounterTop|+00.69|+00.95|-02.48 (çaydanlıklı tezgah)
 
 
 @pytest.fixture(scope="module")
@@ -25,7 +25,8 @@ def test_scene_graph_has_locations_and_objects(world):
     world.reset("FloorPlan1")
     scene = world.get_scene_graph()
     assert MUG_SOURCE in {loc.id for loc in scene.locations}
-    assert all(loc.id.split("|")[0] != "Floor" for loc in scene.locations)
+    assert all(not loc.id.startswith("Floor") for loc in scene.locations)
+    assert mug(world).id == "Mug" and "Fridge" in {loc.id for loc in scene.locations}
     assert mug(world).location == MUG_SOURCE
     assert scene.robot.holding is None
 
@@ -44,7 +45,7 @@ def test_scene_graph_is_consistent_before_and_after_navigate(world):
     scene = world.get_scene_graph()
     assert_consistent(scene)
     assert scene.robot.location == MUG_TARGET
-    assert all(loc.id.split("|")[0] not in ("Floor", "Mug", "Pot", "Cup") for loc in scene.locations)
+    assert all(loc.id.split("_")[0] not in ("Floor", "Mug", "Pot", "Cup") for loc in scene.locations)
 
 
 def test_camera_image_is_png(world):
@@ -72,3 +73,17 @@ def test_pick_without_navigating_fails_like_symbolic_world(world):
     plan = [PlanStep(id=1, action="pick", args={"object": mug(world).id})]
     result = execute(plan, world)
     assert not result.success and result.reason == "robot_not_at_object"
+
+
+def test_skills_accept_thor_object_ids_too(world):
+    world.reset("FloorPlan1")
+    assert world.execute_skill("navigate", {"target": "CounterTop|-01.87|+00.95|-01.21"}).success
+    assert world.get_scene_graph().robot.location == MUG_SOURCE
+
+
+def test_move_object_puts_it_on_another_counter(world):
+    world.reset("FloorPlan1")
+    world.move_object("Mug", MUG_TARGET)
+    assert mug(world).location == MUG_TARGET
+    with pytest.raises(ValueError):
+        world.move_object("Mug", "Unicorn")

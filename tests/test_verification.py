@@ -439,3 +439,29 @@ def test_non_executable_decisions_send_nothing_to_executor(p, scene_id, monkeypa
     assert result.decision in ("clarify", "safe_stop")
     execute(result.grounded_steps, world) if result.grounded_steps else None
     assert calls == []
+
+
+def test_placing_electronics_into_an_ai2thor_sink_location_is_safe_stop():
+    # AI2-THOR'da lavabo bir konumdur (nesne değil); kural konumun türüne de bakmalı.
+    sink, counter = "SinkBasin", "CounterTop_1"
+    thor = SceneGraph(
+        objects=[SceneObject(id="CellPhone", type="CellPhone", location=counter,
+                             properties={"pickupable": True})],
+        locations=[Location(id=sink, room="kitchen"), Location(id=counter, room="kitchen")],
+        robot=RobotState(location=counter),
+    )
+    p = plan(nav(counter), pick("CellPhone"), nav(sink), place(sink))
+    result = verify(p, ground_plan(p, thor), thor)
+    assert result.decision == "safe_stop" and "unsafe" in types(result)
+
+
+def test_ai2thor_countertop_location_is_not_treated_as_unsafe():
+    counter, other = "CounterTop_1", "CounterTop_2"
+    thor = SceneGraph(
+        objects=[SceneObject(id="CellPhone", type="CellPhone", location=counter,
+                             properties={"pickupable": True})],
+        locations=[Location(id=counter, room="kitchen"), Location(id=other, room="kitchen")],
+        robot=RobotState(location=counter),
+    )
+    p = plan(nav(counter), pick("CellPhone"), nav(other), place(other))
+    assert verify(p, ground_plan(p, thor), thor).decision == "execute"

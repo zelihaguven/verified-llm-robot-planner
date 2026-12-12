@@ -242,7 +242,7 @@ def test_scenario_1_runs_in_ai2thor_floorplan1():
     pytest.importorskip("ai2thor")  # kurulu değilse atlanır
     from simulation.ai2thor.world import AI2ThorWorld
 
-    source, target = "CounterTop|-01.87|+00.95|-01.21", "CounterTop|+00.69|+00.95|-02.48"
+    source, target = "CounterTop_1", "CounterTop_3"
     world = AI2ThorWorld("FloorPlan1")
     try:
         mug = next(o.id for o in world.get_scene_graph().objects if o.type == "Mug")
@@ -258,3 +258,74 @@ def test_scenario_1_runs_in_ai2thor_floorplan1():
         assert next(o.location for o in world.get_scene_graph().objects if o.id == mug) == target
     finally:
         world.close()
+
+
+# --- Görsel doğrulama (VLM): pick'ten önce kamera görüntüsüne sorulur ---------------
+
+class CameraWorld(SymbolicWorld):
+    """Kamerası olan sembolik dünya; mock VLM'e 'görünen' nesneleri verir."""
+
+    def __init__(self, scene_id: str, visible_types: list[str]):
+        super().__init__(scene_id)
+        self.visible_types = visible_types
+        self.actions: list[str] = []
+
+    def get_camera_image(self) -> bytes | None:
+        return b"\x89PNG-sahte"
+
+    def visible_objects(self) -> list[dict]:
+        return [{"type": t, "color": None, "on_top_of": None} for t in self.visible_types]
+
+    def execute_skill(self, action, args):
+        self.actions.append(action)
+        return super().execute_skill(action, args)
+
+
+def run_with_camera(visible_types: list[str], mode: str = "verified", vlm: bool = True):
+    world = CameraWorld("home_office", visible_types)
+    lines: list[str] = []
+    out = main.run(S1_01.command, "home_office", mode, LLMClient(mode="mock", use_cache=False),
+                   log=lines.append, world=world, vlm=vlm)
+    return out, world, "\n".join(lines)
+
+
+def test_vlm_confirms_object_before_pick_and_task_succeeds():
+    out, world, text = run_with_camera(["mug"])
+    assert out["execution"].success and mug_location(world) == "office_desk"
+    assert "[VLM] evet" in text
+
+
+def test_object_not_seen_by_vlm_is_not_touched_and_robot_stops():
+    out, world, text = run_with_camera(["laptop"])
+    assert out["execution"].reason == "not_seen_by_vlm" and out["safe_stop"]
+    assert "pick" not in world.actions and mug_location(world) == "kitchen_table"
+    assert "[VLM] hayır" in text
+
+
+def test_vlm_is_not_used_in_llm_only_or_when_disabled():
+    for mode, vlm in (("llm_only", True), ("verified", False)):
+        out, _world, text = run_with_camera([], mode=mode, vlm=vlm)
+        assert out["execution"].success and "[VLM]" not in text
+
+
+def test_llm_only_clarification_is_reported_as_not_executed(capsys):
+    assert main.main([S2_01.command, "--mode", "llm_only", "--llm-mode", "mock"]) == 0
+    printed = capsys.readouterr().out
+    assert "yürütülmedi (LLM açıklama istedi)" in printed and "başarılı" not in printed
+
+
+def test_demo_flags_require_ai2thor_world():
+    with pytest.raises(SystemExit):
+        main.main([S1_01.command, "--demo", "--llm-mode", "mock"])
+
+
+def test_cli_move_changes_environment_like_perturb(capsys):
+    # s6_01 ile aynı değişiklik, commands.json olmadan: 1. adımdan sonra kupa ofis masasına taşınır
+    assert main.main([S6_01.command, "--move", "mug_1=office_desk", "--after", "1", "--llm-mode", "mock"]) == 0
+    printed = capsys.readouterr().out
+    assert "[ortam değişikliği] mug_1 -> office_desk" in printed and "karar: adapt" in printed
+
+
+def test_cli_move_requires_object_equals_location():
+    with pytest.raises(SystemExit):
+        main.main([S6_01.command, "--move", "mug_1", "--llm-mode", "mock"])

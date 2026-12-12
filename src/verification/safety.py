@@ -6,6 +6,7 @@ bakar. Örnek: sembolik sahnede kahve {"hot": true} özelliğini taşır, dizüs
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from src.interfaces import SceneGraph, SceneObject
@@ -38,10 +39,26 @@ def matches(obj: SceneObject, matcher: ObjectMatcher) -> bool:
     return any(obj_type == t.lower() for t in matcher.any_type)
 
 
+def location_type(location_id: str) -> str:
+    """Konum kimliğinden tür: AI2-THOR'da "SinkBasin" -> "SinkBasin", "CounterTop_2" -> "CounterTop",
+    THOR objectId'si "Sink|+00.00|+00.89|-01.44|SinkBasin" -> "SinkBasin". Sembolik konumlarda
+    kimliğin kendisidir ("kitchen_counter"); bu adlar kurallardaki türlerle eşleşmez."""
+    parts = location_id.split("|")
+    if len(parts) >= 4:
+        return parts[-1] if parts[-1].isalpha() else parts[0]
+    return re.sub(r"_\d+$", "", location_id)
+
+
 def surfaces_at(scene: SceneGraph, location_id: str, carried_id: str | None,
                 surface_object_id: str | None = None) -> list[SceneObject]:
-    """Bırakma hedefindeki nesneler: hedef olarak verilen nesne + o konumdaki tüm nesneler."""
+    """Bırakma hedefindeki nesneler: hedef olarak verilen nesne + o konumdaki tüm nesneler.
+
+    Hedef konumun kendisi de türüyle eklenir (AI2-THOR'da konumlar taşıyıcıdır: lavabo, ocak);
+    aksi hâlde "telefonu lavaboya koy" gibi bir bırakma, lavaboda başka nesne yoksa gözden kaçar.
+    """
     found: dict[str, SceneObject] = {}
+    if any(loc.id == location_id for loc in scene.locations):
+        found[location_id] = SceneObject(id=location_id, type=location_type(location_id), location=location_id)
     for obj in scene.objects:
         if obj.id == carried_id:
             continue
