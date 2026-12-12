@@ -97,6 +97,8 @@ class DemoViewer:
                 caption = f"Komut: {answered[1]}  →  cevap: {answered[2]}" if answered else line
                 self._caption, self._alert, self._highlight = caption, "", None
                 self._trail = self._trail[-1:]
+            if line.strip().startswith("[VLM] soru:"):   # Gemini yanıtı birkaç saniye sürebilir
+                self._caption = "VLM'e soruluyor: " + line.split("soru:", 1)[1].strip() + "  (yanıt bekleniyor…)"
             if "⚠" in line:   # yazı tipinde bu işaret yok: şeritte üçgen çizilir, panelde (!) yazılır
                 self._alert = line.replace("⚠", "").strip()
                 line = line.replace("⚠", "(!)")

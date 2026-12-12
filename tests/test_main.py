@@ -369,3 +369,12 @@ def test_interactive_answer_to_question_is_added_to_command(monkeypatch, capsys)
     assert "Cevap>" in out and "Soru iptal edildi" in out
     assert seen[1].startswith('Kupayı getir (Robot sordu: "') and seen[1].endswith("Kullanıcının cevabı: mutfak masasındaki)")
     assert len(seen) == 3
+
+
+def test_vlm_image_is_sent_as_jpeg_and_bad_image_unchanged():
+    pil = pytest.importorskip("PIL.Image")
+    import io
+    buffer = io.BytesIO()
+    pil.new("RGB", (64, 48), (200, 30, 30)).save(buffer, format="PNG")
+    assert main._as_jpeg(buffer.getvalue()).startswith(b"\xff\xd8")   # JPEG imzası
+    assert main._as_jpeg(b"\x89PNG-sahte") == b"\x89PNG-sahte"

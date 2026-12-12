@@ -34,10 +34,12 @@ Modlar:
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import queue
 import sys
 import threading
+import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -165,6 +167,20 @@ def _watch_skills(world: World, state: dict, perturbation: Perturbation | None,
     world.execute_skill = watched
 
 
+def _as_jpeg(image: bytes) -> bytes:
+    """Kamera görüntüsünü VLM'e JPEG olarak gönderir: PNG'nin ~1/6'sı, Gemini yanıtı yaklaşık iki kat hızlı.
+
+    Görüntü çözülemezse (ör. testlerdeki sahte kamera) veya Pillow yoksa olduğu gibi gönderilir.
+    """
+    try:
+        from PIL import Image
+        buffer = io.BytesIO()
+        Image.open(io.BytesIO(image)).convert("RGB").save(buffer, format="JPEG", quality=85)
+        return buffer.getvalue()
+    except (ImportError, OSError):
+        return image
+
+
 def _check_with_vlm(world: World, client: LLMClient, log: Callable[[str], None]) -> None:
     """Görsel doğrulama: pick'ten önce kamera görüntüsünde nesnenin türünü VLM'e sorar.
 
@@ -175,6 +191,7 @@ def _check_with_vlm(world: World, client: LLMClient, log: Callable[[str], None])
 
     def checked(action: str, args: dict[str, str]) -> SkillResult:
         image = world.get_camera_image() if action == "pick" else None
+        image = _as_jpeg(image) if image is not None and client.mode != "mock" else image
         obj = next((o for o in world.get_scene_graph().objects if o.id == args.get("object")), None)
         if image is None or obj is None:
             return skill(action, args)
@@ -184,6 +201,7 @@ def _check_with_vlm(world: World, client: LLMClient, log: Callable[[str], None])
             mock = json.dumps({"visible": seen is not None, **({"on_top_of": seen["on_top_of"]} if seen else {})})
         log(f'   [VLM] soru: "Bu görüntüde {readable(obj.type)} var mı?"'
             + (" (mock: simülatörün görünürlük bilgisi)" if mock is not None else ""))
+        started = time.monotonic()
         try:
             check = confirm_object(image, obj.type, client=client, mock_response=mock)
         except (VLMError, LLMError) as exc:
@@ -193,7 +211,8 @@ def _check_with_vlm(world: World, client: LLMClient, log: Callable[[str], None])
             log(f"   [VLM] hayır: {obj.type} görüntüde yok; sahne bilgisi ile görsel kanıt çelişiyor, "
                 "nesneye dokunulmuyor")
             return SkillResult(success=False, reason="not_seen_by_vlm")
-        log(f"   [VLM] evet ✓ (renk: {check.color or '-'}, üzerinde: {check.on_top_of or '-'})")
+        log(f"   [VLM] evet ✓ (renk: {check.color or '-'}, üzerinde: {check.on_top_of or '-'}; "
+            f"yanıt {time.monotonic() - started:.1f} sn)")
         return skill(action, args)
 
     world.execute_skill = checked
