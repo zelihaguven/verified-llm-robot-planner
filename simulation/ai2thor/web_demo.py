@@ -24,7 +24,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from simulation.ai2thor.demo_view import VIEW_H, DemoViewer
+from simulation.ai2thor.demo_view import VIEW_H, DemoViewer, clean
 
 PAGE = Path(__file__).with_name("web_demo.html")
 MAX_COMMAND = 300        # karakter
@@ -81,7 +81,7 @@ class WebViewer(DemoViewer):
     # --- main.py'nin çağırdıkları -------------------------------------------
 
     def log(self, text: str) -> None:
-        for line in text.splitlines():
+        for line in clean(text).splitlines():
             if line.startswith("Komut:"):
                 self._history = []
             if line.strip():

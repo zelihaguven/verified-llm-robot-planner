@@ -126,3 +126,8 @@ def test_web_flag_needs_ai2thor_and_no_command():
 def test_answered_command_has_short_caption(viewer):
     viewer.log('Komut: Kitabı rafa koy (Robot sordu: "Hangi rafa koyayım?" Kullanıcının cevabı: Shelf 1)')
     assert viewer.snapshot()["caption"] == "Komut: Kitabı rafa koy  →  cevap: Shelf 1"
+
+
+def test_terminal_color_codes_are_removed_from_page_log(viewer):
+    viewer.log("       [o] Adım 4. place target=GarbageCan [\x1b[32m✓\x1b[0m]")
+    assert viewer.snapshot()["lines"][-1] == "       [o] Adım 4. place target=GarbageCan [✓]"

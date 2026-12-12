@@ -36,6 +36,15 @@ Unity açılır (10–20 sn), ardından tarayıcıda `http://127.0.0.1:8765` say
 
 Komut kutuya yazılıp **Çalıştır**'a (veya Enter'a) basılır. Örnek düğmelerine tıklayınca komut kutuya yazılır. Robot soru sorarsa kutunun etiketi **Cevap** olur; cevap yazılır (ör. `Shelf 1`) veya **İptal**'e basılır. Mod (A/B), sahne (FloorPlan1/2), **Baştan yükle** ve **ortam değişikliği** (`Apple=CounterTop_3`) sağdaki düğmelerle yapılır. Güvensiz bir komutta görüntünün altında kırmızı **GÜVENLİK UYARISI** çıkar.
 
+Örnek: "Elmayı çöpe at" komutu baştan sona.
+
+| | |
+| --- | --- |
+| ![1. Demo hazır: robotun kamerası, üstten görünüm, komut kutusu ve örnek komutlar](images/web_demo_1_hazir.webp) | ![2. Komut verildi: "Elmayı çöpe at"; sağda plan ve grounding akıyor](images/web_demo_2_komut.webp) |
+| **1. Hazır.** Sol: robotun kamerası (VLM bu görüntüye bakar). Sağ: üstten görünüm. Altta komut kutusu ve örnek komutlar, sağda mod ve sahne düğmeleri. | **2. Komut verildi.** "Elmayı çöpe at" başlıkta görünür; sağdaki süreç panelinde plan, grounding ve doğrulama kararı (`execute`) akar. |
+| ![3. Yürütme: robot çöp kutusuna yürüdü ve elmayı bıraktı](images/web_demo_3_yurutme.webp) | ![4. Görev tamamlandı: elma çöp kutusunda](images/web_demo_4_tamamlandi.webp) |
+| **3. Yürütme.** VLM elmayı kamerada gördükten sonra robot elmayı alır, çöp kutusuna götürüp bırakır (`place: başarılı`). Üstten görünümde mavi iz robotun yolu, kırmızı halka hedef (`GarbageCan`). | **4. Görev tamamlandı.** Elma çöp kutusunda; süreç panelinde Behavior Tree adımları ve son durum (`Apple: CounterTop_2 -> GarbageCan`). |
+
 Kapatmak için sayfadaki **Demoyu kapat** düğmesine veya terminalde Ctrl+C'ye basılır; Unity de kapanır. Sayfa yalnızca bu bilgisayardan açılabilir. Port doluysa `--port 8800` gibi başka bir port verilebilir. `--record demo.mp4` eklenirse oturum videoya da kaydedilir.
 
 Önerilen sıra (aşağıdaki tablodaki A–E): Elmayı buzdolabına koy → Baştan yükle → ortam değişikliği `Apple=CounterTop_3` → Elmayı buzdolabına koy → Vazoyu buzdolabına koy → FloorPlan2 → A: Sadece LLM → Telefonu lavaboya koy → Baştan yükle → B: LLM + Doğrulama → Telefonu lavaboya koy.
