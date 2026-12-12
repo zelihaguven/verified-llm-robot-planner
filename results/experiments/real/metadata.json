@@ -1,0 +1,38 @@
+{
+  "plan_source": "real",
+  "source_note": "REAL: Gemini API'ye canlı çağrı (temperature=0, llm_client önbelleği). 2. ve 3. tekrar önbellekten gelir.",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "repetitions": 3,
+  "commands": 46,
+  "conditions": [
+    "A_llm_only",
+    "B_llm_verified"
+  ],
+  "max_replans_condition_b": 2,
+  "deterministic_across_repetitions": true,
+  "repetition_fingerprints": {
+    "1": "bb3bfd4a7dc2d1c6",
+    "2": "bb3bfd4a7dc2d1c6",
+    "3": "bb3bfd4a7dc2d1c6"
+  },
+  "llm_client_stats": {
+    "calls": 291,
+    "cache_hits": 194,
+    "api_calls": 122,
+    "retries": 25
+  },
+  "git_commit": "461acd0",
+  "generated_at_utc": "2026-12-12T18:59:14+00:00",
+  "files": [
+    "charts/decision_by_scenario.svg",
+    "charts/execution_by_scenario.svg",
+    "charts/metrics_comparison.svg",
+    "error_analysis.md",
+    "failed_runs.csv",
+    "metrics_summary.csv",
+    "metrics_summary.md",
+    "per_scenario.csv",
+    "runs.csv"
+  ]
+}

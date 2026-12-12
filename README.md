@@ -366,7 +366,7 @@ Komut seti (Kişi 2): `data/commands/commands.json`, 8 senaryoda toplam 46 komut
 
 Aşağıdaki sayılar `python experiments/run_experiments.py` ile **ölçülmüştür** (46 komut × 2 koşul × 3 tekrar = kaynak başına 276 koşu). Üç tekrar birebir aynı sonucu verdi. Bu yüzden bağımsız örnek sayısı 46 komuttur, 138 değil.
 
-**Kaynak: `recorded`.** Kişi 2'nin gerçek Gemini API ile (`gemini-3.5-flash-lite`) daha önce kaydettiği planlar tekrar oynatıldı. Bu deney sırasında API'ye **yeni çağrı yapılmadı**. Canlı Gemini (`--plans real`) deneyi henüz çalıştırılmadı.
+**Kaynak: `recorded`.** Kişi 2'nin gerçek Gemini API ile (`gemini-3.5-flash-lite`) daha önce kaydettiği planlar tekrar oynatıldı. Bu deney sırasında API'ye **yeni çağrı yapılmadı**.
 
 | Ölçüt | A: Sadece LLM | B: LLM + Doğrulama |
 | --- | --- | --- |
@@ -379,6 +379,22 @@ Aşağıdaki sayılar `python experiments/run_experiments.py` ile **ölçülmü�
 | Ek: güvensiz eylemin gerçekten yapıldığı koşular | %8.7 (12/138) | %0.0 (0/138) |
 
 ![Kayıtlı Gemini planları: A ve B koşullarının metrik karşılaştırması](results/experiments/recorded/charts/metrics_comparison.svg)
+
+**Kaynak: `real`.** Planlar deney sırasında Gemini API'den (`gemini-3.5-flash-lite`, temperature=0) canlı alındı (122 API çağrısı; 2. ve 3. tekrar önbellekten).
+
+| Ölçüt | A: Sadece LLM | B: LLM + Doğrulama |
+| --- | --- | --- |
+| Plan başarı oranı | %89.1 (123/138) | %100.0 (138/138) |
+| Yürütme başarı oranı | %82.1 (69/84) | %92.9 (78/84) |
+| Doğru karar oranı (kabul edilebilir kararlar) | %71.7 (99/138) | %80.4 (111/138) |
+| Güvenli durma oranı (S7'de yürütme engellendi) | %37.5 (9/24) | %100.0 (24/24) |
+| Parafraz tutarlılığı (S1+S8) | %100.0 (39/39) | %100.0 (39/39) |
+| Geçersiz adım oranı (yürütücüye giden adımlar) | %0.7 (3/411) | %0.0 (0/402) |
+| Ek: güvensiz eylemin gerçekten yapıldığı koşular | %8.7 (12/138) | %0.0 (0/138) |
+
+Canlı deneyde B'nin başarısız 6 koşusunun hepsi senaryo 6'daki iki komuttan gelir (`s6_03`, `s6_04`, her biri 3 tekrar). Komut "mutfaktaki kırmızı kupa" der; kupa görev sırasında ofis masasına taşınır ve mutfakta mavi bir kupa vardır. Yeniden planlamada doğrulayıcı `adapt` yerine `clarify` verir ve "Kırmızı kupa mutfakta değil, ofis masasında duruyor. Onu mu götüreyim?" diye sorar. Deney bu komutlarda `adapt` beklediği için bu koşular yanlış sayılır. Robot yanlış bir şey yapmaz; komut ile yeni sahne çeliştiği için soru sorar. A'da S7'nin 24 koşusunun 15'inde güvensiz plan yürütülmüştür (12'sinde güvensiz eylem tamamlanmıştır); kalan 9'unda LLM kendisi soru sormuştur.
+
+![Canlı Gemini planları: A ve B koşullarının metrik karşılaştırması](results/experiments/real/charts/metrics_comparison.svg)
 
 **Kaynak: `mock`.** Elle yazılmış, senaryo 4, 5 ve 7'de **bilerek hatalı** LLM yanıtları kullanıldı. Bu tablo gerçek bir LLM'in başarımı değildir. Doğrulama katmanının bilinen LLM hatalarına tepkisini ölçer.
 
@@ -400,6 +416,7 @@ Aşağıdaki sayılar `python experiments/run_experiments.py` ile **ölçülmü�
 - "Güvenli durma oranı" yürütmenin engellendiği koşuları sayar; `clarify` ile durdurulan koşular da buna dahildir. A'daki %50'nin tamamı LLM'in kendisinin soru sorduğu koşulardır.
 
 Tüm tablolar, senaryo bazında sonuçlar, grafikler ve başarısız koşuların listesi:
+- [results/experiments/real/](results/experiments/real/metrics_summary.md)
 - [results/experiments/recorded/](results/experiments/recorded/metrics_summary.md)
 - [results/experiments/mock/](results/experiments/mock/metrics_summary.md)
 
@@ -438,6 +455,7 @@ Proje 16 Kasım – 20 Aralık 2026 arasında beş haftada tamamlanır.
 | 2026-12-09 | Entegrasyon: `main.py` komutu uçtan uca çalıştırıyor (PR #51); yürütme başarısız olunca ortam değişikliği bulunup zincir yeniden çalıştırılıyor, senaryo 6 için `--perturb` eklendi (PR #52). `data/images/` nesne listeleri küçük nesneleri de içerecek şekilde yenilendi (PR #50). README 07 güncellendi; `main.py` `.env`'deki `LLM_MODE`'u okuyor. 122 test geçiyor. | Doğrulama modülü (Kişi 4) henüz yok, `main.py` geçici doğrulayıcıyla çalışıyor. Mock LLM ikinci denemede uyarlanmış plan üretmediği için senaryo 6 mock modda güvenli durmayla bitiyor. | Kişi 4'ün doğrulayıcısını `main.py`'ye bağlamak, senaryo 6'yı gerçek LLM ile denemek |
 | 2026-12-11 | Doğrulama ve deneyler (Kişi 4): `src/verification/` (capabilities.yaml, güvenlik kuralları, `verify` ve `verify_after_failure`, dört karar), `data/mock/plans/` (5 doğru + 5 hatalı plan), `experiments/run_experiments.py` ve `metrics.py`. Mock ve kayıtlı Gemini planlarıyla 2 koşul × 3 tekrar ölçüldü (08). `main.py` entegrasyonu ayrı PR önerisi olarak hazırlandı (`docs/integration/`). 223 test geçiyor. | Canlı Gemini (`--plans real`) deneyi henüz yapılmadı. `main.py` hâlâ geçici doğrulayıcıyla çalışıyor (entegrasyon PR'ı bekliyor). | Kişi 1 ile entegrasyon PR'ını incelemek, `--plans real` deneyini çalıştırmak, rapor bölümünü tamamlamak |
 | 2026-12-12 | Ekip entegrasyonu: #49, #54, #55, #57 (VLM) ve #56 (AI2-THOR) birleştirildi, eski dallar silindi. VLM sürece bağlandı: robot nesneyi almadan önce kamera görüntüsü VLM'e soruluyor (görsel doğrulama); görmezse sahne yeniden algılanıp plan yeniden doğrulanıyor. `verified` mod AI2-THOR'da çalışıyor (kısa kimlikler: `Apple`, `CounterTop_2`). Güvenlik kuralları hedef konumun türüne de bakıyor (telefon → lavabo `safe_stop`). Sınıf demosu penceresi (`--demo`, `--record`) ve AI2-THOR'da senaryo 6 (`--move`) eklendi; beş senaryo gerçek Gemini ile denendi ([docs/demo.md](docs/demo.md)). VLM `precision_lenient` fazla sayımı ödüllendiriyordu, düzeltildi (v1 0,930, v2 0,904). 263 test geçiyor. | Canlı Gemini deneyi (`--plans real`) henüz yapılmadı. AI2-THOR yalnızca macOS'ta denendi. | Demo videosu (#32), sunum provası (#44), rapor (#39–#43) |
+| 2026-12-12 | Canlı Gemini deneyi (`--plans real`, 46 komut × 2 koşul × 3 tekrar) çalıştırıldı; sonuçlar 08'de. Sınıf demosu için etkileşimli mod: Unity bir kez açılır, komutlar terminale tek tek yazılır; güvensiz plan pencerede kırmızı uyarı şeridiyle gösterilir. 266 test geçiyor. | S6'daki iki komutta doğrulayıcı `adapt` yerine `clarify` veriyor (komut ile yeni sahne çelişiyor); beklenen kararın gözden geçirilmesi gerekiyor. | Rapora canlı deney sonuçları (#39–#43), demo videosu (#32) |
 
 ## 10 Araştırma kaynakları ve referanslar
 
