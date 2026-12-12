@@ -87,3 +87,15 @@ def test_move_object_puts_it_on_another_counter(world):
     assert mug(world).location == MUG_TARGET
     with pytest.raises(ValueError):
         world.move_object("Mug", "Unicorn")
+
+
+def test_place_on_shelf_where_put_object_finds_no_spot(world):
+    # PutObject rafta "yer yok" der; taşıyıcının üstündeki boş bir noktaya bırakılır.
+    world.reset("FloorPlan1")
+    for action, args in [("navigate", {"target": "CounterTop_2"}), ("pick", {"object": "Book"}),
+                         ("navigate", {"target": "Shelf_1"})]:
+        assert world.execute_skill(action, args).success
+    assert world.execute_skill("place", {"target": "Shelf_1"}).success
+    scene = world.get_scene_graph()
+    assert next(o for o in scene.objects if o.id == "Book").location == "Shelf_1"
+    assert scene.robot.holding is None

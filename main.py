@@ -9,6 +9,7 @@ Kullanım (depo kökünden):
     (--llm-mode verilmezse .env'deki LLM_MODE kullanılır; o da yoksa mock)
     python main.py "Mutfak masasındaki kırmızı kupayı ofis rafına götür" --perturb s6_01   # senaryo 6
     python main.py "Elmayı buzdolabına koy" --world ai2thor --llm-mode real --demo   # sınıf demosu
+    python main.py --world ai2thor --llm-mode real --demo   # etkileşimli: komutlar tek tek yazılır
 
 Dünyalar: symbolic (varsayılan, sahne home_office) veya ai2thor (AI2-THOR, sahne FloorPlan1; ai2thor
 paketi gerekir). --demo (yalnızca ai2thor): robotun yürüdüğü, kameranın, üstten görünümün ve sürecin
@@ -33,7 +34,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import queue
 import sys
+import threading
 from collections.abc import Callable
 from pathlib import Path
 
@@ -57,6 +60,7 @@ from src.verification import load_capabilities, verify
 
 Grounding = dict[int, dict[str, GroundingResult]]
 
+SAFETY_MARK = "⚠"   # demo penceresi bu işaretli satırı kırmızı uyarı olarak gösterir
 MAX_RETRIES = 2   # yürütme başarısız olursa zincir en fazla bu kadar kez baştan çalıştırılır
 
 # --- Akış -------------------------------------------------------------------
@@ -108,6 +112,8 @@ def _run_chain(command: str, scene_id: str, mode: str, interpreter: CommandInter
         log(f"\n[3] Doğrulama - karar: {verification.decision}")
         for issue in verification.issues:
             log(f"   sorun (adım {issue.step}, {issue.type}): {issue.detail}")
+        for rule in dict.fromkeys(i.detail.split(" [kural")[0] for i in verification.issues if i.type == "unsafe"):
+            log(f"   {SAFETY_MARK} GÜVENLİK UYARISI: {rule}")
         # Yalnızca doğrulanmış adımlar yürütülür: execute veya adapt (düzeltilmiş ve yeniden doğrulanmış plan).
         if verification.decision not in ("execute", "adapt") or not verification.grounded_steps:
             log(f"   kullanıcıya: {verification.message_to_user}")
@@ -224,6 +230,15 @@ def run(command: str, scene_id: str = "home_office", mode: str = "verified",
     """
     client = client or LLMClient(mode="mock")
     world = world or SymbolicWorld(scene_id)
+    original_skill = world.execute_skill   # etkileşimli modda dünya tekrar kullanılır: sarmalayıcılar geri alınır
+    try:
+        return _run(command, scene_id, mode, client, log, perturbation, world, vlm, viewer)
+    finally:
+        world.execute_skill = original_skill
+
+
+def _run(command: str, scene_id: str, mode: str, client: LLMClient, log: Callable[[str], None],
+         perturbation: Perturbation | None, world: World, vlm: bool, viewer) -> dict:
     state = {"belief": world.get_scene_graph()}
     _watch_skills(world, state, perturbation, log)
     use_vlm = vlm and mode == "verified" and world.get_camera_image() is not None
@@ -309,9 +324,132 @@ def _make_world(name: str, scene_id: str) -> World:
     return SymbolicWorld(scene_id)
 
 
+INTERACTIVE_HELP = """Komutu yazıp Enter'a basın (ör. Elmayı buzdolabına koy). Özel komutlar:
+  mod verified | mod llm_only   doğrulamalı sistem / sadece LLM
+  sahne FloorPlan2              sahneyi değiştirir (baştan yükler)
+  sıfırla                       sahneyi baştan yükler
+  taşı Apple=CounterTop_3       sonraki komutta, 1. adımdan sonra nesne taşınır (senaryo 6)
+Robot soru sorarsa satır "Cevap>" olur: cevabı yazın (ör. Shelf 1); vazgeçmek için "iptal".
+  yardım                        bu listeyi gösterir
+  çık                           kapatır"""
+
+
+class _Prompt:
+    """Terminalden komut okur; demo penceresi beklerken donmasın diye okuma ayrı bir iş parçacığındadır."""
+
+    def __init__(self):
+        self._lines: queue.Queue[str | None] = queue.Queue()
+        self._ready = threading.Event()
+        self.label = "Komut"
+        threading.Thread(target=self._read, daemon=True).start()
+
+    def _read(self) -> None:
+        while True:
+            self._ready.wait()
+            self._ready.clear()
+            try:
+                self._lines.put(input(f"\n{self.label}> "))
+            except EOFError:
+                self._lines.put(None)
+                return
+
+    def ask(self, viewer) -> str | None:
+        """Bir sonraki satır; girdi biterse veya demo penceresi kapatılırsa None."""
+        self._ready.set()
+        while True:
+            try:
+                return self._lines.get(timeout=0.05)
+            except queue.Empty:
+                if viewer is not None:
+                    if not viewer.is_open():
+                        return None
+                    viewer.pump()
+
+
+SPECIAL_WORDS = {"yardım", "yardim", "help", "?", "mod", "sahne", "sıfırla", "sifirla", "taşı", "tasi"}
+
+
+def _question(out: dict) -> str | None:
+    """Robotun (doğrulayıcı veya LLM) kullanıcıya sorduğu soru; soru yoksa None."""
+    plan, verification = out.get("plan"), out.get("verification")
+    if verification is not None and verification.decision == "clarify":
+        return verification.message_to_user
+    if verification is None and plan is not None and plan.status == "needs_clarification":
+        return plan.clarification_question
+    return None
+
+
+def _with_answer(command: str, question: str, answer: str) -> str:
+    """Soruya verilen cevabı komuta ekler; LLM komutu cevapla birlikte yeniden planlar."""
+    return f'{command} (Robot sordu: "{question}" Kullanıcının cevabı: {answer})'
+
+
+def _interactive(args: argparse.Namespace, world: World, viewer, client: LLMClient,
+                 log: Callable[[str], None]) -> int:
+    """Etkileşimli oturum: dünya bir kez açılır, komutlar terminalden tek tek verilir."""
+    scene_id, mode, pending = args.scene or DEFAULT_SCENES[args.world], args.mode, None
+    summary, asked = "Hazır", None   # asked: (komut, robotun sorusu); sonraki satır cevaptır
+    prompt = _Prompt()
+    print(INTERACTIVE_HELP)
+    while True:
+        if viewer is not None:
+            viewer.idle(f"sahne {scene_id} | mod {mode} | komut bekleniyor (terminale yazın)", summary)
+        prompt.label = "Cevap" if asked else "Komut"
+        line = prompt.ask(viewer)
+        if line is None or line.strip().lower() in ("çık", "cik", "q", "quit", "exit"):
+            return 0
+        line = line.strip()
+        word, _, rest = line.partition(" ")
+        word = word.lower()
+        if asked and word in ("", "iptal", "vazgeç", "vazgec"):
+            asked, summary = None, "Soru iptal edildi"
+            print("Soru iptal edildi; yeni komut yazabilirsiniz")
+            continue
+        if not line:
+            continue
+        if word in SPECIAL_WORDS:
+            asked = None   # özel komut soruyu kapatır; cevap değildir
+        if word in ("yardım", "yardim", "help", "?"):
+            print(INTERACTIVE_HELP)
+        elif word == "mod" and rest.strip() in ("verified", "llm_only"):
+            mode = rest.strip()
+            print(f"Mod: {mode}")
+        elif word in ("sahne", "sıfırla", "sifirla"):
+            scene_id = rest.strip() or scene_id
+            try:
+                world.reset(scene_id)
+            except (ValueError, KeyError, RuntimeError) as exc:   # bilinmeyen sahne adı
+                print(f"Sahne açılamadı: {exc}")
+                continue
+            if viewer is not None:
+                viewer.scene_changed()
+            summary = f"Sahne {scene_id} yüklendi"
+            print(f"Sahne {scene_id} baştan yüklendi")
+        elif word in ("taşı", "tasi") and "=" in rest:
+            moved, new_location = (part.strip() for part in rest.split("=", 1))
+            pending = Perturbation(after_step=1, object=moved, new_location=new_location)
+            print(f"Sonraki komutta 1. adımdan sonra {moved} -> {new_location} taşınacak")
+        else:
+            if asked:
+                line = _with_answer(*asked, line)
+                asked = None
+            try:
+                out = run(line, scene_id, mode, client, log=log, perturbation=pending, world=world,
+                          vlm=not args.no_vlm, viewer=viewer)
+                summary = _summary(out)
+                if question := _question(out):
+                    asked = (line, question)
+            except (LLMError, ValueError) as exc:   # ör. internet yok, kota, bilinmeyen nesne (taşı)
+                summary = f"Hata: {exc}"
+                log(f"\n{summary}")
+            pending = None
+            print(f"\n>>> {summary}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Komutu uçtan uca çalıştırır: dil -> grounding -> doğrulama -> BT")
-    parser.add_argument("command", help="Doğal dil komutu (tırnak içinde)")
+    parser.add_argument("command", nargs="?",
+                        help="Doğal dil komutu (tırnak içinde). Verilmezse etkileşimli mod: komutlar tek tek yazılır")
     parser.add_argument("--world", choices=["symbolic", "ai2thor"], default="symbolic",
                         help="symbolic (varsayılan) veya ai2thor (AI2-THOR, ai2thor paketi gerekir)")
     parser.add_argument("--scene", default=None,
@@ -332,6 +470,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.perturb and args.world != "symbolic":
         parser.error("--perturb yalnızca --world symbolic ile kullanılabilir")
+    if args.command is None and (args.perturb or args.move):
+        parser.error("etkileşimli modda ortam değişikliği 'taşı NESNE=KONUM' komutuyla verilir")
     if args.move and (args.perturb or "=" not in args.move):
         parser.error("--move NESNE=KONUM biçiminde verilir ve --perturb ile birlikte kullanılmaz")
     if args.demo and args.world != "ai2thor":
@@ -359,8 +499,15 @@ def main(argv: list[str] | None = None) -> int:
             def log(text: str) -> None:
                 print(text)
                 viewer.log(text)
-        out = run(args.command, scene_id, args.mode, LLMClient(mode=args.llm_mode), log=log,
-                  perturbation=perturbation, world=world, vlm=not args.no_vlm, viewer=viewer)
+        client = LLMClient(mode=args.llm_mode)
+        if args.command is None:
+            return _interactive(args, world, viewer, client, log)
+        try:
+            out = run(args.command, scene_id, args.mode, client, log=log,
+                      perturbation=perturbation, world=world, vlm=not args.no_vlm, viewer=viewer)
+        except LLMError as exc:   # ör. API anahtarı yok, internet yok, kota doldu
+            print(f"\nLLM hatası: {exc}", file=sys.stderr)
+            return 1
         if viewer is not None:
             viewer.hold(_summary(out))
     finally:

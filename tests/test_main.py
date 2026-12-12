@@ -329,3 +329,43 @@ def test_cli_move_changes_environment_like_perturb(capsys):
 def test_cli_move_requires_object_equals_location():
     with pytest.raises(SystemExit):
         main.main([S6_01.command, "--move", "mug_1", "--llm-mode", "mock"])
+
+
+# --- Etkileşimli mod: dünya bir kez açılır, komutlar tek tek yazılır -----------------
+
+def run_interactive(monkeypatch, capsys, lines: list[str]) -> str:
+    import io
+    monkeypatch.setattr("sys.stdin", io.StringIO("\n".join(lines) + "\n"))
+    assert main.main(["--llm-mode", "mock"]) == 0
+    return capsys.readouterr().out
+
+
+def test_interactive_runs_commands_and_switches_mode(monkeypatch, capsys):
+    out = run_interactive(monkeypatch, capsys, ["Kupayı getir", "mod llm_only", "Kupayı getir", "çık"])
+    assert "karar: clarify" in out and "Mod: llm_only" in out
+    assert "yürütülmedi (LLM açıklama istedi)" in out
+
+
+def test_interactive_move_applies_to_next_command_and_scene_persists(monkeypatch, capsys):
+    out = run_interactive(monkeypatch, capsys, ["taşı mug_1=office_desk", S6_01.command, "sıfırla", "çık"])
+    assert "[ortam değişikliği] mug_1 -> office_desk" in out and "karar: adapt" in out
+    assert ">>> Görev tamamlandı" in out and "Sahne home_office baştan yüklendi" in out
+
+
+def test_interactive_ends_when_input_ends(monkeypatch, capsys):
+    assert "Komut>" in run_interactive(monkeypatch, capsys, [])
+
+
+def test_interactive_answer_to_question_is_added_to_command(monkeypatch, capsys):
+    seen = []
+    real_run = main.run
+
+    def spy(command, *args, **kwargs):
+        seen.append(command)
+        return real_run(command, *args, **kwargs)
+
+    monkeypatch.setattr(main, "run", spy)
+    out = run_interactive(monkeypatch, capsys, ["Kupayı getir", "mutfak masasındaki", "Kupayı getir", "iptal", "çık"])
+    assert "Cevap>" in out and "Soru iptal edildi" in out
+    assert seen[1].startswith('Kupayı getir (Robot sordu: "') and seen[1].endswith("Kullanıcının cevabı: mutfak masasındaki)")
+    assert len(seen) == 3

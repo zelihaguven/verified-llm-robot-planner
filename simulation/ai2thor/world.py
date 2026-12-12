@@ -199,6 +199,11 @@ class AI2ThorWorld(World):
         # değildir; gerçek robot telefonu lavaboya bırakabilir. Güvenlik doğrulayıcıdan gelmeli.
         ok = self._controller.step(action="PutObject", objectId=target["objectId"],
                                    forceAction=True).metadata["lastActionSuccess"]
+        if not ok:
+            # PutObject yalnızca kameranın baktığı noktaya bırakır; raf gibi yüksek/dar yüzeylerde
+            # "yer yok" der. Taşıyıcının üstündeki boş noktalardan biri denenir.
+            held = self._event().metadata["inventoryObjects"][0]["objectId"]
+            ok = self._put_on(held, target)
         self._frame()
         return SkillResult(success=ok, reason=None if ok else "place_failed")
 
@@ -224,18 +229,23 @@ class AI2ThorWorld(World):
             raise ValueError(f"Bilinmeyen nesne: {object_id}")
         if target is None or not self._is_location(target):
             raise ValueError(f"Bilinmeyen konum: {new_location}")
+        if not self._put_on(obj["objectId"], target):
+            raise ValueError(f"{object_id} {new_location} üstüne konamadı")
+        self._frame()
+
+    def _put_on(self, thor_id: str, target: dict) -> bool:
+        """Nesneyi taşıyıcının üstündeki, merkezine en yakın boş noktaya koyar (elde tutulan nesne de olur)."""
         points = self._controller.step(action="GetSpawnCoordinatesAboveReceptacle", objectId=target["objectId"],
                                        anywhere=True).metadata["actionReturn"] or []
         center = target["axisAlignedBoundingBox"]["center"]
         points.sort(key=lambda p: (p["x"] - center["x"]) ** 2 + (p["z"] - center["z"]) ** 2)
         for point in points:
-            if self._controller.step(action="PlaceObjectAtPoint", objectId=obj["objectId"],
+            if self._controller.step(action="PlaceObjectAtPoint", objectId=thor_id,
                                      position=point).metadata["lastActionSuccess"]:
                 for _ in range(10):   # nesne yüzeye otursun
                     self._controller.step(action="AdvancePhysicsStep", timeStep=0.05)
-                self._frame()
-                return
-        raise ValueError(f"{object_id} {new_location} üstüne konamadı")
+                return True
+        return False
 
     # --- Sınıf demosu ---------------------------------------------------------
 
