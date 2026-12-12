@@ -55,6 +55,8 @@ class DemoViewer:
         self._world = world
         self._lines: deque[str] = deque(maxlen=PANEL_LINES)
         self._caption = ""
+        self._alert = ""   # güvenlik uyarısı (kırmızı şerit); yeni komutta silinir
+        self._status = ""  # etkileşimli mod: sahne, mod ve "komut bekleniyor" (küçük, sağ üstte)
         self._highlight: str | None = None
         self._trail: list[tuple[float, float]] = []
         self._small, self._big = _font(17), _font(24)
@@ -75,6 +77,13 @@ class DemoViewer:
             line = raw.rstrip()
             if not line.strip():
                 continue
+            if line.startswith("Komut:"):
+                self._caption, self._alert, self._highlight = line, "", None
+                self._trail = self._trail[-1:]
+            if "⚠" in line:   # yazı tipinde bu işaret yok: şeritte üçgen çizilir, panelde (!) yazılır
+                self._alert = line.replace("⚠", "").strip()
+                line = line.replace("⚠", "(!)")
+            self._status = ""
             self._lines.append(line)
             self.wait(STAGE_PAUSE if _STAGE.match(line.strip()) else LINE_PAUSE)
 
@@ -86,6 +95,28 @@ class DemoViewer:
     def skill_finished(self, action: str, success: bool, reason: str | None) -> None:
         self._caption = f"{action}: " + ("başarılı ✓" if success else f"başarısız ✕ ({reason})")
         self.wait(STEP_PAUSE)
+
+    def idle(self, status: str, caption: str | None = None) -> None:
+        """Etkileşimli mod: komut beklenirken durum satırı (ve isteğe bağlı başlık, ör. son sonuç)."""
+        self._status = status
+        if caption is not None:
+            self._caption = caption
+        self.show()
+
+    def pump(self) -> None:
+        """Komut beklenirken pencereyi canlı tutar."""
+        cv2.waitKey(30)
+        self._write(self._last_image)
+
+    def is_open(self) -> bool:
+        return cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) >= 1
+
+    def scene_changed(self) -> None:
+        """Sahne yeniden yüklendi: üstten kamerayı yeniden kurar, izi ve paneli temizler."""
+        self._world.enable_demo(self._on_frame)
+        self._trail, self._alert, self._highlight = [], "", None
+        self._lines.clear()
+        self.show()
 
     def wait(self, seconds: float) -> None:
         """Pencereyi canlı tutarak bekler."""
@@ -100,13 +131,15 @@ class DemoViewer:
         self._caption = f"{summary}   (kapatmak için bir tuşa basın)"
         self._highlight = None
         self.show()
-        while cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) >= 1:
+        while self.is_open():
             if cv2.waitKey(100) != -1:
                 break
             self._write(self._last_image)
 
     def close(self) -> Path | None:
         if self._writer is not None:
+            for _ in range(FPS):   # son görüntü (sonuç başlığı) videoda 1 sn kalsın
+                self._writer.write(self._compose())
             self._writer.release()
         cv2.destroyAllWindows()
         cv2.waitKey(1)
@@ -140,7 +173,15 @@ class DemoViewer:
         for x, label in ((0, "Robotun kamerası (VLM bu görüntüye bakar)"), (VIEW_W, "Üstten görünüm")):
             draw.rectangle([x, 0, x + VIEW_W, 30], fill=(0, 0, 0))
             draw.text((x + 10, 5), label, font=self._small, fill=(255, 255, 255))
+        if self._alert:
+            draw.rectangle([0, VIEW_H - 64, 2 * VIEW_W, VIEW_H], fill=(200, 30, 30))
+            draw.polygon([(16, VIEW_H - 14), (40, VIEW_H - 54), (64, VIEW_H - 14)], fill=(255, 255, 255))
+            draw.text((36, VIEW_H - 44), "!", font=self._big, fill=(200, 30, 30))
+            draw.text((80, VIEW_H - 50), self._alert[:105], font=self._big, fill=(255, 255, 255))
         top_y = VIEW_H + 10
+        if self._status:
+            width = draw.textlength(self._status, font=self._small)
+            draw.text((2 * VIEW_W - width - 16, top_y + 6), self._status, font=self._small, fill=(150, 220, 150))
         draw.text((16, top_y), self._caption, font=self._big, fill=(255, 214, 102))
         for i, line in enumerate(self._lines):
             color = (140, 200, 255) if _STAGE.match(line.strip()) else (225, 225, 225)

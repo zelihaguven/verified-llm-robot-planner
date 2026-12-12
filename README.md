@@ -250,6 +250,7 @@ python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --mode
 | `--demo` | | Sınıf demosu penceresi (yalnızca `ai2thor`), bkz. [docs/demo.md](docs/demo.md) |
 | `--record` | `DOSYA.mp4` | Demo penceresini videoya kaydeder (`--demo` ile) |
 | `--no-vlm` | | Görsel doğrulamayı kapatır |
+| (komut yok) | | Etkileşimli mod: dünya bir kez açılır, komutlar `Komut>` satırına tek tek yazılır; `mod`, `sahne`, `sıfırla`, `taşı`, `çık` özel komutları vardır (bkz. [docs/demo.md](docs/demo.md)) |
 
 `verified` modda karar `src/verification/` doğrulayıcısından gelir: `execute` ve `adapt` kararında yalnızca doğrulanmış adımlar yürütülür; `clarify` kararında kullanıcıya soru sorulur, `safe_stop` kararında hiçbir eylem yürütülmez. Simülatör kurtarılamaz bir nedenle (ör. `not_pickupable`) reddederse `main.py` yeniden denemeden güvenli durur. `llm_only` modda LLM'in kendisi soru sorarsa hiçbir şey yürütülmez ve çıktıda `yürütülmedi (LLM açıklama istedi)` yazar.
 

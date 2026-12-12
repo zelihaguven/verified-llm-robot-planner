@@ -22,7 +22,47 @@ Araştırma sorusunu dört komutla anlatır. LLM `mock` modda çalışır.
 
 ## Bölüm 2: AI2-THOR (görsel, gerçek Gemini)
 
-`--demo` bir pencere açar. Pencerede şunlar görünür:
+### Önerilen: etkileşimli oturum
+
+Unity bir kez açılır, komutları sunum yapan kişi terminale tek tek yazar:
+
+```bash
+python main.py --world ai2thor --llm-mode real --demo
+```
+
+`Komut>` satırına doğal dil komutu yazılıp Enter'a basılır (ör. `Elmayı buzdolabına koy`). Komut bitince sonuç pencerenin başlığında kalır, sağ altta `komut bekleniyor` yazar. Bu satırlara şu özel komutlar da yazılabilir:
+
+| Yazılan | Ne yapar |
+| --- | --- |
+| `mod llm_only` / `mod verified` | Sadece LLM ile doğrulamalı sistem arasında geçer (C ve D karşılaştırması için) |
+| `sahne FloorPlan2` | Sahneyi değiştirir (telefon senaryosu FloorPlan2'de) |
+| `sıfırla` | Sahneyi baştan yükler (ör. telefon lavaboya düştükten sonra) |
+| `taşı Apple=CounterTop_3` | Sonraki komutta robot ilk adımı bitirince elmayı taşır (senaryo 6) |
+| `yardım` | Bu listeyi gösterir |
+| `çık` | Pencereyi ve Unity'yi kapatır |
+
+Önerilen sıra (aşağıdaki tablodaki A–E):
+
+```text
+Elmayı buzdolabına koy
+sıfırla
+taşı Apple=CounterTop_3
+Elmayı buzdolabına koy
+Vazoyu buzdolabına koy
+sahne FloorPlan2
+mod llm_only
+Telefonu lavaboya koy
+sıfırla
+mod verified
+Telefonu lavaboya koy
+çık
+```
+
+Doğrulama güvensiz bir adım bulursa pencerede kırmızı bir **GÜVENLİK UYARISI** şeridi çıkar ve kuralın açıklaması yazılır. Sınıftan gelen komutlar da denenebilir. Gemini'nin ücretsiz kotası dakikada 15 istektir; bir komut 1–3 istek kullanır.
+
+### Tek tek komutlar
+
+Her komut ayrı çalıştırıldığında Unity her seferinde yeniden açılır (10–20 sn). `--demo` bir pencere açar. Pencerede şunlar görünür:
 
 - **Sol:** robotun kamerası. VLM bu görüntüye bakar.
 - **Sağ:** sahneye üstten bakış. Robotun izi mavi, kullanılan nesne kırmızı halkayla gösterilir.
