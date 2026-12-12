@@ -10,9 +10,11 @@ Kullanım (depo kökünden):
     python main.py "Mutfak masasındaki kırmızı kupayı ofis rafına götür" --perturb s6_01   # senaryo 6
 
 Modlar:
-    verified (varsayılan): plan grounding ve doğrulamadan geçer, yalnızca "execute" kararında yürütülür.
-        Yürütme başarısız olursa ortam değişiklikleri bulunur ve zincir güncel sahne üzerinde baştan
-        çalıştırılır (issue #21); MAX_RETRIES denemeden sonra güvenli durulur.
+    verified (varsayılan): plan grounding ve doğrulamadan (src/verification) geçer; yalnızca "execute"
+        ve "adapt" kararlarındaki doğrulanmış grounded_steps yürütülür. Yürütme başarısız olursa
+        ortam değişiklikleri bulunur ve zincir güncel sahne üzerinde baştan çalıştırılır (issue #21);
+        düzeltilemeyen bir hata nedeninde (ör. pick_failed) hemen, aksi hâlde MAX_RETRIES denemeden
+        sonra güvenli durulur.
     llm_only: plan grounding ve doğrulama olmadan doğrudan BT'ye verilir ("sadece LLM" deney koşulu).
         Doğrulama katmanı olmadığı için yeniden planlama da yapılmaz.
 """
@@ -28,62 +30,19 @@ from src.execution.bt_executor import execute
 from src.interfaces import (
     ExecutionResult,
     GroundingResult,
-    Plan,
     PlanStep,
     SceneGraph,
     SkillResult,
-    VerificationIssue,
-    VerificationResult,
 )
 from src.language import CommandInterpreter
 from src.language.commands import Perturbation, load_commands
 from src.perception.grounding import ground_plan
 from src.perception.scene_update import update_scene_graph
+from src.verification import load_capabilities, verify
 
 Grounding = dict[int, dict[str, GroundingResult]]
 
 MAX_RETRIES = 2   # yürütme başarısız olursa zincir en fazla bu kadar kez baştan çalıştırılır
-
-ISSUE_TYPE = {"ambiguous": "ambiguous_reference", "not_found": "object_not_found"}
-
-
-# Tuğba'nın src/verification modülü gelince bununla değiştirilecek.
-def _temporary_verify(plan: Plan, grounding: Grounding, scene: SceneGraph) -> VerificationResult:
-    """Geçici doğrulayıcı: yalnızca açıklama gereken durumları yakalar, başka kontrol yapmaz.
-
-    Plan açıklama istiyorsa veya bir argüman tek bir kimliğe eşlenemediyse "clarify";
-    değilse "execute" ve argümanları grounding'den gelen kimliklerle doldurulmuş adımlar.
-    """
-    if plan.status == "needs_clarification":
-        return VerificationResult(decision="clarify", message_to_user=plan.clarification_question)
-
-    issues = [
-        VerificationIssue(step=step_id, type=ISSUE_TYPE[result.status],
-                          detail=f'"{result.mention}" ({arg}): {result.status} {result.candidates}')
-        for step_id, args in grounding.items()
-        for arg, result in args.items()
-        if result.status != "unique"
-    ]
-    if issues:
-        lines = [_clarify_line(result) for args in grounding.values() for result in args.values()
-                 if result.status != "unique"]
-        return VerificationResult(decision="clarify", issues=issues, message_to_user=" ".join(lines))
-
-    grounded_steps = [
-        step.model_copy(update={"args": {arg: grounding[step.id][arg].candidates[0] for arg in step.args}})
-        for step in plan.steps
-    ]
-    return VerificationResult(decision="execute", grounded_steps=grounded_steps)
-
-
-def _clarify_line(result: GroundingResult) -> str:
-    if result.status == "ambiguous":
-        return f'"{result.mention}" birden çok şeye uyuyor ({", ".join(result.candidates)}). Hangisini kastediyorsunuz?'
-    return f'"{result.mention}" sahnede bulunamadı.'
-
-
-verify = _temporary_verify   # Tuğba'nın modülü gelince: from src.verification import verify
-
 
 # --- Akış -------------------------------------------------------------------
 
@@ -128,10 +87,15 @@ def _run_chain(command: str, scene_id: str, mode: str, interpreter: CommandInter
                       for step_id, args in grounding.items() for arg, r in args.items()) or "   (eşlenecek argüman yok)")
         verification = out["verification"] = verify(plan, grounding, scene)
         log(f"\n[3] Doğrulama - karar: {verification.decision}")
-        if verification.decision != "execute":
+        for issue in verification.issues:
+            log(f"   sorun (adım {issue.step}, {issue.type}): {issue.detail}")
+        # Yalnızca doğrulanmış adımlar yürütülür: execute veya adapt (düzeltilmiş ve yeniden doğrulanmış plan).
+        if verification.decision not in ("execute", "adapt") or not verification.grounded_steps:
             log(f"   kullanıcıya: {verification.message_to_user}")
             log("   hiçbir eylem yürütülmedi")
             return out
+        if verification.decision == "adapt":
+            log(f"   {verification.message_to_user}")
         log("\n".join(_step_line(s) for s in verification.grounded_steps))
         steps = verification.grounded_steps
 
@@ -207,6 +171,15 @@ def run(command: str, scene_id: str = "home_office", mode: str = "verified",
         out["executions"].append(result)
         if mode == "llm_only":
             log("\nllm_only: doğrulama katmanı olmadığı için yeniden planlama yapılmaz.")
+            return out
+        failure = load_capabilities().failure_reasons.get(result.reason or "")
+        if failure is None or not failure.recoverable:
+            # Ör. AI2-THOR pick_failed: ön koşullar sağlandığı hâlde simülatör reddetti; aynı adım tekrarlanmaz.
+            out["safe_stop"] = (f"yürütme {result.failed_step}. adımda düzeltilemeyen bir nedenle başarısız "
+                                f"({result.reason})")
+            robot = world.get_scene_graph().robot
+            log(f"\n[GÜVENLİ DURMA] {out['safe_stop']}. Başka eylem yürütülmeyecek; "
+                f"robot: {robot.location}, elinde: {robot.holding or '-'}")
             return out
 
         _, changes = update_scene_graph(state["belief"], world.get_scene_graph())
