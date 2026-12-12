@@ -53,8 +53,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 # Model adları Google tarafında zamanla değişir. Güncel ücretsiz modelleri Google AI Studio'da
 # kontrol edip .env içindeki LLM_MODEL ile değiştirin; kod değişikliği gerekmez.
-DEFAULT_MODEL = "gemini-2.5-flash-lite"   # geliştirme (PRD: Flash-Lite)
-EXPERIMENT_MODEL = "gemini-2.5-flash"     # deneyler (PRD: Flash)
+DEFAULT_MODEL = "gemini-3.5-flash-lite"   # geliştirme ve deneyler (README Bölüm 06'daki gerekçeye bakın)
+EXPERIMENT_MODEL = "gemini-3.7-flash"     # PRD'deki Flash; ücretsiz katmanda yoğunluk nedeniyle kullanılmadı
 DEFAULT_OLLAMA_MODEL = "llama3.2"
 
 MOCK_DEFAULT_RESPONSE = "MOCK_RESPONSE"

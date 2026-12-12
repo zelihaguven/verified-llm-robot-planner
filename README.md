@@ -145,8 +145,10 @@ Rapordaki sonuçların tekrarlanabilmesi için sürümler burada tutulur; bir s�
 | google-genai | 3.2.0 | Gemini API istemcisi |
 | python-dotenv | 1.2.4 | API anahtarı `.env` dosyasından okunur |
 | pytest | 9.2.0 | Testler |
-| LLM ve VLM | Gemini API, ücretsiz katman: model henüz seçilmedi | Seçilince tam model adı, erişim tarihi ve `temperature` değeri yazılacak |
+| LLM ve VLM | Gemini API, ücretsiz katman: `gemini-3.5-flash-lite` | Erişim tarihi: 2026-12-06 · `temperature` = 0 · PRD'deki Flash yerine Flash-Lite seçildi, gerekçe aşağıda |
 | Seviye 2 simülatör | AI2-THOR 5.0.0 | macOS Apple Silicon'da Intel build'i (`thor-OSXIntel64`) Rosetta ile çalışıyor. `FloorPlan1` açıldı, kamera görüntüsü ve nesne metadata'sı alındı; `AI2ThorWorld` ile 37 test geçti (ai2thor kurulu değilken 32 test geçer, AI2-THOR testleri atlanır). Windows'ta denenmedi. PyBullet'e gerek kalmadı |
+
+**Model seçimi: neden Flash değil Flash-Lite?** PRD deneylerde Flash modelini öngörüyordu. 2026-12-06'da plan üretimi `gemini-3.7-flash` ile başlatıldı; ancak model ücretsiz katmanda yoğunluk nedeniyle tekrar tekrar `503 UNAVAILABLE` ("high demand") hatası verdi ve istek başına yanıt süresi deney setini (92 istek) makul sürede tamamlamaya izin vermedi. Aynı istekler `gemini-3.5-flash-lite` ile hızlı ve kararlı biçimde tamamlandı: 92 planın tamamı ilk denemede ortak şemaya uydu (düzeltme gerekmedi), muğlak ve sahneyle çelişen komutların tamamında açıklama sorusu üretildi ve parafraz tutarlılığı iki modda da %100 oldu. Ücretsiz katmanın dakikada 15 istek sınırı, istemcideki otomatik yeniden deneme mekanizmasıyla sorunsuz karşılandı. İki deney koşulu ("sadece LLM" ve doğrulamalı sistem) aynı modeli kullandığı için karşılaştırmanın adilliği etkilenmez. Sınırlılık: daha güçlü bir model (Flash) özellikle güvensiz komutlarda farklı davranabilir; zaman kalırsa aynı komut alt kümesi Flash ile tekrarlanıp karşılaştırılabilir.
 
 ## 07 Kurulum ve projeyi çalıştırma adımları
 
