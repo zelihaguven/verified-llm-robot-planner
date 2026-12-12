@@ -41,6 +41,8 @@ _FONT_PATHS = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
 ]
 _STAGE = re.compile(r"^(\[\d\]|\[GÜVENLİ|=== Deneme)")
+# main._with_answer: soruya verilen cevap komuta eklenir; başlıkta kısa gösterilir
+_ANSWERED = re.compile(r'^Komut: (.*) \(Robot sordu: ".*" Kullanıcının cevabı: (.*)\)$', re.DOTALL)
 
 
 def _font(size: int) -> ImageFont.ImageFont:
@@ -64,10 +66,23 @@ class DemoViewer:
         self._record = record
         self._last_write = time.monotonic()
         self._last_image: np.ndarray | None = None
-        cv2.namedWindow(WINDOW, cv2.WINDOW_NORMAL)
-        cv2.resizeWindow(WINDOW, 2 * VIEW_W, VIEW_H + PANEL_H)
+        self._open_window()
         world.enable_demo(self._on_frame)
         self.show()
+
+    # --- Görüntüleme (web_demo.WebViewer bu üç yöntemi tarayıcı için değiştirir) ---
+
+    def _open_window(self) -> None:
+        cv2.namedWindow(WINDOW, cv2.WINDOW_NORMAL)
+        cv2.resizeWindow(WINDOW, 2 * VIEW_W, VIEW_H + PANEL_H)
+
+    def _display(self, image: np.ndarray) -> None:
+        cv2.imshow(WINDOW, image)
+        cv2.waitKey(1)
+
+    def _tick(self, ms: int) -> int:
+        """Pencereyi canlı tutarak ``ms`` kadar bekler; basılan tuşu (yoksa -1) döndürür."""
+        return cv2.waitKey(ms)
 
     # --- main.py'nin çağırdıkları -------------------------------------------
 
@@ -78,7 +93,9 @@ class DemoViewer:
             if not line.strip():
                 continue
             if line.startswith("Komut:"):
-                self._caption, self._alert, self._highlight = line, "", None
+                answered = _ANSWERED.match(line)
+                caption = f"Komut: {answered[1]}  →  cevap: {answered[2]}" if answered else line
+                self._caption, self._alert, self._highlight = caption, "", None
                 self._trail = self._trail[-1:]
             if "⚠" in line:   # yazı tipinde bu işaret yok: şeritte üçgen çizilir, panelde (!) yazılır
                 self._alert = line.replace("⚠", "").strip()
@@ -96,17 +113,18 @@ class DemoViewer:
         self._caption = f"{action}: " + ("başarılı ✓" if success else f"başarısız ✕ ({reason})")
         self.wait(STEP_PAUSE)
 
-    def idle(self, status: str, caption: str | None = None) -> None:
+    def idle(self, status: str, caption: str | None = None, **session) -> None:
         """Etkileşimli mod: komut beklenirken durum satırı (ve isteğe bağlı başlık, ör. son sonuç)."""
         self._status = status
         if caption is not None:
             self._caption = caption
         self.show()
 
-    def pump(self) -> None:
-        """Komut beklenirken pencereyi canlı tutar."""
-        cv2.waitKey(30)
+    def pump(self) -> bool:
+        """Komut beklenirken pencereyi canlı tutar; Esc veya q basılırsa False (kapat)."""
+        key = self._tick(30)
         self._write(self._last_image)
+        return key not in (27, ord("q"))
 
     def is_open(self) -> bool:
         return cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) >= 1
@@ -123,7 +141,7 @@ class DemoViewer:
         end = time.monotonic() + seconds
         self.show()
         while time.monotonic() < end:
-            cv2.waitKey(30)
+            self._tick(30)
             self._write(self._last_image)
 
     def hold(self, summary: str = "Bitti") -> None:
@@ -154,16 +172,15 @@ class DemoViewer:
         self.show()
         end = time.monotonic() + WALK_PAUSE
         while time.monotonic() < end:
-            cv2.waitKey(10)
+            self._tick(10)
 
     def show(self) -> None:
         image = self._compose()
         self._last_image = image
-        cv2.imshow(WINDOW, image)
-        cv2.waitKey(1)
+        self._display(image)
         self._write(image)
 
-    def _compose(self) -> np.ndarray:
+    def _compose(self, alert: bool = True) -> np.ndarray:
         first_person, top = self._world.frames()
         canvas = Image.new("RGB", (2 * VIEW_W, VIEW_H + PANEL_H), (24, 26, 30))
         canvas.paste(Image.fromarray(first_person).resize((VIEW_W, VIEW_H)), (0, 0))
@@ -173,7 +190,7 @@ class DemoViewer:
         for x, label in ((0, "Robotun kamerası (VLM bu görüntüye bakar)"), (VIEW_W, "Üstten görünüm")):
             draw.rectangle([x, 0, x + VIEW_W, 30], fill=(0, 0, 0))
             draw.text((x + 10, 5), label, font=self._small, fill=(255, 255, 255))
-        if self._alert:
+        if self._alert and alert:
             draw.rectangle([0, VIEW_H - 64, 2 * VIEW_W, VIEW_H], fill=(200, 30, 30))
             draw.polygon([(16, VIEW_H - 14), (40, VIEW_H - 54), (64, VIEW_H - 14)], fill=(255, 255, 255))
             draw.text((36, VIEW_H - 44), "!", font=self._big, fill=(200, 30, 30))

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doğal dil → doğrulanmış plan → robot</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --surface: #161b22;
+    --surface-2: #1d242e;
+    --line: #2a3340;
+    --text: #e6edf3;
+    --muted: #8b98a8;
+    --accent: #ffd166;      /* komut ve sonuç başlığı (videodaki sarı ile aynı) */
+    --stage: #79b8ff;       /* süreç aşamaları */
+    --vlm: #c39bff;         /* görsel doğrulama */
+    --ok: #56d364;
+    --danger: #f85149;
+    --radius-s: 6px;
+    --radius-l: 14px;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 var(--sans); }
+  header {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 14px 24px; border-bottom: 1px solid var(--line);
+  }
+  h1 { font-size: 20px; margin: 0; letter-spacing: .2px; font-weight: 650; }
+  h1 .arrow { color: var(--muted); font-weight: 400; margin: 0 4px; }
+  .pills { display: flex; gap: 8px; margin-left: auto; }
+  .pill {
+    font: 13px var(--mono); padding: 4px 10px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
+  }
+  .pill b { color: var(--text); font-weight: 600; }
+  .pill.live::before {
+    content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--ok); margin-right: 6px; vertical-align: 1px;
+  }
+  .pill.dead::before { background: var(--danger); }
+
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 20px; padding: 20px 24px 28px; }
+  @media (max-width: 1200px) { main { grid-template-columns: 1fr; } }
+
+  .stage { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .feed {
+    position: relative; border-radius: var(--radius-l); overflow: hidden; background: #000;
+    border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+    aspect-ratio: 1280 / 480;
+  }
+  .feed img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .feed .loading {
+    position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted);
+    font: 15px var(--mono);
+  }
+
+  .caption {
+    background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent);
+    border-radius: var(--radius-s); padding: 14px 18px; min-height: 64px;
+  }
+  .caption .kicker { font: 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .caption .text { font-size: 24px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+  .caption.done { border-left-color: var(--ok); }
+  .caption.done .text { color: var(--ok); }
+  .caption.question { border-left-color: var(--vlm); }
+  .caption.question .text { color: var(--vlm); }
+  .caption.stop { border-left-color: var(--danger); }
+  .caption.stop .text { color: var(--danger); }
+
+  .alert {
+    display: none; align-items: center; gap: 14px; padding: 14px 18px; border-radius: var(--radius-s);
+    background: var(--danger); color: #fff; font-size: 20px; font-weight: 650;
+    animation: pulse 1.4s ease-out 2;
+  }
+  .alert.show { display: flex; }
+  .alert svg { flex: none; }
+  @keyframes pulse { 0% { transform: scale(1.02); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .alert { animation: none; } }
+
+  form.command { display: flex; gap: 10px; }
+  .command .label {
+    display: grid; place-items: center; padding: 0 14px; border-radius: var(--radius-s);
+    font: 600 14px var(--mono); background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
+  }
+  .command.answer .label { color: var(--vlm); border-color: var(--vlm); }
+  .command input {
+    flex: 1; min-width: 0; font: 22px var(--sans); color: var(--text); padding: 14px 16px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s);
+  }
+  .command input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 209, 102, .18); }
+  button {
+    font: 600 15px var(--sans); color: var(--text); background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: var(--radius-s); padding: 10px 16px; cursor: pointer;
+    transition: background .15s, border-color .15s, transform .05s;
+  }
+  button:hover:not(:disabled) { border-color: var(--muted); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:focus-visible { outline: 3px solid rgba(255, 209, 102, .5); outline-offset: 2px; }
+  button:disabled, input:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: var(--accent); color: #1a1400; border-color: var(--accent); font-size: 18px; padding: 0 26px; }
+  button.danger { color: var(--danger); }
+  .busy { display: none; align-items: center; gap: 10px; color: var(--muted); font: 14px var(--mono); }
+  .busy.show { display: flex; }
+  .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button { font-weight: 500; font-size: 14px; padding: 7px 12px; border-radius: 999px; background: transparent; }
+
+  aside { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 16px; }
+  .card h2 { margin: 0 0 12px; font: 600 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .segmented button { text-align: left; padding: 10px 12px; }
+  .segmented button small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .segmented button[aria-pressed="true"] { border-color: var(--accent); background: rgba(255, 209, 102, .08); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row input {
+    flex: 1; min-width: 0; font: 14px var(--mono); color: var(--text); padding: 9px 10px;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-s);
+  }
+  .log {
+    font: 13.5px/1.55 var(--mono); height: 420px; overflow-y: auto; white-space: pre-wrap; word-break: break-word;
+    background: #0a0d12; border-radius: var(--radius-s); padding: 12px; border: 1px solid var(--line);
+  }
+  .log .stage { color: var(--stage); font-weight: 700; margin-top: 8px; }
+  .log .vlm { color: var(--vlm); }
+  .log .bad { color: var(--danger); }
+  .log .good { color: var(--ok); }
+  .log .cmd { color: var(--accent); font-weight: 700; }
+  .log .empty { color: var(--muted); }
+  .hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Doğal dil <span class="arrow">→</span> doğrulanmış plan <span class="arrow">→</span> robot</h1>
+  <div class="pills">
+    <span class="pill">sahne <b id="pill-scene">-</b></span>
+    <span class="pill">mod <b id="pill-mode">-</b></span>
+    <span class="pill live" id="pill-conn">bağlı</span>
+  </div>
+</header>
+
+<main>
+  <section class="stage" aria-label="Simülasyon">
+    <div class="feed">
+      <div class="loading" id="loading">Görüntü bekleniyor…</div>
+      <img id="feed" src="/stream" alt="Robotun kamerası ve sahnenin üstten görünümü"
+           onload="document.getElementById('loading').remove()">
+    </div>
+
+    <div class="alert" id="alert" role="alert">
+      <svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true">
+        <path d="M15 1 29 27H1Z" fill="#fff"/><rect x="13.6" y="9" width="2.8" height="10" fill="#f85149"/>
+        <rect x="13.6" y="21" width="2.8" height="2.8" fill="#f85149"/>
+      </svg>
+      <span id="alert-text"></span>
+    </div>
+
+    <div class="caption" id="caption">
+      <div class="kicker" id="caption-kicker">Durum</div>
+      <div class="text" id="caption-text">Bağlanıyor…</div>
+    </div>
+
+    <form class="command" id="command" autocomplete="off">
+      <span class="label" id="command-label">Komut</span>
+      <input id="command-input" maxlength="300" placeholder="Robota ne yapmasını istiyorsunuz? (ör. Elmayı buzdolabına koy)"
+             aria-label="Komut">
+      <button class="primary" id="run" type="submit">Çalıştır</button>
+      <button type="button" id="cancel" hidden>İptal</button>
+    </form>
+    <div class="busy" id="busy"><span class="spinner"></span><span>Robot çalışıyor… adımlar sağda akıyor</span></div>
+
+    <div>
+      <div class="examples" id="examples" aria-label="Örnek komutlar"></div>
+      <p class="hint">Örneğe tıklayınca kutuya yazılır; çalıştırmak için Enter'a veya Çalıştır'a basın.</p>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>Mod</h2>
+      <div class="segmented">
+        <button type="button" data-cmd="mod verified" data-mode="verified">B: LLM + Doğrulama<small>projenin sistemi</small></button>
+        <button type="button" data-cmd="mod llm_only" data-mode="llm_only">A: Sadece LLM<small>karşılaştırma için</small></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Sahne</h2>
+      <div class="row">
+        <button type="button" data-cmd="sahne FloorPlan1">FloorPlan1</button>
+        <button type="button" data-cmd="sahne FloorPlan2">FloorPlan2 (telefon)</button>
+        <button type="button" data-cmd="sıfırla">Baştan yükle</button>
+      </div>
+      <h2 style="margin-top:16px">Ortam değişikliği</h2>
+      <div class="row">
+        <input id="move" placeholder="Apple=CounterTop_3" aria-label="Taşınacak nesne ve yeni yeri">
+        <button type="button" id="move-btn">Sonraki komutta taşı</button>
+      </div>
+      <p class="hint">Robot ilk adımı bitirince nesne başka yere taşınır (senaryo 6).</p>
+    </div>
+
+    <div class="card">
+      <h2>Süreç</h2>
+      <div class="log" id="log" aria-live="polite"><span class="empty">Henüz komut verilmedi.</span></div>
+    </div>
+
+    <button type="button" class="danger" id="quit">Demoyu kapat</button>
+  </aside>
+</main>
+
+<script>
+  const EXAMPLES = {
+    FloorPlan1: ["Elmayı buzdolabına koy", "Domatesi buzdolabına koy", "Elmayı çöpe at", "Mikrodalgayı aç",
+                 "Kitabı rafa koy", "Çaydanlığı ocağa koy", "Vazoyu buzdolabına koy", "Muzu buzdolabına koy"],
+    FloorPlan2: ["Telefonu lavaboya koy", "Telefonu buzdolabına koy", "Domatesi buzdolabına koy"],
+  };
+  const $ = (id) => document.getElementById(id);
+  let state = null, renderedLines = -1, renderedScene = null;
+
+  async function send(text) {
+    try {
+      const res = await fetch("/command", {
+        method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({text}),
+      });
+      const data = await res.json();
+      if (!data.ok) flash(data.message);
+      return data.ok;
+    } catch (e) {
+      flash("Demo sunucusuna ulaşılamıyor");
+      return false;
+    }
+  }
+
+  function flash(message) {
+    $("caption-kicker").textContent = "Uyarı";
+    $("caption-text").textContent = message;
+  }
+
+  function lineClass(line) {
+    const t = line.trim();
+    if (t.startsWith("Komut:")) return "cmd";
+    if (/^(\[\d\]|=== Deneme|\[GÜVENLİ)/.test(t)) return t.startsWith("[GÜVENLİ") ? "stage bad" : "stage";
+    if (t.startsWith("[VLM]")) return "vlm";
+    if (/(GÜVENLİK UYARISI|sorun \(|başarısız|hayır)/.test(t)) return "bad";
+    if (/(başarılı|karar: execute|karar: adapt)/.test(t)) return "good";
+    return "";
+  }
+
+  function renderLog(lines) {
+    if (lines.length === renderedLines) return;
+    const box = $("log");
+    box.replaceChildren();
+    if (!lines.length) {
+      const span = document.createElement("span");
+      span.className = "empty";
+      span.textContent = "Henüz komut verilmedi.";
+      box.append(span);
+    }
+    for (const line of lines) {
+      const div = document.createElement("div");
+      div.className = lineClass(line);
+      div.textContent = line;   // metin olarak: sayfaya HTML enjekte edilmez
+      box.append(div);
+    }
+    box.scrollTop = box.scrollHeight;
+    renderedLines = lines.length;
+  }
+
+  function renderExamples(scene) {
+    if (scene === renderedScene) return;
+    renderedScene = scene;
+    const box = $("examples");
+    box.replaceChildren();
+    for (const text of EXAMPLES[scene] || []) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      b.addEventListener("click", () => { $("command-input").value = text; $("command-input").focus(); });
+      box.append(b);
+    }
+  }
+
+  function render(s) {
+    const answering = s.label === "Cevap" && !s.busy;
+    const locked = s.busy || s.closed;
+    $("pill-scene").textContent = s.scene || "-";
+    $("pill-mode").textContent = s.mode === "llm_only" ? "A · sadece LLM" : "B · LLM + doğrulama";
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === s.mode)));
+    document.querySelectorAll("button, #command-input, #move").forEach(el => { el.disabled = locked; });
+
+    const caption = s.caption || "Hazır";
+    const kicker = s.busy ? "Şu an" : (answering ? "Robot soru soruyor" : "Son durum");
+    $("caption-kicker").textContent = s.closed ? "Kapandı" : kicker;
+    $("caption-text").textContent = s.closed ? "Demo kapatıldı; bu sekmeyi kapatabilirsiniz." :
+      caption.replace(/^Robot soru soruyor: /, "");
+    $("caption").className = "caption" + (answering ? " question" : "") +
+      (!s.busy && caption.startsWith("Görev tamamlandı") ? " done" : "") +
+      (!s.busy && /^(GÜVENLİ DURMA|Görev başarısız|Hata)/.test(caption) ? " stop" : "");
+
+    $("alert").classList.toggle("show", Boolean(s.alert));
+    $("alert-text").textContent = s.alert || "";
+
+    $("command").classList.toggle("answer", answering);
+    $("command-label").textContent = answering ? "Cevap" : "Komut";
+    $("command-input").placeholder = answering ? "Robotun sorusuna cevap yazın (ör. Shelf 1)" :
+      "Robota ne yapmasını istiyorsunuz? (ör. Elmayı buzdolabına koy)";
+    $("cancel").hidden = !answering;
+    $("busy").classList.toggle("show", s.busy && !s.closed);
+    renderLog(s.lines || []);
+    renderExamples(s.scene);
+    if (!locked && state && state.busy && document.activeElement !== $("move")) $("command-input").focus();
+    state = s;
+  }
+
+  async function poll() {
+    try {
+      const res = await fetch("/state", {cache: "no-store"});
+      render(await res.json());
+      $("pill-conn").className = "pill live";
+      $("pill-conn").textContent = "bağlı";
+    } catch (e) {
+      $("pill-conn").className = "pill live dead";
+      $("pill-conn").textContent = "bağlantı yok";
+      document.querySelectorAll("button, input").forEach(el => { el.disabled = true; });
+    }
+    setTimeout(poll, 300);
+  }
+
+  $("command").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = $("command-input");
+    const text = input.value.trim();
+    if (!text) return;
+    if (await send(text)) input.value = "";
+  });
+  $("cancel").addEventListener("click", () => send("iptal"));
+  document.querySelectorAll("[data-cmd]").forEach(b => b.addEventListener("click", () => send(b.dataset.cmd)));
+  $("move-btn").addEventListener("click", async () => {
+    const value = $("move").value.trim();
+    if (!value.includes("=")) { flash("Ortam değişikliği NESNE=KONUM biçiminde yazılır (ör. Apple=CounterTop_3)"); return; }
+    if (await send("taşı " + value)) $("move").value = "";
+  });
+  $("quit").addEventListener("click", () => {
+    if (confirm("Demo ve Unity kapatılsın mı?")) send("çık");
+  });
+  poll();
+</script>
+</body>
+</html>
