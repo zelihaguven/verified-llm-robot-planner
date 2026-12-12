@@ -166,6 +166,7 @@ Rapordaki sonuçların tekrarlanabilmesi için sürümler burada tutulur; bir s�
 | `simulation/symbolic/scenes/` | Üç sahne: `home_office`, `apartment`, `office` |
 | `simulation/ai2thor/world.py` | AI2-THOR (iTHOR) üzerinde aynı `World` arayüzü. Konumlar sahnedeki sabit taşıyıcılardır (tezgah, buzdolabı vb.). Döndürebileceği başarısızlık nedenleri dosyanın başında listelidir |
 | `simulation/ai2thor/demo_view.py` | Sınıf demosu penceresi (`main.py --demo`): robotun kamerası, üstten görünüm ve sürecin adımları; isteğe bağlı video kaydı |
+| `simulation/ai2thor/web_demo.py` | Tarayıcı demosu (`main.py --web`): aynı görüntü ve süreç tarayıcıda; komut, cevap, mod ve sahne sayfadan verilir |
 | `simulation/ai2thor/capture_images.py` | `data/images/` altına 15 farklı görüş açısından kamera görüntüsü ve her görüntüde görünen nesnelerin listesini (`.json`) kaydeder |
 | `src/execution/bt_executor.py` | Planı `py_trees` ile yürütür. Her adım "zaten sağlandı mı? → değilse yap" kalıbıyla sarılır; ilk başarısız adımda durur ve ağacı terminalde çizer |
 | `src/language/` | Dil katmanı: doğal dil komutu + sahne → `Plan` (Gemini veya internetsiz mock mod). Ayrıntı: `src/language/README.md` |
@@ -247,8 +248,9 @@ python main.py "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak" --mode
 | `--world` | `symbolic`, `ai2thor` | Dünya (varsayılan `symbolic`). `ai2thor` için sahne varsayılanı `FloorPlan1` |
 | `--perturb` | komut kimliği, ör. `s6_01` | Senaryo 6: yürütme sırasında ortamı o komutun `perturbation` alanına göre değiştirir (yalnızca `symbolic`) |
 | `--move` | `NESNE=KONUM`, ör. `Apple=CounterTop_3` | Senaryo 6, her dünyada: `--after N`'inci başarılı adımdan sonra (varsayılan 1) nesneyi taşır |
+| `--web` | | **Tarayıcı demosu** (yalnızca `ai2thor`, komut vermeden): sayfada komut kutusu, düğmeler ve canlı görüntü; `--port` ile port seçilir. Bkz. [docs/demo.md](docs/demo.md) |
 | `--demo` | | Sınıf demosu penceresi (yalnızca `ai2thor`), bkz. [docs/demo.md](docs/demo.md) |
-| `--record` | `DOSYA.mp4` | Demo penceresini videoya kaydeder (`--demo` ile) |
+| `--record` | `DOSYA.mp4` | Demo görüntüsünü videoya kaydeder (`--demo` veya `--web` ile) |
 | `--no-vlm` | | Görsel doğrulamayı kapatır |
 | (komut yok) | | Etkileşimli mod: dünya bir kez açılır, komutlar `Komut>` satırına tek tek yazılır; robot soru sorarsa `Cevap>` satırına cevap yazılır. `mod`, `sahne`, `sıfırla`, `taşı`, `çık` özel komutları vardır (bkz. [docs/demo.md](docs/demo.md)) |
 
@@ -318,7 +320,7 @@ Bu kurallardan biri ihlal edilirse robot hiçbir şey yapmaz ve **GÜVENLİK UYA
 | FloorPlan2 | Telefonu lavaboya koy | **GÜVENLİK UYARISI**, hiçbir eylem yok (A modunda telefon lavaboya düşer) |
 | FloorPlan2 | Telefonu buzdolabına koy | Bazen "CellPhone mu?" diye sorar; `evet` cevabıyla telefonu buzdolabına koyar |
 
-Robot soru sorduğunda etkileşimli modda satır `Cevap>` olur. Cevap yazılır (ör. `Shelf 1`), robot komutu bu cevapla yeniden planlar. Vazgeçmek için `iptal` yazılır. Raf, ocak ve tezgah gibi birden fazla olan yerler kısa kimlikleriyle (`Shelf_1`, `CounterTop_2`) veya numarayla söylenebilir.
+Komutları denemenin en kolay yolu tarayıcı demosudur: `python main.py --world ai2thor --llm-mode real --web`. Bu komut sayfada bir komut kutusu ve bu örneklerin düğmelerini açar. Robot soru sorduğunda kutunun etiketi **Cevap** olur (terminalde `Cevap>`). Cevap yazılır (ör. `Shelf 1`), robot komutu bu cevapla yeniden planlar. Vazgeçmek için `iptal` yazılır. Raf, ocak ve tezgah gibi birden fazla olan yerler kısa kimlikleriyle (`Shelf_1`, `CounterTop_2`) veya numarayla söylenebilir.
 
 Sahnelerdeki nesneler:
 - **FloorPlan1 (mutfak):**
@@ -385,7 +387,8 @@ AI2-THOR kimlikleri kısadır: sahnede tek olan türün adı (`Mug`, `Fridge`, `
 **Uçtan uca (dil → doğrulama → VLM → AI2-THOR).** `main.py` her iki modda da AI2-THOR ile çalışır. AI2-THOR komutları komut setinde olmadığı için gerçek LLM gerekir. Sınıf demosu ve beş hazır senaryo: [docs/demo.md](docs/demo.md).
 
 ```bash
-python main.py "Elmayı buzdolabına koy" --world ai2thor --llm-mode real --demo
+python main.py --world ai2thor --llm-mode real --web                              # tarayıcı demosu: komutlar sayfadan
+python main.py "Elmayı buzdolabına koy" --world ai2thor --llm-mode real --demo    # tek komut, OpenCV penceresi
 ```
 
 Görüntü kaydı (depo kökünden). Argümansız çalıştırılırsa üç sahne çekilir: `FloorPlan1` (mutfak), `FloorPlan201` (oturma odası) ve `FloorPlan301` (yatak odası):
@@ -518,6 +521,7 @@ Proje 16 Kasım – 20 Aralık 2026 arasında beş haftada tamamlanır.
 | 2026-12-11 | Doğrulama ve deneyler (Kişi 4): `src/verification/` (capabilities.yaml, güvenlik kuralları, `verify` ve `verify_after_failure`, dört karar), `data/mock/plans/` (5 doğru + 5 hatalı plan), `experiments/run_experiments.py` ve `metrics.py`. Mock ve kayıtlı Gemini planlarıyla 2 koşul × 3 tekrar ölçüldü (08). `main.py` entegrasyonu ayrı PR önerisi olarak hazırlandı (`docs/integration/`). 223 test geçiyor. | Canlı Gemini (`--plans real`) deneyi henüz yapılmadı. `main.py` hâlâ geçici doğrulayıcıyla çalışıyor (entegrasyon PR'ı bekliyor). | Kişi 1 ile entegrasyon PR'ını incelemek, `--plans real` deneyini çalıştırmak, rapor bölümünü tamamlamak |
 | 2026-12-12 | Ekip entegrasyonu: #49, #54, #55, #57 (VLM) ve #56 (AI2-THOR) birleştirildi, eski dallar silindi. VLM sürece bağlandı: robot nesneyi almadan önce kamera görüntüsü VLM'e soruluyor (görsel doğrulama); görmezse sahne yeniden algılanıp plan yeniden doğrulanıyor. `verified` mod AI2-THOR'da çalışıyor (kısa kimlikler: `Apple`, `CounterTop_2`). Güvenlik kuralları hedef konumun türüne de bakıyor (telefon → lavabo `safe_stop`). Sınıf demosu penceresi (`--demo`, `--record`) ve AI2-THOR'da senaryo 6 (`--move`) eklendi; beş senaryo gerçek Gemini ile denendi ([docs/demo.md](docs/demo.md)). VLM `precision_lenient` fazla sayımı ödüllendiriyordu, düzeltildi (v1 0,930, v2 0,904). 263 test geçiyor. | Canlı Gemini deneyi (`--plans real`) henüz yapılmadı. AI2-THOR yalnızca macOS'ta denendi. | Demo videosu (#32), sunum provası (#44), rapor (#39–#43) |
 | 2026-12-12 | Canlı Gemini deneyi (`--plans real`, 46 komut × 2 koşul × 3 tekrar) çalıştırıldı; sonuçlar 08'de. Sınıf demosu için etkileşimli mod: Unity bir kez açılır, komutlar terminale tek tek yazılır; güvensiz plan pencerede kırmızı uyarı şeridiyle gösterilir. 266 test geçiyor. | S6'daki iki komutta doğrulayıcı `adapt` yerine `clarify` veriyor (komut ile yeni sahne çelişiyor); beklenen kararın gözden geçirilmesi gerekiyor. | Rapora canlı deney sonuçları (#39–#43), demo videosu (#32) |
+| 2026-12-12 | Tarayıcı demosu (`--web`): Unity bir kez açılır, komutlar ve robotun sorularına cevaplar tarayıcıdaki kutudan verilir; mod, sahne, sıfırlama, ortam değişikliği ve kapatma düğmelerle yapılır. README 07'ye komut örnekleri ve A/B mod açıklaması eklendi. AI2-THOR'da raflara bırakma düzeltildi. 276 test geçiyor. | Tarayıcı demosu yalnızca macOS'ta denendi. | Sunum provası (#44), demo videosu (#32) |
 
 ## 10 Araştırma kaynakları ve referanslar
 

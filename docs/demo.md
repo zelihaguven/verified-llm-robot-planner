@@ -22,9 +22,27 @@ Araştırma sorusunu dört komutla anlatır. LLM `mock` modda çalışır.
 
 ## Bölüm 2: AI2-THOR (görsel, gerçek Gemini)
 
-### Önerilen: etkileşimli oturum
+### Önerilen: tarayıcı demosu
 
-Unity bir kez açılır, komutları sunum yapan kişi terminale tek tek yazar:
+```bash
+python main.py --world ai2thor --llm-mode real --web
+```
+
+Unity açılır (10–20 sn), ardından tarayıcıda `http://127.0.0.1:8765` sayfası kendiliğinden açılır. Sayfanın yerleşimi:
+- **Üstte:** robotun kamerası ve sahnenin üstten görünümü canlı olarak.
+- **Ortada:** büyük harflerle o anki komut ve sonuç.
+- **Altta:** komut kutusu.
+- **Sağda:** sürecin adımları (plan, grounding, doğrulama, VLM, yürütme).
+
+Komut kutuya yazılıp **Çalıştır**'a (veya Enter'a) basılır. Örnek düğmelerine tıklayınca komut kutuya yazılır. Robot soru sorarsa kutunun etiketi **Cevap** olur; cevap yazılır (ör. `Shelf 1`) veya **İptal**'e basılır. Mod (A/B), sahne (FloorPlan1/2), **Baştan yükle** ve **ortam değişikliği** (`Apple=CounterTop_3`) sağdaki düğmelerle yapılır. Güvensiz bir komutta görüntünün altında kırmızı **GÜVENLİK UYARISI** çıkar.
+
+Kapatmak için sayfadaki **Demoyu kapat** düğmesine veya terminalde Ctrl+C'ye basılır; Unity de kapanır. Sayfa yalnızca bu bilgisayardan açılabilir. Port doluysa `--port 8800` gibi başka bir port verilebilir. `--record demo.mp4` eklenirse oturum videoya da kaydedilir.
+
+Önerilen sıra (aşağıdaki tablodaki A–E): Elmayı buzdolabına koy → Baştan yükle → ortam değişikliği `Apple=CounterTop_3` → Elmayı buzdolabına koy → Vazoyu buzdolabına koy → FloorPlan2 → A: Sadece LLM → Telefonu lavaboya koy → Baştan yükle → B: LLM + Doğrulama → Telefonu lavaboya koy.
+
+### Terminalden etkileşimli oturum
+
+Aynı oturum terminalden de yürütülebilir; görüntü bu kez ayrı bir OpenCV penceresinde açılır ve komutlar terminale tek tek yazılır. Pencere seçiliyken Esc veya q tuşu, terminalde ise `çık` yazmak oturumu kapatır:
 
 ```bash
 python main.py --world ai2thor --llm-mode real --demo

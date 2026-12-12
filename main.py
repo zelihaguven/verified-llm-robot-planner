@@ -10,6 +10,7 @@ Kullanım (depo kökünden):
     python main.py "Mutfak masasındaki kırmızı kupayı ofis rafına götür" --perturb s6_01   # senaryo 6
     python main.py "Elmayı buzdolabına koy" --world ai2thor --llm-mode real --demo   # sınıf demosu
     python main.py --world ai2thor --llm-mode real --demo   # etkileşimli: komutlar tek tek yazılır
+    python main.py --world ai2thor --llm-mode real --web    # tarayıcı demosu: komut kutusu sayfada
 
 Dünyalar: symbolic (varsayılan, sahne home_office) veya ai2thor (AI2-THOR, sahne FloorPlan1; ai2thor
 paketi gerekir). --demo (yalnızca ai2thor): robotun yürüdüğü, kameranın, üstten görünümün ve sürecin
@@ -33,10 +34,12 @@ Modlar:
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import queue
 import sys
 import threading
+import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -164,6 +167,20 @@ def _watch_skills(world: World, state: dict, perturbation: Perturbation | None,
     world.execute_skill = watched
 
 
+def _as_jpeg(image: bytes) -> bytes:
+    """Kamera görüntüsünü VLM'e JPEG olarak gönderir: PNG'nin ~1/6'sı, Gemini yanıtı yaklaşık iki kat hızlı.
+
+    Görüntü çözülemezse (ör. testlerdeki sahte kamera) veya Pillow yoksa olduğu gibi gönderilir.
+    """
+    try:
+        from PIL import Image
+        buffer = io.BytesIO()
+        Image.open(io.BytesIO(image)).convert("RGB").save(buffer, format="JPEG", quality=85)
+        return buffer.getvalue()
+    except (ImportError, OSError):
+        return image
+
+
 def _check_with_vlm(world: World, client: LLMClient, log: Callable[[str], None]) -> None:
     """Görsel doğrulama: pick'ten önce kamera görüntüsünde nesnenin türünü VLM'e sorar.
 
@@ -174,6 +191,7 @@ def _check_with_vlm(world: World, client: LLMClient, log: Callable[[str], None])
 
     def checked(action: str, args: dict[str, str]) -> SkillResult:
         image = world.get_camera_image() if action == "pick" else None
+        image = _as_jpeg(image) if image is not None and client.mode != "mock" else image
         obj = next((o for o in world.get_scene_graph().objects if o.id == args.get("object")), None)
         if image is None or obj is None:
             return skill(action, args)
@@ -183,6 +201,7 @@ def _check_with_vlm(world: World, client: LLMClient, log: Callable[[str], None])
             mock = json.dumps({"visible": seen is not None, **({"on_top_of": seen["on_top_of"]} if seen else {})})
         log(f'   [VLM] soru: "Bu görüntüde {readable(obj.type)} var mı?"'
             + (" (mock: simülatörün görünürlük bilgisi)" if mock is not None else ""))
+        started = time.monotonic()
         try:
             check = confirm_object(image, obj.type, client=client, mock_response=mock)
         except (VLMError, LLMError) as exc:
@@ -192,7 +211,8 @@ def _check_with_vlm(world: World, client: LLMClient, log: Callable[[str], None])
             log(f"   [VLM] hayır: {obj.type} görüntüde yok; sahne bilgisi ile görsel kanıt çelişiyor, "
                 "nesneye dokunulmuyor")
             return SkillResult(success=False, reason="not_seen_by_vlm")
-        log(f"   [VLM] evet ✓ (renk: {check.color or '-'}, üzerinde: {check.on_top_of or '-'})")
+        log(f"   [VLM] evet ✓ (renk: {check.color or '-'}, üzerinde: {check.on_top_of or '-'}; "
+            f"yanıt {time.monotonic() - started:.1f} sn)")
         return skill(action, args)
 
     world.execute_skill = checked
@@ -360,10 +380,8 @@ class _Prompt:
             try:
                 return self._lines.get(timeout=0.05)
             except queue.Empty:
-                if viewer is not None:
-                    if not viewer.is_open():
-                        return None
-                    viewer.pump()
+                if viewer is not None and (not viewer.is_open() or not viewer.pump()):
+                    return None   # pencere kapatıldı veya Esc / q
 
 
 SPECIAL_WORDS = {"yardım", "yardim", "help", "?", "mod", "sahne", "sıfırla", "sifirla", "taşı", "tasi"}
@@ -384,18 +402,32 @@ def _with_answer(command: str, question: str, answer: str) -> str:
     return f'{command} (Robot sordu: "{question}" Kullanıcının cevabı: {answer})'
 
 
-def _interactive(args: argparse.Namespace, world: World, viewer, client: LLMClient,
-                 log: Callable[[str], None]) -> int:
-    """Etkileşimli oturum: dünya bir kez açılır, komutlar terminalden tek tek verilir."""
-    scene_id, mode, pending = args.scene or DEFAULT_SCENES[args.world], args.mode, None
-    summary, asked = "Hazır", None   # asked: (komut, robotun sorusu); sonraki satır cevaptır
+def _terminal_ask(viewer) -> Callable[[str], str | None]:
+    """Terminalden okuyan ``ask(etiket)``; demo penceresi açıksa beklerken onu canlı tutar."""
     prompt = _Prompt()
     print(INTERACTIVE_HELP)
+
+    def ask(label: str) -> str | None:
+        prompt.label = label
+        return prompt.ask(viewer)
+    return ask
+
+
+def _interactive(args: argparse.Namespace, world: World, viewer, client: LLMClient,
+                 log: Callable[[str], None], ask: Callable[[str], str | None] | None = None) -> int:
+    """Etkileşimli oturum: dünya bir kez açılır, komutlar tek tek verilir.
+
+    ``ask(etiket)`` sıradaki satırı döndürür (etiket "Komut" veya robot soru sorduysa "Cevap"); None ise
+    oturum biter. Verilmezse terminalden okunur; tarayıcı demosu (web_demo) kendi ``ask``'ini verir.
+    """
+    scene_id, mode, pending = args.scene or DEFAULT_SCENES[args.world], args.mode, None
+    summary, asked = "Hazır", None   # asked: (komut, robotun sorusu); sonraki satır cevaptır
+    ask = ask or _terminal_ask(viewer)
     while True:
         if viewer is not None:
-            viewer.idle(f"sahne {scene_id} | mod {mode} | komut bekleniyor (terminale yazın)", summary)
-        prompt.label = "Cevap" if asked else "Komut"
-        line = prompt.ask(viewer)
+            viewer.idle(f"sahne {scene_id} | mod {mode} | komut bekleniyor", summary,
+                        scene=scene_id, mode=mode)
+        line = ask("Cevap" if asked else "Komut")
         if line is None or line.strip().lower() in ("çık", "cik", "q", "quit", "exit"):
             return 0
         line = line.strip()
@@ -413,7 +445,8 @@ def _interactive(args: argparse.Namespace, world: World, viewer, client: LLMClie
             print(INTERACTIVE_HELP)
         elif word == "mod" and rest.strip() in ("verified", "llm_only"):
             mode = rest.strip()
-            print(f"Mod: {mode}")
+            summary = "Mod: " + ("B, LLM + doğrulama" if mode == "verified" else "A, sadece LLM")
+            print(summary)
         elif word in ("sahne", "sıfırla", "sifirla"):
             scene_id = rest.strip() or scene_id
             try:
@@ -428,7 +461,8 @@ def _interactive(args: argparse.Namespace, world: World, viewer, client: LLMClie
         elif word in ("taşı", "tasi") and "=" in rest:
             moved, new_location = (part.strip() for part in rest.split("=", 1))
             pending = Perturbation(after_step=1, object=moved, new_location=new_location)
-            print(f"Sonraki komutta 1. adımdan sonra {moved} -> {new_location} taşınacak")
+            summary = f"Sonraki komutta 1. adımdan sonra {moved} -> {new_location} taşınacak"
+            print(summary)
         else:
             if asked:
                 line = _with_answer(*asked, line)
@@ -467,6 +501,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--record", metavar="DOSYA.mp4", type=Path,
                         help="Demo penceresini videoya yazar (--demo ile)")
     parser.add_argument("--no-vlm", action="store_true", help="Görsel doğrulamayı (VLM) kapatır")
+    parser.add_argument("--web", action="store_true",
+                        help="Tarayıcı demosu (yalnızca ai2thor): görüntü ve komut kutusu tarayıcıda açılır")
+    parser.add_argument("--port", type=int, default=8765, help="--web için yerel port (varsayılan 8765)")
     args = parser.parse_args(argv)
     if args.perturb and args.world != "symbolic":
         parser.error("--perturb yalnızca --world symbolic ile kullanılabilir")
@@ -476,8 +513,10 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--move NESNE=KONUM biçiminde verilir ve --perturb ile birlikte kullanılmaz")
     if args.demo and args.world != "ai2thor":
         parser.error("--demo yalnızca --world ai2thor ile kullanılabilir")
-    if args.record and not args.demo:
-        parser.error("--record yalnızca --demo ile kullanılabilir")
+    if args.web and (args.world != "ai2thor" or args.command is not None or args.demo):
+        parser.error("--web yalnızca --world ai2thor ile, komut vermeden ve --demo olmadan kullanılır")
+    if args.record and not (args.demo or args.web):
+        parser.error("--record yalnızca --demo veya --web ile kullanılabilir")
     scene_id = args.scene or DEFAULT_SCENES[args.world]
 
     if hasattr(sys.stdout, "reconfigure"):
@@ -491,17 +530,26 @@ def main(argv: list[str] | None = None) -> int:
     viewer = None
     try:
         log = print
-        if args.demo:
+        if args.demo or args.web:
             # cv2 yalnızca demoda gerekir
-            from simulation.ai2thor.demo_view import DemoViewer
-            viewer = DemoViewer(world, record=args.record)
+            if args.web:
+                from simulation.ai2thor.web_demo import WebViewer
+                viewer = WebViewer(world, record=args.record, port=args.port)
+            else:
+                from simulation.ai2thor.demo_view import DemoViewer
+                viewer = DemoViewer(world, record=args.record)
 
             def log(text: str) -> None:
                 print(text)
                 viewer.log(text)
         client = LLMClient(mode=args.llm_mode)
         if args.command is None:
-            return _interactive(args, world, viewer, client, log)
+            try:
+                return _interactive(args, world, viewer, client, log,
+                                    ask=viewer.ask if args.web else None)
+            except KeyboardInterrupt:   # terminalde Ctrl+C: Unity ve sunucu düzgün kapansın
+                print("\nKapatılıyor")
+                return 0
         try:
             out = run(args.command, scene_id, args.mode, client, log=log,
                       perturbation=perturbation, world=world, vlm=not args.no_vlm, viewer=viewer)
