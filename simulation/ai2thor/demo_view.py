@@ -42,6 +42,14 @@ _FONT_PATHS = [
 ]
 _STAGE = re.compile(r"^(\[\d\]|\[GÜVENLİ|=== Deneme)")
 # main._with_answer: soruya verilen cevap komuta eklenir; başlıkta kısa gösterilir
+_ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")   # Behavior Tree çıktısındaki terminal renk kodları
+
+
+def clean(text: str) -> str:
+    """Terminal renk kodlarını siler (pencerede ve sayfada kutucuk olarak görünürler)."""
+    return _ANSI.sub("", text)
+
+
 _ANSWERED = re.compile(r'^Komut: (.*) \(Robot sordu: ".*" Kullanıcının cevabı: (.*)\)$', re.DOTALL)
 
 
@@ -88,7 +96,7 @@ class DemoViewer:
 
     def log(self, text: str) -> None:
         """main.py'nin log satırlarını alt panele yazar; aşama başlıklarında bekler."""
-        for raw in text.splitlines():
+        for raw in clean(text).splitlines():
             line = raw.rstrip()
             if not line.strip():
                 continue

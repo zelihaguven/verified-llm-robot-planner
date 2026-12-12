@@ -391,6 +391,15 @@ python main.py --world ai2thor --llm-mode real --web                            
 python main.py "Elmayı buzdolabına koy" --world ai2thor --llm-mode real --demo    # tek komut, OpenCV penceresi
 ```
 
+**Tarayıcı demosu, "Elmayı çöpe at" komutu baştan sona** (gerçek Gemini, AI2-THOR FloorPlan1):
+
+| | |
+| --- | --- |
+| ![1. Demo hazır: robotun kamerası, üstten görünüm, komut kutusu ve örnek komutlar](docs/images/web_demo_1_hazir.webp) | ![2. Komut verildi: "Elmayı çöpe at"; sağda plan ve grounding akıyor](docs/images/web_demo_2_komut.webp) |
+| **1. Hazır.** Sol: robotun kamerası (VLM bu görüntüye bakar). Sağ: üstten görünüm. Altta komut kutusu ve örnek komutlar, sağda mod ve sahne düğmeleri. | **2. Komut verildi.** "Elmayı çöpe at" başlıkta görünür; sağdaki süreç panelinde plan, grounding ve doğrulama kararı (`execute`) akar. |
+| ![3. Yürütme: robot çöp kutusuna yürüdü ve elmayı bıraktı](docs/images/web_demo_3_yurutme.webp) | ![4. Görev tamamlandı: elma çöp kutusunda](docs/images/web_demo_4_tamamlandi.webp) |
+| **3. Yürütme.** VLM elmayı kamerada gördükten sonra robot elmayı alır, çöp kutusuna götürüp bırakır (`place: başarılı`). Üstten görünümde mavi iz robotun yolu, kırmızı halka hedef (`GarbageCan`). | **4. Görev tamamlandı.** Elma çöp kutusunda; süreç panelinde Behavior Tree adımları ve son durum (`Apple: CounterTop_2 -> GarbageCan`). |
+
 Görüntü kaydı (depo kökünden). Argümansız çalıştırılırsa üç sahne çekilir: `FloorPlan1` (mutfak), `FloorPlan201` (oturma odası) ve `FloorPlan301` (yatak odası):
 
 ```bash
