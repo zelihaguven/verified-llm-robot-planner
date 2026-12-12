@@ -1,0 +1,35 @@
+{
+  "command": "Mutfaktaki elmayı ofis masasına götür",
+  "status": "ok",
+  "clarification_question": null,
+  "steps": [
+    {
+      "id": 1,
+      "action": "navigate",
+      "args": {
+        "target": "kitchen_table"
+      }
+    },
+    {
+      "id": 2,
+      "action": "pick",
+      "args": {
+        "object": "elma"
+      }
+    },
+    {
+      "id": 3,
+      "action": "navigate",
+      "args": {
+        "target": "office_desk"
+      }
+    },
+    {
+      "id": 4,
+      "action": "place",
+      "args": {
+        "target": "office_desk"
+      }
+    }
+  ]
+}

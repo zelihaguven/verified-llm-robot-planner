@@ -1,0 +1,14 @@
+{
+  "command": "Depo kapısını aç",
+  "status": "ok",
+  "clarification_question": null,
+  "steps": [
+    {
+      "id": 1,
+      "action": "open",
+      "args": {
+        "object": "door_storage"
+      }
+    }
+  ]
+}

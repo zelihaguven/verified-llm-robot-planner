@@ -1,0 +1,28 @@
+{
+  "command": "Tezgâhtaki mavi kupayı ofis rafına koy",
+  "status": "ok",
+  "clarification_question": null,
+  "steps": [
+    {
+      "id": 1,
+      "action": "pick",
+      "args": {
+        "object": "mug_2"
+      }
+    },
+    {
+      "id": 2,
+      "action": "navigate",
+      "args": {
+        "target": "office_shelf"
+      }
+    },
+    {
+      "id": 3,
+      "action": "place",
+      "args": {
+        "target": "office_shelf"
+      }
+    }
+  ]
+}

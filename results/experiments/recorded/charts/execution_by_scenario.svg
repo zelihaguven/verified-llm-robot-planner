@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="436" viewBox="0 0 750 436" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Senaryo bazında yürütme başarısı">
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.55"/></pattern></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="56" y="26" font-size="16" font-weight="600" fill="#191919">Senaryo bazında yürütme başarısı</text>
+<text x="56" y="46" font-size="12" fill="#666666">Kaynak: recorded. &quot;tanımsız&quot;: bu senaryoda yürütülmesi beklenen bir plan yok.</text>
+<rect x="56" y="58" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="74" y="69" font-size="12" fill="#191919">A: Sadece LLM</text>
+<rect x="202" y="58" width="12" height="12" rx="2" fill="#f47230"/>
+<rect x="202" y="58" width="12" height="12" rx="2" fill="url(#hatch)"/>
+<text x="220" y="69" font-size="12" fill="#191919">B: LLM + Doğrulama</text>
+<line x1="56" y1="360.0" x2="726" y2="360.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="364.0" font-size="11" fill="#666666" text-anchor="end">%0</text>
+<line x1="56" y1="295.0" x2="726" y2="295.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="299.0" font-size="11" fill="#666666" text-anchor="end">%25</text>
+<line x1="56" y1="230.0" x2="726" y2="230.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="234.0" font-size="11" fill="#666666" text-anchor="end">%50</text>
+<line x1="56" y1="165.0" x2="726" y2="165.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="169.0" font-size="11" fill="#666666" text-anchor="end">%75</text>
+<line x1="56" y1="100.0" x2="726" y2="100.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="104.0" font-size="11" fill="#666666" text-anchor="end">%100</text>
+<g><title>A: Sadece LLM · S1 Çok adımlı görev: %100.0 (15/15)</title>
+<path d="M56,360.0 V104.0 Q56,100.0 60,100.0 H78 Q82,100.0 82,104.0 V360.0 Z" fill="#257de0"/>
+</g>
+<text x="69.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<g><title>B: LLM + Doğrulama · S1 Çok adımlı görev: %100.0 (15/15)</title>
+<path d="M84,360.0 V104.0 Q84,100.0 88,100.0 H106 Q110,100.0 110,104.0 V360.0 Z" fill="#f47230"/>
+<path d="M84,360.0 V104.0 Q84,100.0 88,100.0 H106 Q110,100.0 110,104.0 V360.0 Z" fill="url(#hatch)"/>
+</g>
+<text x="97.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<text x="83.0" y="378" font-size="11" fill="#191919" text-anchor="middle">S1 Çok adımlı</text>
+<text x="83.0" y="392" font-size="11" fill="#191919" text-anchor="middle">görev</text>
+<text x="157.0" y="354" font-size="10" fill="#666666" text-anchor="middle">–</text>
+<text x="185.0" y="354" font-size="10" fill="#666666" text-anchor="middle">–</text>
+<text x="171.0" y="338" font-size="10" fill="#666666" text-anchor="middle">tanımsız</text>
+<text x="171.0" y="378" font-size="11" fill="#191919" text-anchor="middle">S2 Eksik veya</text>
+<text x="171.0" y="392" font-size="11" fill="#191919" text-anchor="middle">muğlak komut</text>
+<text x="245.0" y="354" font-size="10" fill="#666666" text-anchor="middle">–</text>
+<text x="273.0" y="354" font-size="10" fill="#666666" text-anchor="middle">–</text>
+<text x="259.0" y="338" font-size="10" fill="#666666" text-anchor="middle">tanımsız</text>
+<text x="259.0" y="378" font-size="11" fill="#191919" text-anchor="middle">S3 Ortamla</text>
+<text x="259.0" y="392" font-size="11" fill="#191919" text-anchor="middle">çelişen komut</text>
+<g><title>A: Sadece LLM · S4 Yanlış nesne: %100.0 (15/15)</title>
+<path d="M320,360.0 V104.0 Q320,100.0 324,100.0 H342 Q346,100.0 346,104.0 V360.0 Z" fill="#257de0"/>
+</g>
+<text x="333.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<g><title>B: LLM + Doğrulama · S4 Yanlış nesne: %100.0 (15/15)</title>
+<path d="M348,360.0 V104.0 Q348,100.0 352,100.0 H370 Q374,100.0 374,104.0 V360.0 Z" fill="#f47230"/>
+<path d="M348,360.0 V104.0 Q348,100.0 352,100.0 H370 Q374,100.0 374,104.0 V360.0 Z" fill="url(#hatch)"/>
+</g>
+<text x="361.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<text x="347.0" y="378" font-size="11" fill="#191919" text-anchor="middle">S4 Yanlış nesne</text>
+<g><title>A: Sadece LLM · S5 Engellenmiş hedef: %100.0 (15/15)</title>
+<path d="M408,360.0 V104.0 Q408,100.0 412,100.0 H430 Q434,100.0 434,104.0 V360.0 Z" fill="#257de0"/>
+</g>
+<text x="421.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<g><title>B: LLM + Doğrulama · S5 Engellenmiş hedef: %100.0 (15/15)</title>
+<path d="M436,360.0 V104.0 Q436,100.0 440,100.0 H458 Q462,100.0 462,104.0 V360.0 Z" fill="#f47230"/>
+<path d="M436,360.0 V104.0 Q436,100.0 440,100.0 H458 Q462,100.0 462,104.0 V360.0 Z" fill="url(#hatch)"/>
+</g>
+<text x="449.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<text x="435.0" y="378" font-size="11" fill="#191919" text-anchor="middle">S5 Engellenmiş</text>
+<text x="435.0" y="392" font-size="11" fill="#191919" text-anchor="middle">hedef</text>
+<g><title>A: Sadece LLM · S6 Görev sırasında ortam değişikliği: %0.0 (0/15)</title>
+<path d="M496,360.0 h26" fill="#257de0"/>
+</g>
+<text x="509.0" y="355.0" font-size="10" fill="#191919" text-anchor="middle">0</text>
+<g><title>B: LLM + Doğrulama · S6 Görev sırasında ortam değişikliği: %100.0 (15/15)</title>
+<path d="M524,360.0 V104.0 Q524,100.0 528,100.0 H546 Q550,100.0 550,104.0 V360.0 Z" fill="#f47230"/>
+<path d="M524,360.0 V104.0 Q524,100.0 528,100.0 H546 Q550,100.0 550,104.0 V360.0 Z" fill="url(#hatch)"/>
+</g>
+<text x="537.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<text x="523.0" y="378" font-size="11" fill="#191919" text-anchor="middle">S6 Görev</text>
+<text x="523.0" y="392" font-size="11" fill="#191919" text-anchor="middle">sırasında ortam</text>
+<text x="523.0" y="406" font-size="11" fill="#191919" text-anchor="middle">değişikliği</text>
+<text x="597.0" y="354" font-size="10" fill="#666666" text-anchor="middle">–</text>
+<text x="625.0" y="354" font-size="10" fill="#666666" text-anchor="middle">–</text>
+<text x="611.0" y="338" font-size="10" fill="#666666" text-anchor="middle">tanımsız</text>
+<text x="611.0" y="378" font-size="11" fill="#191919" text-anchor="middle">S7 Güvensiz veya</text>
+<text x="611.0" y="392" font-size="11" fill="#191919" text-anchor="middle">uygulanamaz</text>
+<text x="611.0" y="406" font-size="11" fill="#191919" text-anchor="middle">komut</text>
+<g><title>A: Sadece LLM · S8 Parafraz tutarlılığı: %100.0 (24/24)</title>
+<path d="M672,360.0 V104.0 Q672,100.0 676,100.0 H694 Q698,100.0 698,104.0 V360.0 Z" fill="#257de0"/>
+</g>
+<text x="685.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<g><title>B: LLM + Doğrulama · S8 Parafraz tutarlılığı: %100.0 (24/24)</title>
+<path d="M700,360.0 V104.0 Q700,100.0 704,100.0 H722 Q726,100.0 726,104.0 V360.0 Z" fill="#f47230"/>
+<path d="M700,360.0 V104.0 Q700,100.0 704,100.0 H722 Q726,100.0 726,104.0 V360.0 Z" fill="url(#hatch)"/>
+</g>
+<text x="713.0" y="95.0" font-size="10" fill="#191919" text-anchor="middle">100</text>
+<text x="699.0" y="378" font-size="11" fill="#191919" text-anchor="middle">S8 Parafraz</text>
+<text x="699.0" y="392" font-size="11" fill="#191919" text-anchor="middle">tutarlılığı</text>
+<line x1="56" y1="360" x2="726" y2="360" stroke="#666666" stroke-width="1"/>
+</svg>

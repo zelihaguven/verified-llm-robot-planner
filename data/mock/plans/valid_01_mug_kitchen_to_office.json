@@ -1,0 +1,35 @@
+{
+  "command": "Mutfaktaki kırmızı kupayı al, ofisteki masaya bırak",
+  "status": "ok",
+  "clarification_question": null,
+  "steps": [
+    {
+      "id": 1,
+      "action": "navigate",
+      "args": {
+        "target": "mutfak masası"
+      }
+    },
+    {
+      "id": 2,
+      "action": "pick",
+      "args": {
+        "object": "kırmızı kupa"
+      }
+    },
+    {
+      "id": 3,
+      "action": "navigate",
+      "args": {
+        "target": "ofis masası"
+      }
+    },
+    {
+      "id": 4,
+      "action": "place",
+      "args": {
+        "target": "ofis masası"
+      }
+    }
+  ]
+}
