@@ -1,0 +1,46 @@
+image,ground_truth,predicted,true_positive,precision,recall,missed,extra_in_scene,extra_not_in_scene
+FloorPlan1_view_01.png,47,23,23,1.0,0.489,book x1; cabinet x7; countertop x1; drawer x5; mug x1; papertowelroll x1; pot x1; shelf x2; shelvingunit x1; spatula x1; stoveburner x3,,
+FloorPlan1_view_02.png,8,5,3,0.6,0.375,book x1; creditcard x1; floor x1; shelf x1; vase x1,cabinet x1; stool x1,
+FloorPlan1_view_03.png,34,16,13,0.812,0.382,book x1; bottle x1; bowl x1; cabinet x3; countertop x1; drawer x5; faucet x1; floor x1; kettle x1; pot x1; shelf x3; statue x1; window x1,lightswitch x1; stoveburner x1,newspaper x1
+FloorPlan1_view_04.png,17,10,10,1.0,0.588,butterknife x1; drawer x3; floor x1; garbagecan x1; window x1,,
+FloorPlan1_view_05.png,16,6,6,1.0,0.375,cabinet x1; drawer x4; floor x1; mug x1; papertowelroll x1; sink x1; window x1,,
+FloorPlan1_view_06.png,15,7,6,0.857,0.4,cabinet x2; countertop x1; houseplant x1; pot x1; spatula x1; stoveburner x3,shelf x1,
+FloorPlan1_view_07.png,6,4,3,0.75,0.5,shelf x2; statue x1,cabinet x1,
+FloorPlan1_view_08.png,39,16,15,0.938,0.385,bottle x1; butterknife x1; cabinet x7; countertop x2; drawer x3; faucet x1; floor x1; kettle x1; pan x1; pot x1; shelf x1; sinkbasin x1; soapbottle x1; stoveburner x1; vase x1,,floorlamp x1
+FloorPlan1_view_09.png,26,19,18,0.947,0.692,apple x1; bread x1; cabinet x1; countertop x1; floor x1; lettuce x1; pot x1; stoveknob x1,tomato x1,
+FloorPlan1_view_10.png,17,11,11,1.0,0.647,book x1; butterknife x1; countertop x1; drawer x2; floor x1,,
+FloorPlan1_view_11.png,43,13,13,1.0,0.302,book x1; bottle x1; bowl x1; cabinet x7; countertop x1; drawer x6; floor x1; houseplant x1; kettle x1; lettuce x1; mug x1; papertowelroll x1; shelf x3; sink x1; statue x1; vase x1; window x1,,
+FloorPlan1_view_12.png,36,9,9,1.0,0.25,bottle x1; cabinet x6; countertop x2; drawer x5; floor x1; kettle x1; pan x1; pot x1; potato x1; shelf x3; statue x1; stool x1; stoveburner x3,,
+FloorPlan1_view_13.png,26,13,13,1.0,0.5,apple x1; bottle x1; cabinet x2; countertop x1; drawer x4; shelf x3; statue x1,,
+FloorPlan1_view_14.png,4,4,4,1.0,1.0,,,
+FloorPlan1_view_15.png,4,3,3,1.0,0.75,floor x1,,
+FloorPlan201_view_01.png,31,22,18,0.818,0.581,desklamp x1; drawer x2; floor x1; pen x1; pencil x1; remotecontrol x1; sidetable x2; vase x1; watch x1; window x2,chair x1; curtains x1,desk x1; stool x1
+FloorPlan201_view_02.png,15,8,8,1.0,0.533,box x1; chair x1; floor x1; garbagecan x1; shelf x3,,
+FloorPlan201_view_03.png,6,3,3,1.0,0.5,floor x1; shelf x1; television x1,,
+FloorPlan201_view_04.png,22,14,12,0.857,0.545,chair x2; drawer x1; floor x1; lightswitch x1; newspaper x1; remotecontrol x1; sidetable x2; watch x1,,countertop x1; stool x1
+FloorPlan201_view_05.png,9,4,4,1.0,0.444,drawer x1; floor x1; keychain x1; window x2,,
+FloorPlan201_view_06.png,20,14,12,0.857,0.6,chair x2; drawer x2; houseplant x1; laptop x1; sidetable x1; window x1,diningtable x1,blinds x1
+FloorPlan201_view_07.png,13,11,10,0.909,0.769,drawer x1; floor x1; sidetable x1,,desk x1
+FloorPlan201_view_08.png,6,4,4,1.0,0.667,armchair x1; floor x1,,
+FloorPlan201_view_09.png,10,7,6,0.857,0.6,armchair x1; coffeetable x1; floor x1; shelf x1,sofa x1,
+FloorPlan201_view_10.png,16,9,8,0.889,0.5,bowl x1; floor x1; pillow x1; shelf x3; tissuebox x1; window x1,curtains x1,
+FloorPlan201_view_11.png,19,13,12,0.923,0.632,box x1; keychain x1; shelf x3; vase x1; window x1,curtains x1,
+FloorPlan201_view_12.png,17,14,10,0.714,0.588,chair x3; drawer x1; floor x1; remotecontrol x1; sidetable x1,armchair x2; curtains x1,desk x1
+FloorPlan201_view_13.png,6,5,3,0.6,0.5,desklamp x1; floor x1; sidetable x1,curtains x1; floorlamp x1,
+FloorPlan201_view_14.png,4,3,3,1.0,0.75,window x1,,
+FloorPlan201_view_15.png,4,2,2,1.0,0.5,chair x1; lightswitch x1,,
+FloorPlan301_view_01.png,40,14,11,0.786,0.275,basketball x1; bed x1; blinds x1; dogbed x1; drawer x17; floor x1; laptop x1; shelf x6,baseballbat x1; boots x1,beanbag x1
+FloorPlan301_view_02.png,6,4,4,1.0,0.667,floor x1; mirror x1,,
+FloorPlan301_view_03.png,15,8,8,1.0,0.533,cellphone x1; drawer x3; floor x1; lightswitch x1; mirror x1,,
+FloorPlan301_view_04.png,5,2,0,0.0,0.0,baseballbat x1; box x1; floor x1; garbagecan x1; lightswitch x1,,sidetable x2
+FloorPlan301_view_05.png,23,11,11,1.0,0.478,basketball x1; cellphone x1; dogbed x1; drawer x8; floor x1,,
+FloorPlan301_view_06.png,26,9,9,1.0,0.346,creditcard x1; drawer x7; floor x1; keychain x1; pen x1; shelf x6,,
+FloorPlan301_view_07.png,4,2,2,1.0,0.5,mirror x1; pillow x1,,
+FloorPlan301_view_08.png,12,4,0,0.0,0.0,bowl x1; desk x1; keychain x1; mug x1; shelf x6; tissuebox x1; watch x1,box x1; statue x1,countertop x1; shelvingunit x1
+FloorPlan301_view_09.png,18,9,8,0.889,0.444,drawer x8; floor x1; window x1,boots x1,
+FloorPlan301_view_10.png,10,5,4,0.8,0.4,desklamp x1; dogbed x1; drawer x3; floor x1,boots x1,
+FloorPlan301_view_11.png,12,5,5,1.0,0.417,baseballbat x1; drawer x3; floor x1; shelf x2,,
+FloorPlan301_view_12.png,7,5,5,1.0,0.714,floor x1; mirror x1,,
+FloorPlan301_view_13.png,22,12,11,0.917,0.5,book x1; cellphone x1; drawer x8; floor x1,boots x1,
+FloorPlan301_view_14.png,34,14,12,0.857,0.353,bed x1; drawer x13; garbagecan x1; shelf x6; tissuebox x1,boots x1,houseplant x1
+FloorPlan301_view_15.png,4,2,2,1.0,0.5,floor x1; mirror x1,,

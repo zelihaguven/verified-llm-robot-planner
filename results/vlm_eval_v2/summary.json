@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-10",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "v2",
+  "images": 45,
+  "ground_truth_objects": 774,
+  "predicted_objects": 573,
+  "true_positive": 499,
+  "precision": 0.871,
+  "precision_lenient": 0.96,
+  "extra_in_scene": 51,
+  "extra_not_in_scene": 23,
+  "recall": 0.645,
+  "recall_small_objects": 0.54,
+  "small_object_threshold_pixels": 1000,
+  "surface_accuracy": 0.857,
+  "most_missed": [
+    [
+      "drawer",
+      61
+    ],
+    [
+      "shelf",
+      52
+    ],
+    [
+      "cabinet",
+      12
+    ],
+    [
+      "countertop",
+      8
+    ],
+    [
+      "stoveburner",
+      7
+    ],
+    [
+      "vase",
+      7
+    ],
+    [
+      "chair",
+      7
+    ],
+    [
+      "pot",
+      6
+    ],
+    [
+      "book",
+      5
+    ],
+    [
+      "statue",
+      5
+    ]
+  ],
+  "most_extra": [
+    [
+      "cabinet",
+      17
+    ],
+    [
+      "curtains",
+      10
+    ],
+    [
+      "boots",
+      4
+    ],
+    [
+      "floorlamp",
+      3
+    ],
+    [
+      "stoveburner",
+      3
+    ],
+    [
+      "desk",
+      3
+    ],
+    [
+      "armchair",
+      3
+    ],
+    [
+      "shelvingunit",
+      3
+    ],
+    [
+      "lightswitch",
+      2
+    ],
+    [
+      "shelf",
+      2
+    ]
+  ],
+  "most_extra_not_in_scene": [
+    [
+      "floorlamp",
+      3
+    ],
+    [
+      "desk",
+      3
+    ],
+    [
+      "cabinet",
+      3
+    ],
+    [
+      "shelvingunit",
+      3
+    ],
+    [
+      "newspaper",
+      2
+    ],
+    [
+      "door",
+      2
+    ],
+    [
+      "sidetable",
+      2
+    ],
+    [
+      "plate",
+      1
+    ],
+    [
+      "countertop",
+      1
+    ],
+    [
+      "armchair",
+      1
+    ]
+  ]
+}

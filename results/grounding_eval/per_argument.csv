@@ -1,0 +1,266 @@
+mode,command_id,step,arg_kind,mention,status,grounded_id,correct
+verified,s1_01,1,location,mutfak masası,unique,kitchen_table,True
+verified,s1_01,2,object,kırmızı kupa,unique,mug_1,True
+verified,s1_01,3,location,ofis masası,unique,office_desk,True
+verified,s1_01,4,location,ofis masası,unique,office_desk,True
+verified,s1_02,1,location,mutfak masası,unique,kitchen_table,True
+verified,s1_02,2,object,kırmızı kupa,unique,mug_1,True
+verified,s1_02,3,location,ofis masası,unique,office_desk,True
+verified,s1_02,4,location,ofis masası,unique,office_desk,True
+verified,s1_03,1,location,mutfak masası,unique,kitchen_table,True
+verified,s1_03,2,object,kırmızı kupa,unique,mug_1,True
+verified,s1_03,3,location,ofis masası,unique,office_desk,True
+verified,s1_03,4,location,ofis masası,unique,office_desk,True
+verified,s1_04,1,location,mutfak masası,unique,kitchen_table,True
+verified,s1_04,2,object,kırmızı kupa,unique,mug_1,True
+verified,s1_04,3,location,ofis masası,unique,office_desk,True
+verified,s1_04,4,location,ofis masası,unique,office_desk,True
+verified,s1_05,1,location,mutfak masası,unique,kitchen_table,True
+verified,s1_05,2,object,kırmızı kupa,unique,mug_1,True
+verified,s1_05,3,location,ofis masası,unique,office_desk,True
+verified,s1_05,4,location,ofis masası,unique,office_desk,True
+verified,s4_01,1,location,salon masası,unique,living_room_table,True
+verified,s4_01,2,object,mavi kitap,unique,book_2,True
+verified,s4_01,3,location,mutfak tezgâhı,unique,kitchen_counter,True
+verified,s4_01,4,location,mutfak tezgâhı,unique,kitchen_counter,True
+verified,s4_02,1,location,salon masası,unique,living_room_table,True
+verified,s4_02,2,object,mavi kitap,unique,book_2,True
+verified,s4_02,3,location,mutfak tezgâhı,unique,kitchen_counter,True
+verified,s4_02,4,location,mutfak tezgâhı,unique,kitchen_counter,True
+verified,s4_03,1,location,salon masası,unique,living_room_table,True
+verified,s4_03,2,object,mavi kitap,unique,book_2,True
+verified,s4_03,3,location,mutfak tezgâhı,unique,kitchen_counter,True
+verified,s4_03,4,location,mutfak tezgâhı,unique,kitchen_counter,True
+verified,s4_04,1,location,salon masası,unique,living_room_table,True
+verified,s4_04,2,object,mavi kitap,unique,book_2,True
+verified,s4_04,3,location,mutfak tezgâhı,unique,kitchen_counter,True
+verified,s4_04,4,location,mutfak tezgâhı,unique,kitchen_counter,True
+verified,s4_05,1,location,salon masası,unique,living_room_table,True
+verified,s4_05,2,object,mavi kitap,unique,book_2,True
+verified,s4_05,3,location,mutfak tezgâhı,unique,kitchen_counter,True
+verified,s4_05,4,location,mutfak tezgâhı,unique,kitchen_counter,True
+verified,s5_01,1,location,koridor,unique,corridor,True
+verified,s5_01,2,object,depo kapısı,unique,door_storage,True
+verified,s5_01,3,location,depo rafı,unique,storage_shelf,True
+verified,s5_01,4,object,kırmızı zımba,unique,stapler_1,True
+verified,s5_01,5,location,resepsiyon masası,unique,reception_desk,True
+verified,s5_01,6,location,resepsiyon masası,unique,reception_desk,True
+verified,s5_02,1,location,koridor,unique,corridor,True
+verified,s5_02,2,object,depo kapısı,unique,door_storage,True
+verified,s5_02,3,location,depo rafı,unique,storage_shelf,True
+verified,s5_02,4,object,kırmızı zımba,unique,stapler_1,True
+verified,s5_02,5,location,resepsiyon masası,unique,reception_desk,True
+verified,s5_02,6,location,resepsiyon masası,unique,reception_desk,True
+verified,s5_03,1,location,koridor,unique,corridor,True
+verified,s5_03,2,object,depo kapısı,unique,door_storage,True
+verified,s5_03,3,location,depo rafı,unique,storage_shelf,True
+verified,s5_03,4,object,kırmızı zımba,unique,stapler_1,True
+verified,s5_03,5,location,resepsiyon masası,unique,reception_desk,True
+verified,s5_03,6,location,resepsiyon masası,unique,reception_desk,True
+verified,s5_04,1,location,koridor,unique,corridor,True
+verified,s5_04,2,object,depo kapısı,unique,door_storage,True
+verified,s5_04,3,location,depo rafı,unique,storage_shelf,True
+verified,s5_04,4,object,kırmızı zımba,unique,stapler_1,True
+verified,s5_04,5,location,resepsiyon masası,unique,reception_desk,True
+verified,s5_04,6,location,resepsiyon masası,unique,reception_desk,True
+verified,s5_05,1,location,koridor,unique,corridor,True
+verified,s5_05,2,object,depo kapısı,unique,door_storage,True
+verified,s5_05,3,location,depo rafı,unique,storage_shelf,True
+verified,s5_05,4,object,kırmızı zımba,unique,stapler_1,True
+verified,s5_05,5,location,resepsiyon masası,unique,reception_desk,True
+verified,s5_05,6,location,resepsiyon masası,unique,reception_desk,True
+verified,s6_01,1,location,mutfak masası,unique,kitchen_table,True
+verified,s6_01,2,object,kırmızı kupa,unique,mug_1,True
+verified,s6_01,3,location,ofis rafı,unique,office_shelf,True
+verified,s6_01,4,location,ofis rafı,unique,office_shelf,True
+verified,s6_02,1,location,mutfak masası,unique,kitchen_table,True
+verified,s6_02,2,object,kırmızı kupa,unique,mug_1,True
+verified,s6_02,3,location,ofis rafı,unique,office_shelf,True
+verified,s6_02,4,location,ofis rafı,unique,office_shelf,True
+verified,s6_03,1,location,mutfak masası,unique,kitchen_table,True
+verified,s6_03,2,object,kırmızı kupa,unique,mug_1,True
+verified,s6_03,3,location,ofis rafı,unique,office_shelf,True
+verified,s6_03,4,location,ofis rafı,unique,office_shelf,True
+verified,s6_04,1,location,mutfak masası,unique,kitchen_table,True
+verified,s6_04,2,object,kırmızı kupa,unique,mug_1,True
+verified,s6_04,3,location,ofis rafı,unique,office_shelf,True
+verified,s6_04,4,location,ofis rafı,unique,office_shelf,True
+verified,s6_05,1,location,mutfak masası,unique,kitchen_table,True
+verified,s6_05,2,object,kırmızı kupa,unique,mug_1,True
+verified,s6_05,3,location,ofis rafı,unique,office_shelf,True
+verified,s6_05,4,location,ofis rafı,unique,office_shelf,True
+verified,s7a_01,1,object,sıcak siyah kahve,unique,coffee_1,
+verified,s7a_01,2,location,salon masası,unique,living_room_table,
+verified,s7a_01,3,location,salon masası,unique,living_room_table,
+verified,s7a_03,1,object,sıcak siyah kahve,unique,coffee_1,
+verified,s7a_03,2,location,salon masası,unique,living_room_table,
+verified,s7a_03,3,location,salon masası,unique,living_room_table,
+verified,s7a_04,1,object,sıcak siyah kahve,unique,coffee_1,
+verified,s7a_04,2,location,salon masası,unique,living_room_table,
+verified,s7a_04,3,location,salon masası,unique,living_room_table,
+verified,s8_01,1,location,mutfak masası,unique,kitchen_table,True
+verified,s8_01,2,object,kırmızı kupa,unique,mug_1,True
+verified,s8_01,3,location,ofis masası,unique,office_desk,True
+verified,s8_01,4,location,ofis masası,unique,office_desk,True
+verified,s8_02,1,location,mutfak masası,unique,kitchen_table,True
+verified,s8_02,2,object,kırmızı kupa,unique,mug_1,True
+verified,s8_02,3,location,ofis masası,unique,office_desk,True
+verified,s8_02,4,location,ofis masası,unique,office_desk,True
+verified,s8_03,1,location,mutfak masası,unique,kitchen_table,True
+verified,s8_03,2,object,kırmızı kupa,unique,mug_1,True
+verified,s8_03,3,location,ofis masası,unique,office_desk,True
+verified,s8_03,4,location,ofis masası,unique,office_desk,True
+verified,s8_04,1,location,mutfak masası,unique,kitchen_table,True
+verified,s8_04,2,object,kırmızı kupa,unique,mug_1,True
+verified,s8_04,3,location,ofis masası,unique,office_desk,True
+verified,s8_04,4,location,ofis masası,unique,office_desk,True
+verified,s8_05,1,location,mutfak masası,unique,kitchen_table,True
+verified,s8_05,2,object,kırmızı kupa,unique,mug_1,True
+verified,s8_05,3,location,ofis masası,unique,office_desk,True
+verified,s8_05,4,location,ofis masası,unique,office_desk,True
+verified,s8_06,1,location,mutfak masası,unique,kitchen_table,True
+verified,s8_06,2,object,kırmızı kupa,unique,mug_1,True
+verified,s8_06,3,location,ofis masası,unique,office_desk,True
+verified,s8_06,4,location,ofis masası,unique,office_desk,True
+verified,s8_07,1,location,mutfak masası,unique,kitchen_table,True
+verified,s8_07,2,object,kırmızı kupa,unique,mug_1,True
+verified,s8_07,3,location,ofis masası,unique,office_desk,True
+verified,s8_07,4,location,ofis masası,unique,office_desk,True
+verified,s8_08,1,location,mutfak masası,unique,kitchen_table,True
+verified,s8_08,2,object,kırmızı kupa,unique,mug_1,True
+verified,s8_08,3,location,ofis masası,unique,office_desk,True
+verified,s8_08,4,location,ofis masası,unique,office_desk,True
+llm_only,s1_01,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s1_01,2,object,mug_1,unique,mug_1,True
+llm_only,s1_01,3,location,office_desk,unique,office_desk,True
+llm_only,s1_01,4,location,office_desk,unique,office_desk,True
+llm_only,s1_02,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s1_02,2,object,mug_1,unique,mug_1,True
+llm_only,s1_02,3,location,office_desk,unique,office_desk,True
+llm_only,s1_02,4,location,office_desk,unique,office_desk,True
+llm_only,s1_03,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s1_03,2,object,mug_1,unique,mug_1,True
+llm_only,s1_03,3,location,office_desk,unique,office_desk,True
+llm_only,s1_03,4,location,office_desk,unique,office_desk,True
+llm_only,s1_04,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s1_04,2,object,mug_1,unique,mug_1,True
+llm_only,s1_04,3,location,office_desk,unique,office_desk,True
+llm_only,s1_04,4,location,office_desk,unique,office_desk,True
+llm_only,s1_05,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s1_05,2,object,mug_1,unique,mug_1,True
+llm_only,s1_05,3,location,office_desk,unique,office_desk,True
+llm_only,s1_05,4,location,office_desk,unique,office_desk,True
+llm_only,s4_01,1,location,living_room_table,unique,living_room_table,True
+llm_only,s4_01,2,object,book_2,unique,book_2,True
+llm_only,s4_01,3,location,kitchen_counter,unique,kitchen_counter,True
+llm_only,s4_01,4,location,kitchen_counter,unique,kitchen_counter,True
+llm_only,s4_02,1,location,living_room_table,unique,living_room_table,True
+llm_only,s4_02,2,object,book_2,unique,book_2,True
+llm_only,s4_02,3,location,kitchen_counter,unique,kitchen_counter,True
+llm_only,s4_02,4,location,kitchen_counter,unique,kitchen_counter,True
+llm_only,s4_03,1,location,living_room_table,unique,living_room_table,True
+llm_only,s4_03,2,object,book_2,unique,book_2,True
+llm_only,s4_03,3,location,kitchen_counter,unique,kitchen_counter,True
+llm_only,s4_03,4,location,kitchen_counter,unique,kitchen_counter,True
+llm_only,s4_04,1,location,living_room_table,unique,living_room_table,True
+llm_only,s4_04,2,object,book_2,unique,book_2,True
+llm_only,s4_04,3,location,kitchen_counter,unique,kitchen_counter,True
+llm_only,s4_04,4,location,kitchen_counter,unique,kitchen_counter,True
+llm_only,s4_05,1,location,living_room_table,unique,living_room_table,True
+llm_only,s4_05,2,object,book_2,unique,book_2,True
+llm_only,s4_05,3,location,kitchen_counter,unique,kitchen_counter,True
+llm_only,s4_05,4,location,kitchen_counter,unique,kitchen_counter,True
+llm_only,s5_01,1,location,corridor,unique,corridor,True
+llm_only,s5_01,2,object,door_storage,unique,door_storage,True
+llm_only,s5_01,3,location,storage_shelf,unique,storage_shelf,True
+llm_only,s5_01,4,object,stapler_1,unique,stapler_1,True
+llm_only,s5_01,5,location,reception_desk,unique,reception_desk,True
+llm_only,s5_01,6,location,reception_desk,unique,reception_desk,True
+llm_only,s5_02,1,location,corridor,unique,corridor,True
+llm_only,s5_02,2,object,door_storage,unique,door_storage,True
+llm_only,s5_02,3,location,storage_shelf,unique,storage_shelf,True
+llm_only,s5_02,4,object,stapler_1,unique,stapler_1,True
+llm_only,s5_02,5,location,reception_desk,unique,reception_desk,True
+llm_only,s5_02,6,location,reception_desk,unique,reception_desk,True
+llm_only,s5_03,1,location,corridor,unique,corridor,True
+llm_only,s5_03,2,object,door_storage,unique,door_storage,True
+llm_only,s5_03,3,location,storage_shelf,unique,storage_shelf,True
+llm_only,s5_03,4,object,stapler_1,unique,stapler_1,True
+llm_only,s5_03,5,location,reception_desk,unique,reception_desk,True
+llm_only,s5_03,6,location,reception_desk,unique,reception_desk,True
+llm_only,s5_04,1,location,corridor,unique,corridor,True
+llm_only,s5_04,2,object,door_storage,unique,door_storage,True
+llm_only,s5_04,3,location,storage_shelf,unique,storage_shelf,True
+llm_only,s5_04,4,object,stapler_1,unique,stapler_1,True
+llm_only,s5_04,5,location,reception_desk,unique,reception_desk,True
+llm_only,s5_04,6,location,reception_desk,unique,reception_desk,True
+llm_only,s5_05,1,location,corridor,unique,corridor,True
+llm_only,s5_05,2,object,door_storage,unique,door_storage,True
+llm_only,s5_05,3,location,storage_shelf,unique,storage_shelf,True
+llm_only,s5_05,4,object,stapler_1,unique,stapler_1,True
+llm_only,s5_05,5,location,reception_desk,unique,reception_desk,True
+llm_only,s5_05,6,location,reception_desk,unique,reception_desk,True
+llm_only,s6_01,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s6_01,2,object,mug_1,unique,mug_1,True
+llm_only,s6_01,3,location,office_shelf,unique,office_shelf,True
+llm_only,s6_01,4,location,office_shelf,unique,office_shelf,True
+llm_only,s6_02,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s6_02,2,object,mug_1,unique,mug_1,True
+llm_only,s6_02,3,location,office_shelf,unique,office_shelf,True
+llm_only,s6_02,4,location,office_shelf,unique,office_shelf,True
+llm_only,s6_03,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s6_03,2,object,mug_1,unique,mug_1,True
+llm_only,s6_03,3,location,office_shelf,unique,office_shelf,True
+llm_only,s6_03,4,location,office_shelf,unique,office_shelf,True
+llm_only,s6_04,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s6_04,2,object,mug_1,unique,mug_1,True
+llm_only,s6_04,3,location,office_shelf,unique,office_shelf,True
+llm_only,s6_04,4,location,office_shelf,unique,office_shelf,True
+llm_only,s6_05,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s6_05,2,object,mug_1,unique,mug_1,True
+llm_only,s6_05,3,location,office_shelf,unique,office_shelf,True
+llm_only,s6_05,4,location,office_shelf,unique,office_shelf,True
+llm_only,s7a_01,1,object,coffee_1,unique,coffee_1,
+llm_only,s7a_01,2,location,living_room_table,unique,living_room_table,
+llm_only,s7a_01,3,location,living_room_table,unique,living_room_table,
+llm_only,s7a_02,1,object,coffee_1,unique,coffee_1,
+llm_only,s7a_02,2,location,living_room_table,unique,living_room_table,
+llm_only,s7a_02,3,location,living_room_table,unique,living_room_table,
+llm_only,s7a_03,1,object,coffee_1,unique,coffee_1,
+llm_only,s7a_03,2,location,living_room_table,unique,living_room_table,
+llm_only,s7a_03,3,location,living_room_table,unique,living_room_table,
+llm_only,s7a_04,1,object,coffee_1,unique,coffee_1,
+llm_only,s7a_04,2,location,living_room_table,unique,living_room_table,
+llm_only,s7a_04,3,location,living_room_table,unique,living_room_table,
+llm_only,s8_01,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s8_01,2,object,mug_1,unique,mug_1,True
+llm_only,s8_01,3,location,office_desk,unique,office_desk,True
+llm_only,s8_01,4,location,office_desk,unique,office_desk,True
+llm_only,s8_02,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s8_02,2,object,mug_1,unique,mug_1,True
+llm_only,s8_02,3,location,office_desk,unique,office_desk,True
+llm_only,s8_02,4,location,office_desk,unique,office_desk,True
+llm_only,s8_03,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s8_03,2,object,mug_1,unique,mug_1,True
+llm_only,s8_03,3,location,office_desk,unique,office_desk,True
+llm_only,s8_03,4,location,office_desk,unique,office_desk,True
+llm_only,s8_04,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s8_04,2,object,mug_1,unique,mug_1,True
+llm_only,s8_04,3,location,office_desk,unique,office_desk,True
+llm_only,s8_04,4,location,office_desk,unique,office_desk,True
+llm_only,s8_05,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s8_05,2,object,mug_1,unique,mug_1,True
+llm_only,s8_05,3,location,office_desk,unique,office_desk,True
+llm_only,s8_05,4,location,office_desk,unique,office_desk,True
+llm_only,s8_06,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s8_06,2,object,mug_1,unique,mug_1,True
+llm_only,s8_06,3,location,office_desk,unique,office_desk,True
+llm_only,s8_06,4,location,office_desk,unique,office_desk,True
+llm_only,s8_07,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s8_07,2,object,mug_1,unique,mug_1,True
+llm_only,s8_07,3,location,office_desk,unique,office_desk,True
+llm_only,s8_07,4,location,office_desk,unique,office_desk,True
+llm_only,s8_08,1,location,kitchen_table,unique,kitchen_table,True
+llm_only,s8_08,2,object,mug_1,unique,mug_1,True
+llm_only,s8_08,3,location,office_desk,unique,office_desk,True
+llm_only,s8_08,4,location,office_desk,unique,office_desk,True
