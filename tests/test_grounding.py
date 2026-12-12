@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from src.interfaces import SceneGraph
+from src.interfaces import Location, RobotState, SceneGraph, SceneObject
 from src.perception.grounding import ground_mention
 
 SCENES = Path(__file__).resolve().parents[1] / "simulation" / "symbolic" / "scenes"
@@ -123,3 +123,16 @@ def test_all_real_llm_plan_arguments_are_grounded():
                 if res.status != "unique":
                     failures.append((path.stem, step_id, arg, res.mention, res.status))
     assert failures == []
+
+def test_english_scene_type_name_is_grounded_when_no_turkish_word_matches():
+    # AI2-THOR: sahne özeti "Kettle" yazar; LLM bu adı kullanırsa tür adıyla eşlenir.
+    scene = SceneGraph(
+        objects=[SceneObject(id="Kettle|1", type="Kettle", location="CounterTop|1"),
+                 SceneObject(id="Potato|1", type="Potato", location="CounterTop|1"),
+                 SceneObject(id="Pot|1", type="Pot", location="CounterTop|1")],
+        locations=[Location(id="CounterTop|1", room="kitchen")],
+        robot=RobotState(location="CounterTop|1"),
+    )
+    assert ground_mention("Kettle", scene).candidates == ["Kettle|1"]
+    assert ground_mention("Potato", scene).candidates == ["Potato|1"]   # "pot" değil
+    assert ground_mention("kupa", scene).status == "not_found"

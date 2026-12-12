@@ -79,6 +79,25 @@ MOCK_RESPONSE = json.dumps([
 ])
 
 
+# Görsel doğrulama (main.py): robot bir nesneyi almadan önce tek bir türü sorar. Açık liste
+# istemekten daha güvenilirdir: liste prompt'u küçük nesneleri ve listede olmayan türleri
+# (ör. CellPhone) atlayabiliyor. Prompt nesnenin haritada olduğunu söylemez (modeli "evet"e itmesin).
+CONFIRM_PROMPT = (
+    "You are the perception module of a household robot. "
+    "Is there a {name} (object type \"{type}\") visible in this image?\n"
+    "Return ONLY a JSON object with exactly these keys:\n"
+    '  "visible": true or false\n'
+    '  "color": one simple English color word, or null if not visible\n'
+    '  "on_top_of": the type of the surface it rests on (e.g. "CounterTop"), or null'
+)
+
+
+class ObjectCheck(BaseModel):
+    visible: bool
+    color: str | None = None
+    on_top_of: str | None = None
+
+
 class DetectedObject(BaseModel):
     type: str
     color: str | None = None
@@ -140,6 +159,31 @@ def detect_objects(image: Path | bytes, *, client: LLMClient | None = None,
         mock_response=mock_response if mock_response is not None else MOCK_RESPONSE,
     )
     return parse_response(text)
+
+
+def readable(object_type: str) -> str:
+    """"CellPhone" -> "cell phone" """
+    return "".join(f" {c.lower()}" if c.isupper() else c for c in object_type).strip()
+
+
+def confirm_object(image: Path | bytes, object_type: str, *, client: LLMClient | None = None,
+                   mock_response: str | None = None) -> ObjectCheck:
+    """Görüntüde ``object_type`` türünde bir nesne görünüyor mu? (görsel doğrulama)"""
+    client = client or get_client()
+    text = client.generate(
+        CONFIRM_PROMPT.format(name=readable(object_type), type=object_type),
+        images=[image],
+        json_mode=True,
+        temperature=0.0,
+        mock_response=mock_response if mock_response is not None else '{"visible": false}',
+    )
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = cleaned.strip("`").removeprefix("json").strip()
+    try:
+        return ObjectCheck.model_validate(json.loads(cleaned))
+    except (json.JSONDecodeError, ValidationError) as exc:
+        raise VLMError(f"Yanıt beklenen biçimde değil: {text[:200]!r}") from exc
 
 
 def _main(argv: list[str]) -> int:

@@ -57,7 +57,8 @@ def test_simulator_refusals_are_not_recoverable(reason):
     assert load_capabilities().failure_reasons[reason].recoverable is False
 
 
-@pytest.mark.parametrize("reason", ["robot_not_at_object", "door_closed", "object_not_found"])
+@pytest.mark.parametrize("reason", ["robot_not_at_object", "door_closed", "object_not_found",
+                                    "not_seen_by_vlm"])
 def test_environment_change_reasons_are_recoverable(reason):
     assert load_capabilities().failure_reasons[reason].recoverable is True
 

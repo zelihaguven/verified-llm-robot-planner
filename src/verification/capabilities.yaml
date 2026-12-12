@@ -223,3 +223,7 @@ failure_reasons:
   open_failed:         {issue: precondition_failed, recoverable: false, text: Ön koşullar sağlandığı hâlde simülatör açma eylemini reddetti.}
   close_failed:        {issue: precondition_failed, recoverable: false, text: Ön koşullar sağlandığı hâlde simülatör kapatma eylemini reddetti.}
   max_ticks:           {issue: precondition_failed, recoverable: false, text: Behavior Tree tick sınırında bitmedi.}
+  # main.py görsel doğrulaması (VLM): nesne kamerada görülmedi -> sahne yeniden algılanır, plan yeniden
+  # doğrulanır; nesne hâlâ görülmezse MAX_RETRIES sonunda güvenli durulur.
+  not_seen_by_vlm:     {issue: object_not_found,    recoverable: true,  text: VLM nesneyi kamera görüntüsünde göremedi; sahne yeniden algılanmalı.}
+  vlm_error:           {issue: object_not_found,    recoverable: false, text: VLM yanıt vermedi; görsel kanıt olmadan nesneye dokunulmaz.}

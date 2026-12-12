@@ -16,13 +16,14 @@ dediyse 1 doğru, 1 kaçırılan sayılır.
 - precision = doğru / VLM'in söylediği nesne sayısı   (ne kadar uydurmadan söylüyor)
 - recall    = doğru / görüntüdeki gerçek nesne sayısı (ne kadarını görüyor)
 
-Eksik doğru listeler: AI2-THOR, robota uzak nesneleri "görünür" saymadığı için
-görüntü JSON'larında bazı gerçek nesneler (ör. uzaktaki elmalar) yoktur. Bu yüzden
-VLM'in "fazladan" söylediği nesneler ikiye ayrılır:
-- extra_in_scene: tür, aynı sahnenin başka bir görüntüsünde var -> büyük ihtimalle
-  uzaktaki gerçek bir nesne
+Eksik doğru listeler: görüntü JSON'ları yalnızca en az 50 pikselle görünen nesneleri
+içerir (capture_images.MIN_PIXELS); daha küçük görünen gerçek nesneler listede yoktur. Bu
+yüzden VLM'in "fazladan" söylediği nesneler üçe ayrılır:
+- extra_overcount: tür bu görüntünün listesinde var ama VLM fazla saydı -> yanlış
+- extra_in_scene: tür bu görüntüde yok, aynı sahnenin başka bir görüntüsünde var ->
+  büyük ihtimalle listeye girmeyen gerçek bir nesne
 - extra_not_in_scene: tür sahnenin hiçbir görüntüsünde yok -> büyük ihtimalle uydurma
-precision_lenient, extra_in_scene nesnelerini doğru sayar. Gerçek değer
+precision_lenient yalnızca extra_in_scene nesnelerini doğru sayar. Gerçek değer
 precision ile precision_lenient arasındadır.
 """
 from __future__ import annotations
@@ -55,7 +56,8 @@ class ImageScore:
     predicted: int
     missed: Counter = field(default_factory=Counter)   # görüntüde var, VLM görmedi
     extra: Counter = field(default_factory=Counter)    # VLM dedi, listede yok
-    extra_in_scene: Counter = field(default_factory=Counter)      # sahnede var (uzakta olabilir)
+    extra_overcount: Counter = field(default_factory=Counter)     # tür bu görüntüde var, fazla sayıldı
+    extra_in_scene: Counter = field(default_factory=Counter)      # tür yalnızca başka görüntülerde var
     extra_not_in_scene: Counter = field(default_factory=Counter)  # sahnede hiç yok (uydurma?)
     small_found: int = 0
     small_total: int = 0
@@ -130,8 +132,11 @@ def compare(image: str, truth: list[dict], predicted: list[DetectedObject],
             surface_correct += 1
 
     scene_types = scene_types or set()
-    extra_in_scene = Counter({t: n for t, n in extra.items() if t in scene_types})
-    extra_not_in_scene = extra - extra_in_scene
+    # Görüntünün kendi türleri de sahne kümesindedir; fazla sayım "sahnede var" sayılmamalı.
+    extra_overcount = Counter({t: n for t, n in extra.items() if t in truth_types})
+    extra_in_scene = Counter({t: n for t, n in extra.items()
+                              if t in scene_types and t not in truth_types})
+    extra_not_in_scene = extra - extra_overcount - extra_in_scene
 
     return ImageScore(
         image=image,
@@ -140,6 +145,7 @@ def compare(image: str, truth: list[dict], predicted: list[DetectedObject],
         predicted=sum(pred_types.values()),
         missed=missed,
         extra=extra,
+        extra_overcount=extra_overcount,
         extra_in_scene=extra_in_scene,
         extra_not_in_scene=extra_not_in_scene,
         small_found=small_found,
@@ -160,6 +166,7 @@ def summarize(scores: list[ImageScore], model: str, prompt_version: str = "v1") 
     surf_n = sum(s.surface_checked for s in scores)
     missed = sum((s.missed for s in scores), Counter())
     extra = sum((s.extra for s in scores), Counter())
+    overcount = sum((s.extra_overcount for s in scores), Counter())
     in_scene = sum((s.extra_in_scene for s in scores), Counter())
     not_in_scene = sum((s.extra_not_in_scene for s in scores), Counter())
 
@@ -176,6 +183,7 @@ def summarize(scores: list[ImageScore], model: str, prompt_version: str = "v1") 
         "true_positive": tp,
         "precision": ratio(tp, pred),
         "precision_lenient": ratio(tp + sum(in_scene.values()), pred),
+        "extra_overcount": sum(overcount.values()),
         "extra_in_scene": sum(in_scene.values()),
         "extra_not_in_scene": sum(not_in_scene.values()),
         "recall": ratio(tp, gt),
@@ -194,7 +202,7 @@ def write_outputs(scores: list[ImageScore], summary: dict, out_dir: Path) -> Non
         writer = csv.writer(f)
         writer.writerow(["image", "ground_truth", "predicted", "true_positive",
                          "precision", "recall", "missed",
-                         "extra_in_scene", "extra_not_in_scene"])
+                         "extra_in_scene", "extra_not_in_scene", "extra_overcount"])
         for s in scores:
             writer.writerow([
                 s.image, s.ground_truth, s.predicted, s.true_positive,
@@ -202,6 +210,7 @@ def write_outputs(scores: list[ImageScore], summary: dict, out_dir: Path) -> Non
                 "; ".join(f"{t} x{n}" for t, n in sorted(s.missed.items())),
                 "; ".join(f"{t} x{n}" for t, n in sorted(s.extra_in_scene.items())),
                 "; ".join(f"{t} x{n}" for t, n in sorted(s.extra_not_in_scene.items())),
+                "; ".join(f"{t} x{n}" for t, n in sorted(s.extra_overcount.items())),
             ])
     (out_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")

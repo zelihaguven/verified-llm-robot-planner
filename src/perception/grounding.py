@@ -106,6 +106,11 @@ def room_of(obj: SceneObject, scene: SceneGraph) -> str | None:
     return None
 
 
+def scene_types(scene: SceneGraph) -> set[str]:
+    """Sahnedeki nesne türleri (küçük harf)."""
+    return {obj.type.lower() for obj in scene.objects}
+
+
 def make_result(mention: str, candidates: list[str]) -> GroundingResult:
     """Aday sayısına göre unique / ambiguous / not_found sonucu kurar."""
     if len(candidates) == 1:
@@ -134,7 +139,9 @@ def ground_mention(mention: str, scene: SceneGraph) -> GroundingResult:
         return make_result(mention, ids)
 
     # 3) Tür + renk + oda ile eleme
-    wanted_type = find_word(text, TYPE_WORDS)
+    # AI2-THOR'da sahne özeti Türkçe adı olmayan türleri İngilizce yazar ("Mug", "Kettle");
+    # LLM bu adı kullanırsa sahnedeki tür adının kendisiyle eşlenir.
+    wanted_type = find_word(text, TYPE_WORDS) or find_word(text, {t: t for t in scene_types(scene)})
     wanted_color = find_word(text, COLOR_WORDS)
     wanted_room = find_word(text, ROOM_WORDS)
 

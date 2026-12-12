@@ -69,3 +69,11 @@ def test_unknown_prompt_version_raises(tmp_path):
     client = LLMClient(mode="mock", cache_dir=tmp_path)
     with pytest.raises(ValueError):
         detect_objects(IMAGE, client=client, prompt_version="v9")
+
+def test_confirm_object_asks_for_one_type_and_parses_answer(tmp_path):
+    from src.perception.vlm import confirm_object, readable
+    client = LLMClient(mode="mock", cache_dir=tmp_path)
+    check = confirm_object(b"png", "CellPhone", client=client,
+                           mock_response='{"visible": true, "color": "black", "on_top_of": "CounterTop"}')
+    assert check.visible and check.color == "black" and readable("CellPhone") == "cell phone"
+    assert not confirm_object(b"png", "Mug", client=client).visible   # varsayılan mock: görünmüyor
