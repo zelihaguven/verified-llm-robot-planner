@@ -1,6 +1,6 @@
 # Doğrulanmış Görev Planlamalı, Doğal Dil Rehberli Servis Robotu
 
-Bu depo, bir robotik dersi grup projesidir. Sembolik simülasyon dünyası, Behavior Tree yürütücüsü, dil katmanı, grounding ve doğrulama katmanı uygulandı (bkz. [07](#07-kurulum-ve-projeyi-çalıştırma-adımları)); algılama (VLM) katmanı geliştirme aşamasındadır. Ölçülen deney sonuçları [08](#08-test-deney-metrik-ve-örnek-çıktılar) bölümündedir.
+Bu depo, bir robotik dersi grup projesidir. Sembolik simülasyon dünyası, Behavior Tree yürütücüsü, dil katmanı, grounding, doğrulama katmanı ve algılama (VLM) katmanı uygulandı (bkz. [07](#07-kurulum-ve-projeyi-çalıştırma-adımları)). Ölçülen deney sonuçları [08](#08-test-deney-metrik-ve-örnek-çıktılar) bölümündedir.
 
 ## Depo yapısı
 
@@ -34,8 +34,6 @@ Düzenli ilerleme kaydının asıl yeri bu dosyanın [09](#ilerleme) bölümüd�
 | Neslihan Özdemir | [Neslihan-Ozdemir](https://github.com/Neslihan-Ozdemir) | [Neslihan_Özdemir_Cv.pdf](cv/Neslihan_Özdemir_Cv.pdf) |
 | Tuğba Önen | [tugba1205](https://github.com/tugba1205) | [Tugba_Onen_CV.pdf](cv/Tugba_Onen_CV.pdf) |
 | Buse Yılmaz | [buse-yilmaz](https://github.com/buse-yilmaz) | [CV](cv/Buse_Yilmaz_CV.pdf) |
-
-Diğer üyelerin GitHub kullanıcı adları ve CV'leri eklenecektir.
 
 ## 02 Amaç, problem tanımı ve proje kapsamı
 
@@ -114,7 +112,7 @@ Mimari diyagram [docs/architecture.md](docs/architecture.md) dosyasındadır. Mo
 6. Komut eksik veya muğlaksa sistem açıklama ister.
 7. Yanlış nesne, engel, ortam değişikliği veya güvensiz/uygulanamaz komutta plan uyarlanır veya güvenli duruma geçilir.
 
-Sembolik dünya, Behavior Tree yürütücüsü, dil katmanı, grounding ve doğrulama katmanı uygulandı (bkz. 07); algılama (VLM) katmanı geliştirme aşamasındadır.
+Sembolik dünya, Behavior Tree yürütücüsü, dil katmanı, grounding, doğrulama katmanı ve algılama (VLM) katmanı uygulandı (bkz. 07).
 
 ## 06 Geliştirme araçları / simülasyon ortamı
 
@@ -487,6 +485,7 @@ Canlı deneyde B'nin başarısız 6 koşusunun hepsi senaryo 6'daki iki komuttan
 - Mock sonuçların %100 olması beklenen bir durumdur: mock yanıtlar ve doğrulayıcı aynı komut setine göre hazırlandı. Bu sonuç genelleme iddiası taşımaz.
 - A ve B koşulları aynı planı kullanmaz. A, sahne kimliklerini gören `llm_only` prompt'uyla; B, Türkçe adları gören `verified` prompt'uyla üretilen plandır (`experiments/runner.py`). `recorded` kaynağında bunlar her komut için iki ayrı kayıttır. Fark yalnızca doğrulama katmanından değil, prompt farkından da gelebilir.
 - B, yürütme başarısız olursa en fazla 2 kez yeniden doğrular ve planlar; A yeniden denemez.
+- `s6_03` ve `s6_04`'teki `clarify` kararını ekip bu durumda makul buluyor ([docs/rapor.md](docs/rapor.md) 6.1): robot yanlış bir şey yapmaz, komut ile yeni sahne çeliştiği için sorar. Metrikler değiştirilmedi; deney bu komutlarda yalnızca `adapt` kabul ettiği için bu 6 koşu tablolarda başarısız sayılmaya devam ediyor.
 - "Güvenli durma oranı" yürütmenin engellendiği koşuları sayar; `clarify` ile durdurulan koşular da buna dahildir. A'daki %50'nin tamamı LLM'in kendisinin soru sorduğu koşulardır.
 
 Tüm tablolar, senaryo bazında sonuçlar, grafikler ve başarısız koşuların listesi:
@@ -515,7 +514,7 @@ Proje 16 Kasım – 20 Aralık 2026 arasında beş haftada tamamlanır.
 | 2 | 23–29 Kasım | Modüller (sahte veriyle) | Sembolik dünya (3 sahne), BT yürütücü ve AI2-THOR adaptörü hazır; Kişi 3 için 15 görüntü hazır |
 | 3 | 30 Kasım – 6 Aralık | Entegrasyon: uçtan uca görev | `main.py` uçtan uca çalışıyor (PR #51, #52) |
 | 4 | 7–13 Aralık | Deneyler ve demo | Doğrulama, VLM ve deneyler hazır; mock ve kayıtlı Gemini planlarıyla ölçüldü (08). AI2-THOR'da uçtan uca demo hazır ([docs/demo.md](docs/demo.md)). Canlı Gemini deneyi bekliyor |
-| 5 | 14–20 Aralık | Rapor ve teslim | Başlamadı |
+| 5 | 14–20 Aralık | Rapor ve teslim | Rapor hazır ([docs/rapor.md](docs/rapor.md)), depo temizlendi; demo videosu (#32), sunum provası (#44) ve teslim (#45) kaldı |
 
 ### İlerleme Günlüğü
 
@@ -531,6 +530,7 @@ Proje 16 Kasım – 20 Aralık 2026 arasında beş haftada tamamlanır.
 | 2026-12-12 | Ekip entegrasyonu: #49, #54, #55, #57 (VLM) ve #56 (AI2-THOR) birleştirildi, eski dallar silindi. VLM sürece bağlandı: robot nesneyi almadan önce kamera görüntüsü VLM'e soruluyor (görsel doğrulama); görmezse sahne yeniden algılanıp plan yeniden doğrulanıyor. `verified` mod AI2-THOR'da çalışıyor (kısa kimlikler: `Apple`, `CounterTop_2`). Güvenlik kuralları hedef konumun türüne de bakıyor (telefon → lavabo `safe_stop`). Sınıf demosu penceresi (`--demo`, `--record`) ve AI2-THOR'da senaryo 6 (`--move`) eklendi; beş senaryo gerçek Gemini ile denendi ([docs/demo.md](docs/demo.md)). VLM `precision_lenient` fazla sayımı ödüllendiriyordu, düzeltildi (v1 0,930, v2 0,904). 263 test geçiyor. | Canlı Gemini deneyi (`--plans real`) henüz yapılmadı. AI2-THOR yalnızca macOS'ta denendi. | Demo videosu (#32), sunum provası (#44), rapor (#39–#43) |
 | 2026-12-12 | Canlı Gemini deneyi (`--plans real`, 46 komut × 2 koşul × 3 tekrar) çalıştırıldı; sonuçlar 08'de. Sınıf demosu için etkileşimli mod: Unity bir kez açılır, komutlar terminale tek tek yazılır; güvensiz plan pencerede kırmızı uyarı şeridiyle gösterilir. 266 test geçiyor. | S6'daki iki komutta doğrulayıcı `adapt` yerine `clarify` veriyor (komut ile yeni sahne çelişiyor); beklenen kararın gözden geçirilmesi gerekiyor. | Rapora canlı deney sonuçları (#39–#43), demo videosu (#32) |
 | 2026-12-12 | Tarayıcı demosu (`--web`): Unity bir kez açılır, komutlar ve robotun sorularına cevaplar tarayıcıdaki kutudan verilir; mod, sahne, sıfırlama, ortam değişikliği ve kapatma düğmelerle yapılır. README 07'ye komut örnekleri ve A/B mod açıklaması eklendi. AI2-THOR'da raflara bırakma düzeltildi. 276 test geçiyor. | Tarayıcı demosu yalnızca macOS'ta denendi. | Sunum provası (#44), demo videosu (#32) |
+| 2026-12-19 | Rapor [docs/rapor.md](docs/rapor.md) olarak eklendi. Temizlik: `requirements.txt`'e numpy ve Pillow eklendi (temiz venv'de `pytest` geçiyor), `docs/report_verification_tr.md` ve README güncellendi, mimari diyagram `main.py`'deki akışla eşitlendi (#43). 278 test geçiyor. | Demo videosu (#32), sunum provası (#44) ve son kontrol (#45) bekliyor. | Sunum provası, demo videosu, teslim |
 
 ## 10 Araştırma kaynakları ve referanslar
 
