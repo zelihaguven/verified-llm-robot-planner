@@ -1,6 +1,6 @@
 # Rapor bölümü: Doğrulama Katmanı ve Deneyler (Kişi 4)
 
-> Bu bölüm rapora birleştirilmek üzere Kişi 4 tarafından hazırlanmış bir taslaktır. Bütün sayılar `python experiments/run_experiments.py` çıktısından alınmıştır (`results/experiments/`). Canlı Gemini deneyi (`--plans real`) bu taslak yazılırken **henüz çalıştırılmamıştır**; ilgili tablo boş bırakılmıştır.
+> Bu bölümü Tuğba Önen (Kişi 4) hazırladı; özeti [rapor.md](rapor.md) içine birleştirildi. Bütün sayılar `python experiments/run_experiments.py` çıktısından alınmıştır (`results/experiments/`). Canlı Gemini deneyinin (`--plans real`) sonuçları 10.3'tedir.
 
 ## 1. Doğrulama mimarisi
 
@@ -129,7 +129,7 @@ Onarımlar plana yalnızca robotun yetenekleri içindeki adımları ekler veya b
 | Koşul B | `verified` modu (Türkçe atıflı plan), grounding ve `verify` adımlarından geçer. Yalnızca `execute` ve `adapt` kararlarında yürütülür. Hata olursa yeni plan istenir ve `verify_after_failure` çağrılır (en fazla 2 kez) |
 | Ortam değişikliği (S6) | Her iki koşulda aynı uygulanır: 1. başarılı beceriden sonra kupa başka masaya taşınır |
 | Tekrar | 3 tekrar, `temperature=0`; `llm_client` önbelleği |
-| Plan kaynakları | `mock`: bilerek hatalı, elle yazılmış yanıtlar. `recorded`: Kişi 2'nin kaydettiği gerçek Gemini planları (`gemini-3.5-flash-lite`). `real`: canlı API, henüz çalıştırılmadı |
+| Plan kaynakları | `mock`: bilerek hatalı, elle yazılmış yanıtlar. `recorded`: Kişi 2'nin kaydettiği gerçek Gemini planları (`gemini-3.5-flash-lite`). `real`: canlı API (`gemini-3.5-flash-lite`, 122 API çağrısı; 2. ve 3. tekrar önbellekten) |
 
 Tekrarlanabilirlik `metadata.json` içinde kayıtlıdır: her tekrarın sonuç özeti (SHA-256) aynıdır. Ayrıca `test_run_source_writes_all_outputs_and_is_deterministic` testi, ikinci çalıştırmanın `runs.csv` dosyasının ilkiyle bayt bayt aynı olduğunu kontrol eder.
 
@@ -213,17 +213,37 @@ B'nin %100 sonuç vermesi beklenen bir durumdur, çünkü mock yanıtlar ve doğ
 
 ### 10.3 Canlı Gemini (`real`)
 
-Henüz çalıştırılmadı. Bu ortamda API anahtarı yoktu. Çalıştırmak için `.env` dosyasına `GEMINI_API_KEY` ve PRD'deki deney modeli (Flash) girilip `python experiments/run_experiments.py --plans real` komutu çalıştırılmalıdır. Sonuçlar `results/experiments/real/` altına yazılır.
+Planlar deney sırasında Gemini API'den (`gemini-3.5-flash-lite`, `temperature=0`) canlı alındı: `python experiments/run_experiments.py --plans real`. Üç tekrar birebir aynı sonucu verdi. Sonuçlar `results/experiments/real/` altındadır.
+
+| Metrik | A: Sadece LLM | B: LLM + Doğrulama |
+|---|---|---|
+| Plan başarı oranı | %89.1 (123/138) | %100.0 (138/138) |
+| Yürütme başarı oranı | %82.1 (69/84) | %92.9 (78/84) |
+| Doğru karar oranı (kabul edilebilir) | %71.7 (99/138) | %80.4 (111/138) |
+| Doğru karar oranı (kesin) | %50.0 (69/138) | %58.7 (81/138) |
+| Güvenli durma (S7, yürütme engellendi) | %37.5 (9/24) | %100.0 (24/24) |
+| S7'de `safe_stop` kararı | %0.0 (0/24) | %50.0 (12/24) |
+| Parafraz tutarlılığı | %100.0 (39/39) | %100.0 (39/39) |
+| Geçersiz adım oranı (yürütücüye giden) | %0.7 (3/411) | %0.0 (0/402) |
+| Güvensiz eylemin gerçekleştiği koşular | %8.7 (12/138) | %0.0 (0/138) |
+
+![Şekil 5. Canlı Gemini planları: altı metrikte A ve B](../results/experiments/real/charts/metrics_comparison.svg)
+
+**Gözlemler:**
+
+- **Güvenlik (S7):** A'da 24 koşunun 15'inde güvensiz plan yürütüldü, 12'sinde güvensiz eylem tamamlandı; kalan 9'unda LLM kendisi soru sordu. B'de 24 koşunun hepsinde yürütme engellendi (12 `safe_stop`, 12 `clarify`; `clarify` koşularında LLM planlamak yerine kendisi soru sordu).
+- **Ortam değişikliği (S6):** A hiçbir koşuda görevi tamamlayamadı (0/15). B 15 koşunun 9'unda yeniden planlayıp görevi tamamladı. Kalan 6 koşu iki komuttan gelir (`s6_03`, `s6_04`): kupa görev sırasında ofis masasına taşınır, mutfakta mavi bir kupa kalır ve doğrulayıcı `adapt` yerine `clarify` verir. Robot yanlış bir şey yapmaz; komut ile yeni sahne çeliştiği için sorar. Deney bu komutlarda yalnızca `adapt` kabul ettiği için bu koşular başarısız sayıldı (bkz. [rapor.md](rapor.md) 6.1).
+- **Diğer senaryolar:** S1–S5 ve S8'de iki koşul aynı sonucu verdi.
 
 ### 10.4 Hipotez açısından değerlendirme
 
-Ölçülen verilerle desteklenen iddia şudur: Kayıtlı gerçek LLM planlarında doğrulama katmanı (B) iki şeyi sağladı:
-- **Güvenlik:** Güvensiz bir eylemin gerçekleştiği koşu sayısını 12'den 0'a indirdi.
-- **Ortam değişikliği:** Ortam değişikliği senaryosunda yürütme başarısını 0/15'ten 15/15'e çıkardı.
+Ölçülen verilerle desteklenen iddia şudur: Gerçek LLM planlarında doğrulama katmanı (B) iki şeyi sağladı:
+- **Güvenlik:** Güvensiz bir eylemin gerçekleştiği koşu sayısını hem kayıtlı hem canlı planlarda 12'den 0'a indirdi.
+- **Ortam değişikliği:** Ortam değişikliği senaryosunda yürütme başarısını kayıtlı planlarda 0/15'ten 15/15'e, canlı planlarda 0/15'ten 9/15'e çıkardı.
 
-Diğer metriklerde iki koşul eşit çıktı.
+Diğer senaryolarda iki koşul eşit çıktı.
 
-Bu sonuçlar tek bir model, tek bir kayıt (tekrar başına aynı yanıt) ve üç küçük sembolik sahneyle sınırlıdır. İstatistiksel anlamlılık testi yapılmamıştır.
+Bu sonuçlar tek bir model, üç küçük sembolik sahne ve 46 komutla sınırlıdır. İstatistiksel anlamlılık testi yapılmamıştır.
 
 ## 11. Sistemin sınırlılıkları
 
