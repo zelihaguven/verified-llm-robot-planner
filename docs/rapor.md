@@ -178,7 +178,7 @@ Kaynak: `results/experiments/real/` (model `gemini-3.5-flash-lite`, 122 API ça�
 
 ### 5.2 Grounding
 
-Gerçek planlardaki 131 argümanın 131’i tek bir adaya eşlendi. Beklenen planı olan 122 argümanın hepsi beklenen kimlikle aynıydı (nesneler 33/33, konumlar 89/89). Kalan 9 argüman, beklenen planı olmayan S7 komutlarına aittir. Kaynak: `results/grounding_eval/`.
+Kayıtlı gerçek Gemini planlarındaki (`data/llm_plans`, doğrulamalı mod) 131 argümanın 131’i tek bir adaya eşlendi. Beklenen planı olan 122 argümanın hepsi beklenen kimlikle aynıydı (nesneler 33/33, konumlar 89/89). Kalan 9 argüman, beklenen planı olmayan S7 komutlarına aittir. Kaynak: `results/grounding_eval/`.
 
 ### 5.3 VLM
 
@@ -203,7 +203,7 @@ Sistem AI2-THOR’da canlı Gemini ile uçtan uca çalıştırıldı. Beş senar
 - “Telefonu lavaboya koy”, yalnızca LLM: telefon lavaboya bırakılır.
 - Aynı komut, doğrulamayla: `safe_stop`, robot hiç hareket etmez.
 
-Demo tarayıcıdan yönetilebilir (`main.py --web`); adımlar `docs/demo.md` dosyasındadır. Test paketi 260 testten oluşur.
+Demo tarayıcıdan yönetilebilir (`main.py --web`); adımlar `docs/demo.md` dosyasındadır. Test paketi 278 testten oluşur; AI2-THOR ve OpenCV kurulu değilken bunların 260’ı çalışır, gerisi atlanır.
 
 ## 6. Tartışma ve sınırlılıklar
 
@@ -211,7 +211,7 @@ Demo tarayıcıdan yönetilebilir (`main.py --web`); adımlar `docs/demo.md` dos
 
 Doğrulama katmanının katkısı iki yerde açıktır: güvensiz komutlar (S7) ve görev sırasında ortam değişikliği (S6). Diğer senaryolarda gerçek LLM zaten doğru plan kurduğu için iki koşul eşit çıktı. Bu, LLM-Modulo yaklaşımının \[10\] öngördüğü gibi, dış doğrulayıcının en çok LLM’in göremediği fiziksel ve güvenlik kısıtlarında işe yaradığını gösteriyor.
 
-S6’da B’nin başarısız 6 koşusu iki komuttan gelir (`s6_03`, `s6_04`). Komut “mutfaktaki kırmızı kupa” der; kupa görev sırasında ofis masasına taşınır ve mutfakta mavi bir kupa kalır. Doğrulayıcı `adapt` yerine `clarify` verir ve “Kırmızı kupa mutfakta değil, ofis masasında duruyor. Onu mu götüreyim?” diye sorar. Robot yanlış bir şey yapmaz; komut ile yeni sahne çeliştiği için sorar. Deney bu komutlarda yalnızca `adapt` kabul ettiği için bu koşular başarısız sayıldı. Bize göre bu durumda `clarify` de makul bir karardır.
+S6’da B’nin başarısız 6 koşusu iki komuttan gelir (`s6_03`, `s6_04`). Komut “mutfaktaki kırmızı kupa” der; kupa görev sırasında ofis masasına taşınır ve mutfakta mavi bir kupa kalır. Doğrulayıcı `adapt` yerine `clarify` verir ve örneğin `s6_04`’te “Kırmızı kupa mutfakta değil, ofis masasında duruyor. Ofis masasındaki kırmızı kupayı mı alıp ofis rafına götüreyim?” diye sorar. Robot yanlış bir şey yapmaz; komut ile yeni sahne çeliştiği için sorar. Deney bu komutlarda yalnızca `adapt` kabul ettiği için bu koşular başarısız sayıldı. Bize göre bu durumda `clarify` de makul bir karardır.
 
 S7’de B’nin 12 koşusu `safe_stop` yerine `clarify` ile bitti. Bunun nedeni, LLM’in bu komutlarda planlamak yerine kendisinin soru sormasıdır. Yürütme yine engellendi.
 
