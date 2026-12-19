@@ -4,7 +4,7 @@ Bu liste doğrulanmış bir başlangıç kümesidir. Başlık, yazar, yıl ve ba
 
 Kök [README.md](../README.md) dosyasının 10. bölümü bu listenin kısa özetini verir.
 
-Literatür notları: [notlar_kisi1.md](notlar_kisi1.md) (Kişi 1: Behavior Tree ve simülasyon).
+Literatür notları: [Zeliha Ilgın Güven](notlar_zeliha_ilgin_guven.md) (Behavior Tree ve simülasyon).
 
 1. Ahn, M., Brohan, A., Brown, N. ve diğerleri (2022). Do As I Can, Not As I Say: Grounding Language in Robotic Affordances (SayCan). arXiv:2204.01691. <https://arxiv.org/abs/2204.01691>
 2. Huang, W., Xia, F., Xiao, T., Chan, H., Liang, J., Florence, P., Zeng, A., Tompson, J., Mordatch, I., Chebotar, Y., Sermanet, P., Brown, N., Jackson, T., Luu, L., Levine, S., Hausman, K. ve Ichter, B. (2022). Inner Monologue: Embodied Reasoning through Planning with Language Models. arXiv:2207.05608. <https://arxiv.org/abs/2207.05608>

@@ -1,6 +1,6 @@
-# Literatür notları: Kişi 1 (Simülasyon ve Yürütme)
+# Literatür notları: Zeliha Ilgın Güven
 
-Zeliha Ilgın Güven. Alan: Behavior Tree ve simülasyon. Tam künyeler [README.md](README.md) dosyasındadır; numaralar oradaki listeyle aynıdır.
+Alan: simülasyon ve yürütme (Behavior Tree, AI2-THOR). Tam künyeler [README.md](README.md) dosyasındadır; numaralar oradaki listeyle aynıdır.
 
 ## 6. Iovino vd. (2022), A Survey of Behavior Trees in Robotics and AI
 
