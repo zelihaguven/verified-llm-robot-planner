@@ -233,8 +233,8 @@ Bu sonuçlar tek bir model, tek bir kayıt (tekrar başına aynı yanıt) ve ü�
 4. **Komut tutarlılığı kontrolü sığdır:** Yalnızca renk + tür çelişkisine bakar. Komutta aynı türden iki farklı renkte nesne geçerse karar verilemez.
 5. **Onarım kümesi küçüktür:** Kapı açma ve yeniden konumlama dışında plan yapısını değiştiren onarım yoktur. Bu durumlarda sistem yeniden planlama için LLM'e geri bildirim göndermez; yalnızca güvenli durur.
 6. **LLM'in sorusu ile güvenli durma ayrımı:** LLM soru sorduğunda karar `clarify` olur. LLM'in reddetme gerekçesi `safe_stop` olarak sınıflandırılmaz (bkz. 10.1).
-7. **Deney ölçeği:** Deneyler 46 komut, 3 sahne ve tek bir kayıtlı model yanıtıyla yapıldı. Canlı API deneyi ve farklı modeller henüz denenmedi.
-8. **`main.py` entegrasyonu:** Doğrulayıcı `main.py`'ye henüz bağlı değildir. Entegrasyon `docs/integration/` altında ayrı bir PR önerisi olarak Kişi 1'in onayını beklemektedir. Deney koşturucusu doğrulayıcıyı doğrudan kullanır.
+7. **Deney ölçeği:** Deneyler 46 komut, 3 sembolik sahne ve tek bir modelle (`gemini-3.5-flash-lite`) yapıldı. Canlı API deneyi de yapıldı (`results/experiments/real/`, 122 API çağrısı); farklı modeller henüz denenmedi.
+8. **`main.py` entegrasyonu:** Doğrulayıcı `main.py`'ye bağlıdır. `verified` modda her plan grounding ve `verify` adımlarından geçer; yalnızca `execute` ve `adapt` kararlarındaki adımlar yürütülür. Yürütme başarısız olursa zincir güncel sahne üzerinde en fazla 2 kez (`MAX_RETRIES`) yeniden çalışır. Deney koşturucusu doğrulayıcıyı doğrudan kullanır.
 
 ## 12. Literatür (doğrulama, PDDL, hayal ürünü çıktı)
 
@@ -243,10 +243,3 @@ Aşağıdaki kaynaklar ekibin doğrulanmış listesinde (`references/README.md`)
 - **LLM+P** (Liu ve diğ., 2023, arXiv:2304.11477): LLM doğal dili PDDL problem tanımına çevirir, planı klasik bir planlayıcı üretir. Bu projede PDDL planlayıcısı kullanılmadı (PRD "Alınan kararlar": kural tabanlı Python doğrulayıcı). Ancak ön koşul ve etki tablosu (`capabilities.yaml`) PDDL eylem şemasının (`:precondition` / `:effect`) sadeleştirilmiş bir karşılığıdır.
 - **LLM-Modulo** (Kambhampati ve diğ., ICML 2024, arXiv:2402.01817): LLM'lerin tek başına güvenilir plan üretemediğini, dış doğrulayıcılarla ("critics") birlikte kullanılması gerektiğini savunur. Koşul B bu yaklaşımın küçük ölçekli bir örneğidir.
 - **SayCan** (Ahn ve diğ., 2022) ve **Inner Monologue** (Huang ve diğ., 2022): Dil modelinin önerisini robotun yetenek ve ortam geri bildirimiyle sınırlama fikri. `verify_after_failure` ile yürütme geri bildiriminin plana dönmesi bu fikirle ilişkilidir.
-
-Aşağıdaki kaynaklar PRD'nin önerdiği konular (PDDL, plan doğrulama, LLM hayal ürünü çıktısı) için **aday** olarak not edilmiştir. Bu taslak hazırlanırken **açılıp doğrulanmamıştır**; rapora girmeden önce başlık, yazar, yıl ve bağlantı kontrol edilmeli ve ancak ondan sonra `references/README.md` dosyasına eklenmelidir:
-
-- McDermott ve diğ. (1998), "PDDL — The Planning Domain Definition Language" (teknik rapor). *Doğrulanmadı.*
-- Howey, Long ve Fox (2004), "VAL: Automatic Plan Validation, Continuous Effects and Mixed Initiative Planning Using PDDL" (ICTAI). *Doğrulanmadı.*
-- Valmeekam ve diğ. (2023), "PlanBench" / LLM'lerin planlama yeteneği üzerine çalışmalar (arXiv). *Doğrulanmadı.*
-- Ji ve diğ. (2023), "Survey of Hallucination in Natural Language Generation" (ACM Computing Surveys). *Doğrulanmadı.*
