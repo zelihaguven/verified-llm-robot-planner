@@ -1,5 +1,7 @@
 # Entegrasyon önerisi: doğrulayıcının `main.py`'ye bağlanması (Kişi 4 → Kişi 1)
 
+> **Arşiv:** Bu öneri PR #55 ile uygulandı; doğrulayıcı `main.py`'ye bağlıdır. Güncel akış için [docs/architecture.md](../architecture.md) dosyasına bakın.
+
 `main.py` Kişi 1'in dosyasıdır. Bu yüzden Kişi 4'ün doğrulama ve deney dalında (`claude/inspiring-noether-unomhw`) **değiştirilmemiştir**. Entegrasyon ayrı bir dalda (`claude/integration-verifier-main`) ve ayrı bir PR olarak sunulmuştur. Bu dal, doğrulama dalının üzerine tek bir commit ekler; o yüzden doğrulama PR'ı birleştikten sonra birleştirilmelidir.
 
 ## Entegrasyon PR'ının içeriği

@@ -1,11 +1,10 @@
 # src/
 
-Kaynak kodlar bu klasörde tutulacaktır. Henüz uygulama kodu yoktur.
+Sistemin kaynak kodu. Modüller birbirine `interfaces/` içindeki ortak veri formatlarıyla bağlanır; `main.py` hepsini uçtan uca çalıştırır (bkz. [docs/architecture.md](../docs/architecture.md)).
 
-Alt klasörler taslak mimariye göredir:
-
-- [language/](language/): doğal dil komutu ve LLM görev yorumu
-- [perception/](perception/): algılama ve görsel-dil (VLM) girdileri
-- [planning/](planning/): görev planlama (aday plan, HTN veya benzeri)
-- [verification/](verification/): plan doğrulama ve grounding
-- [execution/](execution/): deterministik yürütme (Behavior Tree)
+- [interfaces/](interfaces/): ortak şemalar (`schemas.py`) ve `World` arayüzü (`world.py`)
+- [common/](common/): `llm_client.py`, Gemini çağrıları, önbellek, yeniden deneme ve mock mod
+- [language/](language/): doğal dil komutu → plan (LLM görev yorumu)
+- [perception/](perception/): grounding, ortam değişikliği algılama ve VLM
+- [verification/](verification/): yetenek modeli, güvenlik kuralları ve plan doğrulayıcı
+- [execution/](execution/): Behavior Tree ile deterministik yürütme

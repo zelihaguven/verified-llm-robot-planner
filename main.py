@@ -18,7 +18,8 @@ gösterildiği pencere açılır ve iş bitince açık kalır; --record DOSYA.mp
 
 Görsel doğrulama (VLM): verified modda, kamerası olan dünyada (ai2thor) robot bir nesneyi almadan önce
 kamera görüntüsü VLM'e (src/perception/vlm.py) gönderilir. VLM nesnenin türünü görmezse sahne bilgisi
-ile görsel kanıt çelişiyor demektir; nesneye dokunulmaz ve güvenli durulur. Mock LLM modunda VLM'in
+ile görsel kanıt çelişiyor demektir; nesneye dokunulmaz, sahne yeniden alınır ve zincir güncel sahne
+üzerinde baştan çalışır (en fazla MAX_RETRIES kez). Mock LLM modunda VLM'in
 yerine simülatörün "görünür" bilgisi kullanılır. --no-vlm bu kontrolü kapatır.
 
 Modlar:

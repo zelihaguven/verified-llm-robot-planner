@@ -523,7 +523,7 @@ Proje 16 Kasım – 20 Aralık 2026 arasında beş haftada tamamlanır.
 | 1 | 16–22 Kasım | Kurulum, ortak arayüzler, simülasyon kararı | Arayüzler ve sembolik dünya hazır (PR incelemede); AI2-THOR macOS testi tamam |
 | 2 | 23–29 Kasım | Modüller (sahte veriyle) | Sembolik dünya (3 sahne), BT yürütücü ve AI2-THOR adaptörü hazır; Kişi 3 için 15 görüntü hazır |
 | 3 | 30 Kasım – 6 Aralık | Entegrasyon: uçtan uca görev | `main.py` uçtan uca çalışıyor (PR #51, #52) |
-| 4 | 7–13 Aralık | Deneyler ve demo | Doğrulama, VLM ve deneyler hazır; mock ve kayıtlı Gemini planlarıyla ölçüldü (08). AI2-THOR'da uçtan uca demo hazır ([docs/demo.md](docs/demo.md)). Canlı Gemini deneyi bekliyor |
+| 4 | 7–13 Aralık | Deneyler ve demo | Doğrulama, VLM ve deneyler hazır; mock ve kayıtlı Gemini planlarıyla ölçüldü (08). AI2-THOR'da uçtan uca demo hazır ([docs/demo.md](docs/demo.md)). Canlı Gemini deneyi 12 Aralık'ta yapıldı |
 | 5 | 14–20 Aralık | Rapor ve teslim | Rapor hazır ([docs/rapor.md](docs/rapor.md)), depo temizlendi; demo videosu (#32), sunum provası (#44) ve teslim (#45) kaldı |
 
 ### İlerleme Günlüğü
@@ -557,5 +557,5 @@ Tam künyeler ve bağlantılar [references/README.md](references/README.md) dosy
 9. Izzo, R. A., Bardaro, G. ve Matteucci, M. (2024). *BTGenBot: Behavior Tree Generation for Robotic Tasks with Lightweight LLMs*. IROS 2024. arXiv:2403.12761. <https://arxiv.org/abs/2403.12761>
 10. Kambhampati, S. ve diğerleri (2024). *Position: LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks*. ICML 2024, PMLR 235. arXiv:2402.01817. <https://arxiv.org/abs/2402.01817>
 11. Kolve, E. ve diğerleri (2017). *AI2-THOR: An Interactive 3D Environment for Visual AI*. arXiv:1712.05474. <https://arxiv.org/abs/1712.05474>
-12. Ren, A. Z., Dixit, A., Bodrova, A. et al. (2023). Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners (KnowNo). CoRL 2023. arXiv:2307.01928. <https://arxiv.org/abs/2307.01928>
-13. Huang, W., Abbeel, P., Pathak, D., Mordatch, I. (2022). Language Models as Zero-Shot Planners: Extracting Actionable Knowledge for Embodied Agents. ICML 2022. arXiv:2201.07207. <https://arxiv.org/abs/2201.07207>
+12. Ren, A. Z., Dixit, A., Bodrova, A. ve diğerleri (2023). *Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners* (KnowNo). CoRL 2023. arXiv:2307.01928. <https://arxiv.org/abs/2307.01928>
+13. Huang, W., Abbeel, P., Pathak, D. ve Mordatch, I. (2022). *Language Models as Zero-Shot Planners: Extracting Actionable Knowledge for Embodied Agents*. ICML 2022. arXiv:2201.07207. <https://arxiv.org/abs/2201.07207>
