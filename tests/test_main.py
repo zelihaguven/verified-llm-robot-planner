@@ -413,3 +413,15 @@ def test_cli_ai2thor_not_installed_tells_how_to_install(monkeypatch, capsys):
     monkeypatch.setitem(sys.modules, "ai2thor.controller", None)
     assert main.main([S1_01.command, "--world", "ai2thor", "--llm-mode", "mock"]) == 1
     assert "pip install ai2thor" in capsys.readouterr().err
+
+
+def test_interactive_accepts_uppercase_turkish_and_rejects_unknown_mode(monkeypatch, capsys):
+    out = run_interactive(monkeypatch, capsys, ["mod foo", "TAŞI mug_1=office_desk", S6_01.command, "ÇIK", "yardım"])
+    assert "Bilinmeyen mod: foo" in out and "[ortam değişikliği] mug_1 -> office_desk" in out
+    assert out.count(main.INTERACTIVE_HELP) == 1   # açılışta bir kez; ÇIK sonrası satır okunmadı
+
+
+def test_cli_after_must_be_at_least_one(capsys):
+    with pytest.raises(SystemExit):
+        main.main([S6_01.command, "--move", "mug_1=office_desk", "--after", "0", "--llm-mode", "mock"])
+    assert "--after en az 1" in capsys.readouterr().err

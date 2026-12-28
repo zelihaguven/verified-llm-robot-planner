@@ -385,7 +385,7 @@ class _Prompt:
                     return None   # pencere kapatıldı veya Esc / q
 
 
-SPECIAL_WORDS = {"yardım", "yardim", "help", "?", "mod", "sahne", "sıfırla", "sifirla", "taşı", "tasi"}
+SPECIAL_WORDS = {"yardım", "yardim", "help", "?", "mod", "sahne", "sıfırla", "sifirla", "taşı", "taşi", "tasi"}
 
 
 def _question(out: dict) -> str | None:
@@ -429,7 +429,8 @@ def _interactive(args: argparse.Namespace, world: World, viewer, client: LLMClie
             viewer.idle(f"sahne {scene_id} | mod {mode} | komut bekleniyor", summary,
                         scene=scene_id, mode=mode)
         line = ask("Cevap" if asked else "Komut")
-        if line is None or line.strip().lower() in ("çık", "cik", "q", "quit", "exit"):
+        # "ÇIK" ve "TAŞI", lower() ile "çik" ve "taşi" olur
+        if line is None or line.strip().lower() in ("çık", "çik", "cik", "q", "quit", "exit"):
             return 0
         line = line.strip()
         word, _, rest = line.partition(" ")
@@ -448,6 +449,8 @@ def _interactive(args: argparse.Namespace, world: World, viewer, client: LLMClie
             mode = rest.strip()
             summary = "Mod: " + ("B, LLM + doğrulama" if mode == "verified" else "A, sadece LLM")
             print(summary)
+        elif word == "mod":
+            print(f"Bilinmeyen mod: {rest.strip() or '(boş)'}. Seçenekler: verified, llm_only")
         elif word in ("sahne", "sıfırla", "sifirla"):
             scene_id = rest.strip() or scene_id
             try:
@@ -459,7 +462,7 @@ def _interactive(args: argparse.Namespace, world: World, viewer, client: LLMClie
                 viewer.scene_changed()
             summary = f"Sahne {scene_id} yüklendi"
             print(f"Sahne {scene_id} baştan yüklendi")
-        elif word in ("taşı", "tasi") and "=" in rest:
+        elif word in ("taşı", "taşi", "tasi") and "=" in rest:
             moved, new_location = (part.strip() for part in rest.split("=", 1))
             pending = Perturbation(after_step=1, object=moved, new_location=new_location)
             summary = f"Sonraki komutta 1. adımdan sonra {moved} -> {new_location} taşınacak"
@@ -512,6 +515,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("etkileşimli modda ortam değişikliği 'taşı NESNE=KONUM' komutuyla verilir")
     if args.move and (args.perturb or "=" not in args.move):
         parser.error("--move NESNE=KONUM biçiminde verilir ve --perturb ile birlikte kullanılmaz")
+    if args.after < 1:
+        parser.error("--after en az 1 olmalı")
     if args.demo and args.world != "ai2thor":
         parser.error("--demo yalnızca --world ai2thor ile kullanılabilir")
     if args.web and (args.world != "ai2thor" or args.command is not None or args.demo):
