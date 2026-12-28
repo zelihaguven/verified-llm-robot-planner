@@ -8,7 +8,10 @@
     python -m src.language.generate_plans --llm-mode real --scenarios 1 2 3 --modes verified llm_only
 
     # İnternetsiz deneme (mock):
-    python -m src.language.generate_plans --llm-mode mock --out data/llm_plans/mock
+    python -m src.language.generate_plans --llm-mode mock
+
+``--out`` verilmezse yalnızca real mod ``data/llm_plans/`` altına yazar; mock ve ollama çıktısı
+``data/llm_plans/<llm modu>/`` altına gider, böylece kayıtlı gerçek planların üzerine yazılmaz.
 
 Çıktı: her komut ve mod için ``<out>/<mod>/<komut_id>.json`` dosyası
 (plan + ham yanıtlar + kaç düzeltme gerektiği) ve ``<out>/summary.json``.
@@ -28,6 +31,12 @@ from src.language.interpreter import MODES, CommandInterpreter
 from src.language.scenes import load_scene
 
 
+def default_out_dir(llm_mode: str) -> Path:
+    """Kayıtlı gerçek planlar korunsun diye real dışındaki modlara ayrı klasör verir."""
+    base = REPO_ROOT / "data" / "llm_plans"
+    return base if llm_mode == "real" else base / llm_mode
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m src.language.generate_plans")
     parser.add_argument("--llm-mode", choices=["mock", "real", "ollama"], default=None)
@@ -36,7 +45,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ids", nargs="+", default=None, help="Sadece bu komut kimlikleri (ör. s1_01 s2_03)")
     parser.add_argument("--limit", type=int, default=None, help="En fazla bu kadar komut")
     parser.add_argument("--model", default=None, help="Model adını geçersiz kıl (ör. deneyler için Flash)")
-    parser.add_argument("--out", default=str(REPO_ROOT / "data" / "llm_plans"))
+    parser.add_argument("--out", default=None,
+                        help="Varsayılan: data/llm_plans (real), data/llm_plans/<llm modu> (mock, ollama)")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -50,7 +60,7 @@ def main(argv: list[str] | None = None) -> int:
         records = records[: args.limit]
 
     client = LLMClient(mode=args.llm_mode)
-    out_dir = Path(args.out)
+    out_dir = Path(args.out) if args.out else default_out_dir(client.mode)
     summary = []
     for mode in args.modes:
         interp = CommandInterpreter(client=client, mode=mode, model=args.model)

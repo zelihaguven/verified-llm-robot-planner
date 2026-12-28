@@ -67,3 +67,6 @@ cache/
 
 # Demo videoları (main.py --demo --record demo/...)
 demo/
+
+# Mock modda üretilen planlar (gerçek planlar data/llm_plans/ altında kalır)
+data/llm_plans/mock/

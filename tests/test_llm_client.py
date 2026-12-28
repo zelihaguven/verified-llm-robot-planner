@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -173,3 +174,18 @@ def test_images_are_sent_to_backend(tmp_path):
 
 def test_load_image_detects_jpeg_bytes():
     assert load_image(b"\xff\xd8\xff\xe0rest")[1] == "image/jpeg"
+
+
+# --- model listesi ----------------------------------------------------------
+
+def test_list_gemini_models_returns_every_text_model(monkeypatch):
+    genai = pytest.importorskip("google.genai")
+    models = [
+        SimpleNamespace(name="models/b-flash", supported_actions=["generateContent"]),
+        SimpleNamespace(name="models/a-flash", supported_actions=["generateContent"]),
+        SimpleNamespace(name="models/z-embed", supported_actions=["embedContent"]),
+    ]
+    fake_client = SimpleNamespace(models=SimpleNamespace(list=lambda: models))
+    monkeypatch.setattr(genai, "Client", lambda **_kwargs: fake_client)
+
+    assert llm_client.list_gemini_models(api_key="test") == ["a-flash", "b-flash"]
