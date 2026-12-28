@@ -217,3 +217,28 @@ def test_evaluate_plans_on_mock_outputs(tmp_path):
     assert s1["correct"] is True and s1["sim"] == "success"
     assert consistency["llm_only:s1"]["ratio"] == 1.0
     assert "Parafraz tutarlılığı" in build_summary(rows, consistency)
+
+
+# --- toplu plan üretimi: varsayılan çıktı klasörü -----------------------------
+
+def test_mock_run_without_out_does_not_overwrite_real_plans(monkeypatch, tmp_path):
+    from src.language import generate_plans
+
+    real_plan = tmp_path / "data" / "llm_plans" / "verified" / "s1_01.json"
+    real_plan.parent.mkdir(parents=True)
+    real_plan.write_text("gerçek plan", encoding="utf-8")
+    monkeypatch.setattr(generate_plans, "REPO_ROOT", tmp_path)
+    monkeypatch.setenv("LLM_MODE", "mock")
+
+    assert generate_plans.main(["--ids", "s1_01"]) == 0
+
+    assert real_plan.read_text(encoding="utf-8") == "gerçek plan"
+    assert (tmp_path / "data" / "llm_plans" / "mock" / "verified" / "s1_01.json").exists()
+    assert not (tmp_path / "data" / "llm_plans" / "summary.json").exists()
+
+
+def test_default_out_dir_is_main_folder_only_in_real_mode():
+    from src.language.generate_plans import REPO_ROOT, default_out_dir
+
+    assert default_out_dir("real") == REPO_ROOT / "data" / "llm_plans"
+    assert default_out_dir("ollama") == REPO_ROOT / "data" / "llm_plans" / "ollama"

@@ -398,8 +398,9 @@ def list_gemini_models(api_key: str | None = None) -> list[str]:
 
     names = []
     client = genai.Client(api_key=key)
-    for m in client.models.list():        actions = getattr(m, "supported_actions", None) or []
-    if not actions or "generateContent" in actions:
+    for m in client.models.list():
+        actions = getattr(m, "supported_actions", None) or []
+        if not actions or "generateContent" in actions:
             names.append(m.name.removeprefix("models/"))
     return sorted(names)
 
