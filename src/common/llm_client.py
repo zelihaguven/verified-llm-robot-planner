@@ -41,6 +41,7 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Sequence, Union
+from urllib.parse import urlsplit
 
 try:  # python-dotenv requirements.txt içinde; yine de yoksa çökmesin.
     from dotenv import load_dotenv
@@ -190,6 +191,10 @@ def make_gemini_backend(api_key: str) -> Backend:
 
 def make_ollama_backend(host: str) -> Backend:
     """Ek paket gerektirmeden (urllib) yerel Ollama sunucusunu çağırır."""
+    # urllib, sistemde proxy ayarlıysa localhost isteklerini de proxy'ye gönderir.
+    name = urlsplit(host).hostname or ""
+    local = name in ("localhost", "::1") or name.startswith("127.")
+    opener = urllib.request.build_opener(*([urllib.request.ProxyHandler({})] if local else []))
 
     def _call(request: LLMRequest) -> str:
         body: dict = {
@@ -209,7 +214,7 @@ def make_ollama_backend(host: str) -> Backend:
             data=json.dumps(body).encode("utf-8"),
             headers={"Content-Type": "application/json"},
         )
-        with urllib.request.urlopen(req, timeout=300) as resp:  # noqa: S310 (yerel adres)
+        with opener.open(req, timeout=300) as resp:  # noqa: S310 (yerel adres)
             return json.loads(resp.read().decode("utf-8"))["response"]
 
     return _call

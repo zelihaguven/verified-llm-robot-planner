@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -189,3 +191,27 @@ def test_list_gemini_models_returns_every_text_model(monkeypatch):
     monkeypatch.setattr(genai, "Client", lambda **_kwargs: fake_client)
 
     assert llm_client.list_gemini_models(api_key="test") == ["a-flash", "b-flash"]
+
+
+def test_ollama_on_localhost_ignores_the_system_proxy(monkeypatch):
+    class Ollama(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers["Content-Length"]))
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b'{"response": "merhaba"}')
+
+        def log_message(self, *args):
+            pass
+
+    monkeypatch.setenv("http_proxy", "http://127.0.0.1:9")   # burada dinleyen yok
+    for name in ("no_proxy", "NO_PROXY"):
+        monkeypatch.delenv(name, raising=False)
+    server = HTTPServer(("127.0.0.1", 0), Ollama)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        call = llm_client.make_ollama_backend(f"http://127.0.0.1:{server.server_port}")
+        assert call(LLMRequest("m", "selam", None, (), 0.0, False)) == "merhaba"
+    finally:
+        server.shutdown()
+        server.server_close()
