@@ -532,6 +532,11 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as exc:   # bilinmeyen sahne adı
         print(f"Hata: {exc}", file=sys.stderr)
         return 1
+    except ModuleNotFoundError as exc:
+        if (exc.name or "").split(".")[0] != "ai2thor":
+            raise
+        print("Hata: ai2thor kurulu değil. Kurmak için: pip install ai2thor==5.0.0", file=sys.stderr)
+        return 1
     viewer = None
     try:
         log = print
@@ -547,7 +552,11 @@ def main(argv: list[str] | None = None) -> int:
             def log(text: str) -> None:
                 print(text)
                 viewer.log(text)
-        client = LLMClient(mode=args.llm_mode)
+        try:
+            client = LLMClient(mode=args.llm_mode)
+        except ValueError as exc:   # .env'deki LLM_MODE geçersiz
+            print(f"Hata: {exc}", file=sys.stderr)
+            return 1
         if args.command is None:
             try:
                 return _interactive(args, world, viewer, client, log,
@@ -560,6 +569,9 @@ def main(argv: list[str] | None = None) -> int:
                       perturbation=perturbation, world=world, vlm=not args.no_vlm, viewer=viewer)
         except LLMError as exc:   # ör. API anahtarı yok, internet yok, kota doldu
             print(f"\nLLM hatası: {exc}", file=sys.stderr)
+            return 1
+        except ValueError as exc:   # ör. --move'da bilinmeyen nesne veya konum
+            print(f"\nHata: {exc}", file=sys.stderr)
             return 1
         if viewer is not None:
             viewer.hold(_summary(out))

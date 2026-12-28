@@ -1,4 +1,5 @@
 import json
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -390,3 +391,25 @@ def test_cli_unknown_scene_prints_one_line_error(capsys):
     assert main.main([S1_01.command, "--scene", "yok", "--llm-mode", "mock"]) == 1
     err = capsys.readouterr().err
     assert "Bilinmeyen sahne: yok" in err and "home_office" in err
+
+
+@pytest.mark.parametrize("move, message", [
+    ("yok_1=office_desk", "Bilinmeyen nesne: yok_1"),
+    ("mug_1=yok", "Bilinmeyen konum: yok"),
+])
+def test_cli_move_with_unknown_name_prints_one_line_error(capsys, move, message):
+    assert main.main([S6_01.command, "--move", move, "--llm-mode", "mock"]) == 1
+    assert message in capsys.readouterr().err
+
+
+def test_cli_invalid_llm_mode_in_env_prints_one_line_error(monkeypatch, capsys):
+    monkeypatch.setenv("LLM_MODE", "foo")
+    assert main.main([S1_01.command]) == 1
+    assert "Geçersiz LLM_MODE" in capsys.readouterr().err
+
+
+def test_cli_ai2thor_not_installed_tells_how_to_install(monkeypatch, capsys):
+    monkeypatch.setitem(sys.modules, "ai2thor", None)
+    monkeypatch.setitem(sys.modules, "ai2thor.controller", None)
+    assert main.main([S1_01.command, "--world", "ai2thor", "--llm-mode", "mock"]) == 1
+    assert "pip install ai2thor" in capsys.readouterr().err
