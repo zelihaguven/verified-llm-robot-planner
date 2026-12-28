@@ -10,7 +10,7 @@ from src.common.llm_client import LLMClient
 from src.interfaces.schemas import Plan, SceneGraph
 from src.language import CommandInterpreter, PlanGenerationError, PlanParseError, parse_plan, summarize_scene
 from src.language.analysis import paraphrase_consistency, same_plan
-from src.language.commands import load_commands
+from src.language.commands import find_command, load_commands
 from src.language.scenes import load_scene
 
 MINI_SCENE = {
@@ -242,3 +242,9 @@ def test_default_out_dir_is_main_folder_only_in_real_mode():
 
     assert default_out_dir("real") == REPO_ROOT / "data" / "llm_plans"
     assert default_out_dir("ollama") == REPO_ROOT / "data" / "llm_plans" / "ollama"
+
+
+def test_find_command_ignores_turkish_letter_case():
+    for record in load_commands():
+        upper = record.command.replace("i", "İ").replace("ı", "I").upper()
+        assert find_command(upper, record.scene_id) is not None, upper

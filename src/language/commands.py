@@ -62,7 +62,8 @@ def load_commands(path: str | Path | None = None) -> list[CommandRecord]:
 
 
 def _norm(text: str) -> str:
-    return " ".join(text.casefold().split())
+    # lower() "I"yı "i" yapar; Türkçede küçük hâli "ı"dır
+    return " ".join(text.replace("I", "ı").replace("İ", "i").casefold().split())
 
 
 def find_command(command: str, scene_id: str | None = None,
