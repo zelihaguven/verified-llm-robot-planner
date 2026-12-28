@@ -32,7 +32,7 @@ plan = CommandInterpreter(mode="verified").interpret("Mutfaktaki kırmızı kupa
 | `commands.py` | `data/commands/commands.json` okuyucu |
 | `scenes.py` | Sahne JSON'unu `SceneGraph` olarak okur |
 | `analysis.py` | Parafraz tutarlılığı metriği |
-| `generate_plans.py` | Komut setini toplu plana çevirir → `data/llm_plans/` |
+| `generate_plans.py` | Komut setini toplu plana çevirir → `data/llm_plans/` (mock ve ollama: `data/llm_plans/<mod>/`) |
 
 ## Komut satırı
 
