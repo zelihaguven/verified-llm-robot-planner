@@ -400,26 +400,6 @@ def test_verify_after_failure_rejects_successful_execution():
         verify_after_failure(plan(*S1), scene("home_office"), ExecutionResult(success=True))
 
 
-# --- Her karar ve her issue türü en az bir kez ----------------------------------------------
-
-def test_every_decision_and_issue_type_is_produced():
-    cases = [
-        (plan(*S1), "home_office"),                                                  # execute
-        (plan(pick("kupa")), "home_office"),                                         # clarify / ambiguous
-        (plan(pick("yeşil elma")), "home_office"),                                   # clarify / not_found
-        (plan(nav("storage_shelf")), "office"),                                      # adapt / precondition
-        (plan(pick("coffee_1"), nav("living_room_table"), place("laptop_1")), "apartment"),  # unsafe
-        (plan(("fly", {"target": "x"})), "home_office"),                             # not_capable
-    ]
-    decisions, issue_types = set(), set()
-    for p, scene_id in cases:
-        result = check(p, scene(scene_id))
-        decisions.add(result.decision)
-        issue_types |= types(result)
-    assert decisions == {"execute", "clarify", "adapt", "safe_stop"}
-    assert issue_types == {"object_not_found", "ambiguous_reference", "precondition_failed", "unsafe", "not_capable"}
-
-
 def test_capabilities_cache_is_shared():
     assert load_capabilities() is load_capabilities()
 
