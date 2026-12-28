@@ -527,7 +527,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.move:
         moved, new_location = (part.strip() for part in args.move.split("=", 1))
         perturbation = Perturbation(after_step=args.after, object=moved, new_location=new_location)
-    world = _make_world(args.world, scene_id)
+    try:
+        world = _make_world(args.world, scene_id)
+    except ValueError as exc:   # bilinmeyen sahne adı
+        print(f"Hata: {exc}", file=sys.stderr)
+        return 1
     viewer = None
     try:
         log = print

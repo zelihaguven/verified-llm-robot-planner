@@ -378,3 +378,15 @@ def test_vlm_image_is_sent_as_jpeg_and_bad_image_unchanged():
     pil.new("RGB", (64, 48), (200, 30, 30)).save(buffer, format="PNG")
     assert main._as_jpeg(buffer.getvalue()).startswith(b"\xff\xd8")   # JPEG imzası
     assert main._as_jpeg(b"\x89PNG-sahte") == b"\x89PNG-sahte"
+
+
+def test_interactive_unknown_scene_keeps_session_open(monkeypatch, capsys):
+    out = run_interactive(monkeypatch, capsys, ["sahne yok", "Kupayı getir", "çık"])
+    assert "Sahne açılamadı: Bilinmeyen sahne: yok" in out
+    assert "Robot soru soruyor" in out   # oturum sürüyor, eski sahne duruyor
+
+
+def test_cli_unknown_scene_prints_one_line_error(capsys):
+    assert main.main([S1_01.command, "--scene", "yok", "--llm-mode", "mock"]) == 1
+    err = capsys.readouterr().err
+    assert "Bilinmeyen sahne: yok" in err and "home_office" in err

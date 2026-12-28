@@ -23,6 +23,9 @@ class SymbolicWorld(World):
 
     def reset(self, scene_id: str) -> None:
         path = self._scenes_dir / f"{scene_id}.json"
+        if not path.is_file():
+            names = ", ".join(sorted(p.stem for p in self._scenes_dir.glob("*.json")))
+            raise ValueError(f"Bilinmeyen sahne: {scene_id} (seçenekler: {names})")
         self._scene = SceneGraph.model_validate(json.loads(path.read_text(encoding="utf-8")))
 
     def get_scene_graph(self) -> SceneGraph:
